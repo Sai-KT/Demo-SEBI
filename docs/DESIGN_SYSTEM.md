@@ -20,7 +20,7 @@ Every text-on-background pairing maintains at least **4.5:1** contrast for norma
 | `surface-subtle` | `#F8FAFC` | `slate-50` | Alternating table rows, trust cards, callout panels |
 | `surface-muted` | `#F1F5F9` | `slate-100` | Badges (`INH` pill, Last Updated tag), secondary pills |
 | `border-subtle` | `#E2E8F0` | `slate-200` | Card borders, section dividers, table gridlines |
-| `border-strong` | `#94A3B8` | `slate-400` | Form input borders (meets 3:1 non-text UI contrast) |
+| `border-strong` | `#64748B` | `slate-500` | Form input borders (4.76:1 on white, exceeds WCAG 1.4.11 3:1 UI contrast) |
 | `text-primary` | `#0F172A` | `slate-900` | Primary body copy and headings (17.9:1 on white) |
 | `text-secondary` | `#334155` | `slate-700` | Supporting descriptions, table labels (10.7:1 on white) |
 | `text-muted` | `#475569` | `slate-600` | Footnotes, timestamps, captions (7.5:1 on white — NEVER use `slate-400` for readable text) |

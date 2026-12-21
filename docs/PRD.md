@@ -84,7 +84,7 @@ Driven by `src/data/demoComplaints.ts` (swappable to Supabase in Phase 9). Must 
    - Step 1: Contact the Research Analyst directly (21-calendar-day resolution commitment).
    - Step 2: Escalate on SEBI **SCORES 2.0** (`https://scores.sebi.gov.in`).
    - Step 3: Initiate online conciliation/arbitration via **SMART ODR** (`https://smartodr.in`).
-2. **Mandatory Escalation Matrix Table:** Rendered from `clientConfig.escalationMatrix` covering `Customer Care`, `Head of Customer Care`, `Compliance Officer`, and `CEO / Principal Officer` with Name, Address, Contact No., Email, and Working Hours.
+2. **Mandatory Escalation Matrix Table:** Rendered from `clientConfig.escalationMatrix` covering all 5 official rows — `Customer Care`, `Head of Customer Care`, `Compliance Officer`, `CEO`, and `Principal Officer` — with Name, Address, Contact No., Email, and Working Hours.
 
 ---
 
