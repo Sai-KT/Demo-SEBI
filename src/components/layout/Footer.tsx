@@ -1,0 +1,209 @@
+import Link from "next/link";
+import { clientConfig } from "@/config/clientConfig";
+import { sebiStaticTexts } from "@/data/sebiStaticTexts";
+
+function ExternalLinkIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      className="ml-1 inline-block h-3.5 w-3.5 shrink-0 align-[-0.125em]"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M6.25 3.75H3.75v8.5h8.5v-2.5M9.25 3.75h3v3M12.25 3.75 7.5 8.5"
+      />
+    </svg>
+  );
+}
+
+const FOOTER_LINK_CLASS =
+  "inline-flex items-center rounded-sm text-sm leading-6 text-slate-200 underline decoration-slate-400/70 underline-offset-4 transition-colors duration-150 ease-out hover:text-white hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2942] print:text-slate-900 print:decoration-slate-500";
+
+/** Global institutional footer containing identity, regulatory links, and verbatim SEBI disclaimers. */
+export function Footer() {
+  const complianceOfficer = clientConfig.escalationMatrix.find(
+    (row) => row.designation === "Compliance Officer",
+  );
+  const telHref = `tel:${clientConfig.contact.phone.replace(/[^+\d]/g, "")}`;
+
+  const serviceLinks = [
+    { label: "Home", href: "/" },
+    { label: "Research Plans & Fees", href: "/pricing" },
+    { label: "Onboarding Request", href: "/pricing#onboarding" },
+  ] as const;
+
+  const complianceLinks = [
+    { label: "Investor Charter", href: "/investor-charter" },
+    { label: "Monthly Complaints Data", href: "/complaints-data" },
+    { label: "Grievance Redressal", href: "/grievance-redressal" },
+    { label: "Disclosures & Audit Status", href: "/disclosures" },
+  ] as const;
+
+  const externalLinks = [
+    { label: "SEBI SCORES 2.0", href: clientConfig.regulatoryLinks.scores },
+    { label: "SMART ODR Portal", href: clientConfig.regulatoryLinks.smartOdr },
+    {
+      label: "SEBI Check Verification",
+      href: clientConfig.regulatoryLinks.sebiCheck,
+    },
+  ] as const;
+
+  return (
+    <footer className="bg-[#0F2942] text-white print:border-t print:border-slate-300 print:bg-white print:text-slate-900">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5">
+          {/* Identity & Registered Contact Block */}
+          <div className="space-y-3 sm:col-span-2">
+            <div>
+              <p className="font-serif text-lg font-semibold text-white print:text-slate-900">
+                {clientConfig.brand.tradeName}
+              </p>
+              <p className="mt-0.5 text-sm leading-6 text-slate-200 print:text-slate-700">
+                Registered Name: {clientConfig.brand.registeredName}
+              </p>
+              {clientConfig.brand.isPartTimeRA ? (
+                <p className="mt-1 inline-block rounded border border-white/30 px-2 py-0.5 text-xs font-medium text-white print:border-slate-400 print:text-slate-900">
+                  Part-Time Research Analyst
+                </p>
+              ) : null}
+            </div>
+
+            <dl className="space-y-1.5 text-sm leading-6 text-slate-200 print:text-slate-800">
+              <div>
+                <dt className="inline font-semibold text-white print:text-slate-900">
+                  SEBI Reg. No.:{" "}
+                </dt>
+                <dd className="inline font-mono tabular-nums">
+                  {clientConfig.brand.sebiRegNo}
+                </dd>
+              </div>
+              <div>
+                <dt className="inline font-semibold text-white print:text-slate-900">
+                  BSE Enlistment No.:{" "}
+                </dt>
+                <dd className="inline font-mono tabular-nums">
+                  {clientConfig.brand.bseEnlistmentNo}
+                </dd>
+              </div>
+              {complianceOfficer ? (
+                <div>
+                  <dt className="inline font-semibold text-white print:text-slate-900">
+                    Compliance Officer:{" "}
+                  </dt>
+                  <dd className="inline">{complianceOfficer.contactPerson}</dd>
+                </div>
+              ) : null}
+            </dl>
+
+            <address className="space-y-1 text-sm leading-6 text-slate-200 not-italic print:text-slate-800">
+              <p>{clientConfig.contact.officeAddress}</p>
+              <p>
+                Phone:{" "}
+                <a href={telHref} className={FOOTER_LINK_CLASS}>
+                  {clientConfig.contact.phone}
+                </a>
+              </p>
+              <p>
+                Email:{" "}
+                <a
+                  href={`mailto:${clientConfig.contact.email}`}
+                  className={FOOTER_LINK_CLASS}
+                >
+                  {clientConfig.contact.email}
+                </a>
+              </p>
+              <p className="text-slate-200 print:text-slate-700">
+                Hours: {clientConfig.contact.workingHours}
+              </p>
+            </address>
+          </div>
+
+          {/* Column 1: Services */}
+          <nav aria-label="Services links">
+            <h2 className="text-sm font-semibold tracking-wide text-white uppercase print:text-slate-900">
+              Services
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              {serviceLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={FOOTER_LINK_CLASS}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Column 2: Regulatory Compliance */}
+          <nav aria-label="Regulatory compliance links">
+            <h2 className="text-sm font-semibold tracking-wide text-white uppercase print:text-slate-900">
+              Regulatory Compliance
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              {complianceLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={FOOTER_LINK_CLASS}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Column 3: Legal & Accessibility */}
+          <nav aria-label="Legal and accessibility links">
+            <h2 className="text-sm font-semibold tracking-wide text-white uppercase print:text-slate-900">
+              Legal &amp; Accessibility
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              <li>
+                <Link href="/accessibility" className={FOOTER_LINK_CLASS}>
+                  Accessibility Statement
+                </Link>
+              </li>
+              {externalLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={FOOTER_LINK_CLASS}
+                  >
+                    <span>{link.label}</span>
+                    <ExternalLinkIcon />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+
+        {/* Bottom Full-Width Statutory Disclaimer Strip */}
+        <div className="print-avoid-break mt-10 space-y-3 border-t border-white/15 pt-8 print:border-slate-300">
+          <p className="text-sm leading-6 text-slate-100 print:text-slate-900">
+            <strong className="font-semibold text-white print:text-slate-900">
+              Statutory Disclaimer:{" "}
+            </strong>
+            {sebiStaticTexts.verbatimNoGuaranteeDisclaimer}
+          </p>
+          <p className="text-sm leading-6 text-slate-100 print:text-slate-900">
+            <strong className="font-semibold text-white print:text-slate-900">
+              Standard Risk Warning:{" "}
+            </strong>
+            {sebiStaticTexts.standardMarketRiskWarning}
+          </p>
+          <div className="flex flex-col gap-1 pt-2 text-sm leading-6 text-slate-200 sm:flex-row sm:items-center sm:justify-between print:text-slate-700">
+            <p>© {clientConfig.brand.tradeName}. All rights reserved.</p>
+            <p>Registration Validity: {clientConfig.brand.registrationValidity}</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
