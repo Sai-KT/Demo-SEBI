@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SEBI Research Analyst Website Template (`sebi-ra-demo`)
 
-## Getting Started
+A reusable, config-driven, institutional-grade website template built for Indian SEBI-Registered Research Analysts (`INH` registrants). Designed to align with **SEBI Regulation 19A**, the **SEBI Master Circular for Research Analysts (2026)**, and **WCAG 2.1 Level AA / GIGW / IS 17802** digital accessibility standards.
 
-First, run the development server:
+> **Demo Mode Default:** This repository ships with `isDemoMode: true` and unmistakable placeholder data (`Meridian Equity Research`, `INH000000000`, BSE Enlistment `0000`). Do not represent the demo site as an actual SEBI-registered entity.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack, `cacheComponents: true`)
+- **UI Library:** React 19
+- **Language:** TypeScript (`strict: true`, zero `any`)
+- **Styling:** Tailwind CSS v4 (`@theme inline`, light-only institutional editorial palette)
+- **Fonts:** `Source Serif 4`, `Inter`, and `JetBrains Mono` via `next/font/google`
+- **Hosting:** Vercel (zero environment variables required for v1)
+
+---
+
+## Route Architecture (7 Routes + `robots.txt`)
+
+| Route | Purpose |
+| :--- | :--- |
+| `/` | Institutional homepage with registration dossier, research methodology, fictional report anatomy, `INH` vs. `INA` boundary statement, and prominent SMART ODR & SCORES 2.0 links |
+| `/pricing` | Factual research plans, `#onboarding` entry point, accessible Onboarding Request modal, statutory fee cap (`₹1,51,000/yr`) & refund rules, and `@valid` UPI / SEBI Check verification card |
+| `/investor-charter` | Print-ready semantic HTML SEBI Annexure D Investor Charter with in-page jump navigation |
+| `/complaints-data` | SEBI Annexure E monthly, FY-trend, and annual complaint disposal tables (3 official rows, impersonation line, `*`/`#`/`^` footnotes) with build-time math verification |
+| `/grievance-redressal` | 3-step grievance escalation flow (21-day SLA, SCORES 2.0, SMART ODR) and mandatory 5-row Escalation Matrix |
+| `/disclosures` | Verbatim Para 11.2(iii) disclaimer, Conflict of Interest disclosures, Regulation 19(vii) AI-usage statement, MITC (Annexure B), impersonation alert slot, and Annual Compliance Audit Status table |
+| `/accessibility` | WCAG 2.1 AA / GIGW / IS 17802 accessibility statement, Nodal Officer details, and CAPTCHA-free barrier-reporting form |
+| `/robots.txt` | Generated dynamically from `src/app/robots.ts` (`Disallow: /` in Demo Mode, `Allow: /` in live production) |
+
+---
+
+## Config-Driven & Dual-Mode Safeguard
+
+All client identity, registration IDs, contacts, escalation rows, payment details, audit history, and plans live in a single file: **`src/config/clientConfig.ts`**.
+
+| Setting | `isDemoMode: true` (Template / Staging) | `isDemoMode: false` (Live Paying Client) |
+| :--- | :--- | :--- |
+| Top Demo Banner | Rendered on every route | Removed from DOM |
+| `<meta name="robots">` | `noindex, nofollow` | `index, follow` |
+| `/robots.txt` | `Disallow: /` | `Allow: /` |
+| `@valid` UPI QR Card | Inline SVG illustrative guide (zero 404s) | Bank-issued QR image via `payments.upiQrImagePath` |
+| Build-time ID Guard | Allows placeholder `INH000000000` / `0000` | `validateClientConfig` fails build if placeholders remain |
+
+HTTP security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) are applied globally in `next.config.ts`.
+
+---
+
+## Local Setup & Verification
+
+Zero environment variables are needed:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # Local development server at http://localhost:3000
+npm run lint     # ESLint checks
+npx tsc --noEmit # TypeScript strict check
+npm run build    # Production build + static prerender + config/math guards
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Documentation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [docs/PRD.md](docs/PRD.md) — Product requirements, Demo Mode rules, and per-route specifications
+- [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) — Typography, WCAG-verified color tokens (`#0F2942`, `#64748B`), layout rhythm, and component patterns
+- [docs/CLIENT_CLONE_SOP.md](docs/CLIENT_CLONE_SOP.md) — Step-by-step client intake, cloning, launch, audit handoff, and monthly Annexure E update SOP
+- [.agents/rules/sebi-compliance.md](.agents/rules/sebi-compliance.md) — Hard regulatory, Demo Mode, and accessibility guardrails
