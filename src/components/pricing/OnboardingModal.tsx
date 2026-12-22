@@ -46,10 +46,10 @@ const FOCUSABLE_SELECTOR = [
 ].join(", ");
 
 const INPUT_BASE_CLASS =
-  "mt-1.5 block min-h-[44px] w-full rounded-md border border-slate-500 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
+  "mt-1.5 block min-h-[44px] w-full rounded-md border border-border-strong bg-white px-3.5 py-2.5 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
 
 const CHECKBOX_CLASS =
-  "mt-0.5 h-5 w-5 shrink-0 rounded border border-slate-500 accent-[#0F2942] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
+  "mt-0.5 h-5 w-5 shrink-0 rounded border border-border-strong accent-[#0F2942] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
 
 function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
