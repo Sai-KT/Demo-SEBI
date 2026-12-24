@@ -24,6 +24,12 @@ interface SubmittedFeedback {
 const INPUT_CLASS =
   "mt-1.5 block min-h-[44px] w-full rounded-md border border-border-strong bg-white px-3.5 py-2.5 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
 
+const ERROR_FIELD_IDS: Record<keyof FeedbackErrors, string> = {
+  fullName: "a11y-full-name",
+  contact: "a11y-contact",
+  description: "a11y-description",
+};
+
 const INLINE_LINK_CLASS =
   "rounded-sm text-blue-700 underline underline-offset-4 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
 
@@ -37,8 +43,10 @@ export function AccessibilityFeedbackForm({
   nodalOfficerEmail,
   nodalOfficerPhone,
 }: AccessibilityFeedbackFormProps) {
+  const fullNameInputRef = useRef<HTMLInputElement>(null);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
   const confirmationHeadingRef = useRef<HTMLHeadingElement>(null);
+  const shouldFocusNameRef = useRef(false);
 
   const [fullName, setFullName] = useState("");
   const [contact, setContact] = useState("");
@@ -51,6 +59,9 @@ export function AccessibilityFeedbackForm({
   useEffect(() => {
     if (submitted) {
       confirmationHeadingRef.current?.focus();
+    } else if (shouldFocusNameRef.current) {
+      shouldFocusNameRef.current = false;
+      fullNameInputRef.current?.focus();
     }
   }, [submitted]);
 
@@ -85,6 +96,7 @@ export function AccessibilityFeedbackForm({
   }
 
   function handleReset() {
+    shouldFocusNameRef.current = true;
     setFullName("");
     setContact("");
     setPageLocation("");
@@ -158,9 +170,8 @@ export function AccessibilityFeedbackForm({
         <div
           ref={errorSummaryRef}
           role="alert"
-          aria-live="polite"
           tabIndex={-1}
-          className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-900 focus:outline-none"
+          className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-900 focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           <p className="font-semibold">
             Please review {errorEntries.length}{" "}
@@ -168,13 +179,18 @@ export function AccessibilityFeedbackForm({
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             {errorEntries.map(([field, message]) => (
-              <li key={field}>{message}</li>
+              <li key={field}>
+                <a
+                  href={`#${ERROR_FIELD_IDS[field]}`}
+                  className="rounded-sm underline underline-offset-4 hover:text-red-950 focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                >
+                  {message}
+                </a>
+              </li>
             ))}
           </ul>
         </div>
-      ) : (
-        <div aria-live="polite" className="sr-only" />
-      )}
+      ) : null}
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
@@ -186,6 +202,7 @@ export function AccessibilityFeedbackForm({
             <span className="font-normal text-slate-600">(Required)</span>
           </label>
           <input
+            ref={fullNameInputRef}
             id="a11y-full-name"
             name="fullName"
             type="text"
@@ -216,6 +233,7 @@ export function AccessibilityFeedbackForm({
             id="a11y-contact"
             name="contact"
             type="text"
+            spellCheck={false}
             required
             value={contact}
             onChange={(event) => setContact(event.target.value)}
@@ -286,14 +304,22 @@ export function AccessibilityFeedbackForm({
           onChange={(event) => setDescription(event.target.value)}
           aria-invalid={Boolean(errors.description)}
           aria-describedby={
-            errors.description ? "a11y-description-error" : undefined
+            errors.description
+              ? "a11y-description-hint a11y-description-error"
+              : "a11y-description-hint"
           }
           className={INPUT_CLASS}
         />
+        <p
+          id="a11y-description-hint"
+          className="mt-1 text-xs leading-5 text-slate-600"
+        >
+          Minimum 10 characters.
+        </p>
         {errors.description ? (
           <p
             id="a11y-description-error"
-            className="mt-1.5 text-sm text-red-700"
+            className="mt-1 text-sm text-red-700"
           >
             {errors.description}
           </p>

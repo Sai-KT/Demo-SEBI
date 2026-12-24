@@ -78,6 +78,9 @@ export interface ImpersonationAlert {
 /** Entity registration structure with SEBI. */
 export type RegistrationType = "Individual" | "Partnership" | "Body Corporate";
 
+/** Display layout for client brand logos in Navbar and Footer. */
+export type LogoVariant = "mark" | "wordmark";
+
 /** Brand and SEBI registration identity metadata. */
 export interface BrandConfig {
   tradeName: string;
@@ -88,9 +91,35 @@ export interface BrandConfig {
   isPartTimeRA: boolean;
   registrationValidity: string;
   tagline: string;
-  logoPath: string;
+  /** Optional primary light-background logo under `/public/brand/` (unset in Demo Mode). */
+  logoPath?: string;
+  /** Optional light/inverted logo used on the dark `#0F2942` Footer. */
+  logoDarkPath?: string;
+  /** Logo display format: square icon (`"mark"`, default) or horizontal lockup (`"wordmark"`). */
+  logoVariant?: LogoVariant;
   primaryColorHex: string;
   accentColorHex: string;
+  /** Canonical HTTPS origin used for `sitemap.xml` and `robots.txt` when live. */
+  websiteUrl?: string;
+}
+
+/** Public credentials and philosophy of the Principal Research Analyst. */
+export interface AnalystProfile {
+  name: string;
+  role: string;
+  certifications: readonly string[];
+  registrationNote: string;
+  experienceSummary: string;
+  editorialPhilosophy: string;
+  /** Optional relative asset path under `/public`; falls back to a typographic monogram. */
+  portraitImagePath?: string;
+}
+
+/** Pre-subscription FAQ entry rendered in the homepage accordion. */
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
 }
 
 /** Registered office contact details. */
@@ -137,6 +166,8 @@ export interface DisclosuresConfig {
   conflictOfInterestSummary: string;
   impersonationAlert: ImpersonationAlert;
   annualAuditHistory: AnnualAuditRow[];
+  /** Optional HTTPS folder URL linking to signed annual compliance audit reports. */
+  auditReportsFolderUrl?: string;
 }
 
 /** Master per-client configuration object (`src/config/clientConfig.ts`). */
@@ -144,6 +175,7 @@ export interface ClientConfig {
   isDemoMode: boolean;
   demoBannerText: string;
   brand: BrandConfig;
+  analystProfile: AnalystProfile;
   contact: ContactConfig;
   regulatoryLinks: RegulatoryLinks;
   escalationMatrix: EscalationMatrix;
@@ -151,6 +183,7 @@ export interface ClientConfig {
   payments: PaymentsConfig;
   disclosures: DisclosuresConfig;
   plans: ServicePlan[];
+  faqs: readonly FaqItem[];
 }
 
 /** Official SEBI Annexure E complaint source categories (strictly 3 rows). */
@@ -249,4 +282,6 @@ export interface SebiStaticTexts {
   investorCharter: StatutoryDocument;
   mitc: StatutoryDocument;
   conflictOfInterestClauses: StatutorySection[];
+  termsOfUse: StatutoryDocument;
+  privacyPolicy: StatutoryDocument;
 }

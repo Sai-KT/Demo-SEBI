@@ -53,7 +53,7 @@ const DEMO_WORKING_HOURS =
 export const clientConfig: ClientConfig = {
   isDemoMode: true,
   demoBannerText:
-    "DEMO TEMPLATE ONLY — Illustrative placeholder website. Not an actual SEBI-Registered Research Analyst.",
+    "DEMO TEMPLATE — Illustrative placeholder only. Not an actual SEBI-Registered Research Analyst.",
   brand: {
     tradeName: "Meridian Equity Research",
     registeredName: "Aarav Deshmukh (Proprietor, Meridian Equity Research)",
@@ -65,9 +65,23 @@ export const clientConfig: ClientConfig = {
       "Perpetual (subject to continued compliance and periodic renewal fee — Demo Placeholder)",
     tagline:
       "Independent, fundamental equity research governed by transparent statutory disclosures.",
-    logoPath: "/brand/demo-logo.svg",
+    logoVariant: "mark",
     primaryColorHex: "#0F2942",
     accentColorHex: "#1D4ED8",
+    websiteUrl: "https://demo-sebi-ra.example.com",
+  },
+  analystProfile: {
+    name: "Aarav Deshmukh",
+    role: "Proprietor & Principal Research Analyst (Demo)",
+    certifications: [
+      "NISM-Series-XV: Research Analyst Certification (Demo Placeholder)",
+    ],
+    registrationNote:
+      "SEBI-registered individual Research Analyst practicing independent fundamental equity research under Regulation 19A disclosures.",
+    experienceSummary:
+      "Independent fundamental research on listed Indian equities using public filings and annual reports.",
+    editorialPhilosophy:
+      "Clarity over conviction: every published note separates verifiable facts from assumptions and states material downside risks before any thesis pillar.",
   },
   contact: {
     officeAddress: DEMO_OFFICE_ADDRESS,
@@ -177,10 +191,9 @@ export const clientConfig: ClientConfig = {
       suitableFor:
         "Self-directed Individual and HUF subscribers seeking periodic, general fundamental equity research reports.",
       deliverables: [
-        "Fundamental company research notes on publicly listed Indian equities",
-        "Quarterly earnings review summaries based on public filings",
-        "Structured risk-factor commentary and statutory disclosures in every note",
-        "Archive access to published general research reports during the active term",
+        "Fundamental research notes on listed Indian equities",
+        "Quarterly earnings reviews from public filings",
+        "Risk disclosures and active-term archive access",
       ],
       deliveryMode: "Email distribution and subscriber archive (HTML / PDF)",
     },
@@ -193,12 +206,39 @@ export const clientConfig: ClientConfig = {
       suitableFor:
         "Self-directed Individual, HUF, and non-individual subscribers seeking year-round company and sector research coverage.",
       deliverables: [
-        "Full coverage of published general fundamental equity research notes",
-        "Sector thematic primers and periodic industry data trackers",
-        "Quarterly earnings review summaries and model-assumption updates",
-        "Full archive access to published reports and disclosure logs during the active term",
+        "All published fundamental equity research notes",
+        "Sector primers and quarterly earnings updates",
+        "Full report archive and disclosure log access",
       ],
       deliveryMode: "Email distribution and subscriber archive (HTML / PDF)",
+    },
+  ],
+  faqs: [
+    {
+      id: "guaranteed-returns",
+      question: "Do you guarantee returns or claim accuracy percentages?",
+      answer:
+        "No. Securities investments carry market risk, and no Research Analyst can assure returns or claim verified accuracy percentages.",
+    },
+    {
+      id: "ra-vs-ia",
+      question:
+        "How is a Research Analyst (INH) different from an Investment Adviser (INA)?",
+      answer:
+        "A Research Analyst publishes general, non-personalized securities research uniformly to subscribers—never personalized advice, portfolio management, or trade execution.",
+    },
+    {
+      id: "verify-before-paying",
+      question:
+        "How do I verify your registration and payment channel before paying?",
+      answer:
+        "Confirm our registered name and INH number on SEBI's portal, then validate our @valid UPI ID via SEBI Check. Cash and personal UPI handles are never accepted.",
+    },
+    {
+      id: "fees-and-refunds",
+      question: "What are the SEBI fee cap and proportionate refund rules?",
+      answer:
+        "Individual/HUF fees are capped at Rs. 1,51,000/year per family (excl. GST), max 12 months in advance. Premature termination earns a proportionate refund with zero breakage fee.",
     },
   ],
 };
@@ -224,6 +264,35 @@ export function validateClientConfig(config: ClientConfig): void {
         `Demo placeholder bseEnlistmentNo ("${config.brand.bseEnlistmentNo}") cannot be used when isDemoMode is false.`,
       );
     }
+    const prodWebsite = config.brand.websiteUrl?.trim() ?? "";
+    if (!prodWebsite.startsWith("https://")) {
+      throw new Error(
+        `brand.websiteUrl must be set to an HTTPS origin when isDemoMode is false; received "${prodWebsite}".`,
+      );
+    }
+    if (/example\.com/i.test(prodWebsite)) {
+      throw new Error(
+        `Demo placeholder brand.websiteUrl ("${prodWebsite}") cannot be used when isDemoMode is false.`,
+      );
+    }
+  }
+
+  if (
+    config.brand.websiteUrl !== undefined &&
+    !config.brand.websiteUrl.trim().startsWith("https://")
+  ) {
+    throw new Error(
+      `brand.websiteUrl ("${config.brand.websiteUrl}") must use HTTPS.`,
+    );
+  }
+
+  if (
+    config.disclosures.auditReportsFolderUrl !== undefined &&
+    !config.disclosures.auditReportsFolderUrl.trim().startsWith("https://")
+  ) {
+    throw new Error(
+      `disclosures.auditReportsFolderUrl ("${config.disclosures.auditReportsFolderUrl}") must use HTTPS.`,
+    );
   }
 
   if (config.escalationMatrix.length !== REQUIRED_ESCALATION_DESIGNATIONS.length) {

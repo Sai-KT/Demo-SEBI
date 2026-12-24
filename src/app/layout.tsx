@@ -18,6 +18,7 @@ const inter = Inter({
 const sourceSerif4 = Source_Serif_4({
   subsets: ["latin"],
   weight: ["600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-source-serif-4",
   display: "swap",
 });
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${sourceSerif4.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-white font-sans text-slate-900 antialiased">
@@ -57,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main
           id="main-content"
           tabIndex={-1}
-          className="flex-1 focus:outline-none"
+          className="flex-1 scroll-mt-24 focus:outline-none"
         >
           {children}
         </main>

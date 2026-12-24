@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CopyButton } from "@/components/ui/CopyButton";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { clientConfig } from "@/config/clientConfig";
 
@@ -28,7 +29,7 @@ function DemoValidQrGuideSvg() {
       role="img"
       aria-label="Illustrative placeholder diagram showing the green triangle and white thumbs-up verification mark used on @valid UPI QR codes"
       viewBox="0 0 220 220"
-      className="h-[220px] w-[220px] rounded-md border border-slate-300 bg-white"
+      className="aspect-square h-auto w-full max-w-[220px] rounded-md border border-slate-300 bg-white"
     >
       {/* Stylized abstract finder corners — not a scannable QR code */}
       <rect x="18" y="18" width="44" height="44" rx="4" fill="none" stroke="#0F2942" strokeWidth="6" />
@@ -85,7 +86,7 @@ export function UpiVerificationCard() {
   ] as const;
 
   return (
-    <div className="print-avoid-break rounded-lg border border-slate-200 bg-white p-6 sm:p-8">
+    <div className="paper-elevation print-avoid-break rounded-lg border border-slate-200 border-t-2 border-t-[#B58D3D] bg-white p-5 sm:p-8 print:border-t-slate-900">
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         {/* Left Column: Handle, Bank Details & SEBI Check */}
         <div className="min-w-0 lg:col-span-7">
@@ -101,9 +102,17 @@ export function UpiVerificationCard() {
               Verified @valid UPI ID
               {isDemoMode ? " (Demo Placeholder)" : ""}
             </p>
-            <p className="mt-1 font-mono text-base font-semibold break-all text-slate-900 sm:text-lg">
-              {payments.validUpiId}
-            </p>
+            <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
+              <p className="font-mono text-base font-semibold break-all text-slate-900 sm:text-lg">
+                {payments.validUpiId}
+              </p>
+              <CopyButton
+                value={payments.validUpiId}
+                label="Copy"
+                copiedLabel="Copied"
+                ariaLabel={`Copy @valid UPI ID ${payments.validUpiId}`}
+              />
+            </div>
           </div>
 
           <dl className="mt-5 divide-y divide-slate-200 border-y border-slate-200 text-sm">
@@ -144,7 +153,7 @@ export function UpiVerificationCard() {
         </div>
 
         {/* Right Column: Zero-404 QR Presentation */}
-        <div className="flex flex-col items-center rounded-lg border border-slate-200 bg-[#FAF9F6] p-6 text-center lg:col-span-5 print:bg-white">
+        <div className="flex flex-col items-center rounded-lg border border-slate-200 bg-[#FAF9F6] p-4 text-center sm:p-6 lg:col-span-5 print:bg-white">
           <p className="mb-4 text-xs font-semibold tracking-widest text-slate-700 uppercase">
             {isDemoMode
               ? "Illustrative @valid UPI QR Guide"
@@ -160,7 +169,7 @@ export function UpiVerificationCard() {
               width={220}
               height={220}
               unoptimized
-              className="h-[220px] w-[220px] rounded-md border border-slate-300 bg-white object-contain"
+              className="aspect-square h-auto w-full max-w-[220px] rounded-md border border-slate-300 bg-white object-contain"
             />
           )}
 

@@ -21,13 +21,16 @@ export function DataTable({
 }: DataTableProps) {
   return (
     <div
-      className={`overflow-x-auto rounded-lg border border-slate-200 bg-white ${className}`.trim()}
+      role="region"
+      aria-label={caption}
+      tabIndex={0}
+      className={`paper-elevation overflow-x-auto rounded-lg border border-slate-200 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${className}`.trim()}
     >
       <table className={`w-full border-collapse text-left ${minWidthClassName}`}>
         <caption
           className={
             captionVisible
-              ? "border-b border-slate-200 bg-slate-50 px-4 py-3 text-left text-sm font-semibold text-slate-900 print:bg-white"
+              ? "border-b border-slate-200 bg-[#FAF9F6] px-4 py-3 text-left text-sm font-semibold text-slate-900 print:bg-white"
               : "sr-only"
           }
         >
@@ -50,7 +53,7 @@ export function DataTableHead({
 }: DataTableSectionProps) {
   return (
     <thead
-      className={`bg-slate-100 text-xs font-semibold tracking-wide text-slate-900 uppercase print:bg-white ${className}`.trim()}
+      className={`border-b border-slate-300 bg-[#FAF9F6] text-xs font-semibold tracking-wider text-slate-900 uppercase print:bg-white ${className}`.trim()}
     >
       {children}
     </thead>
@@ -76,8 +79,8 @@ export function DataTableRow({
   className = "",
 }: DataTableRowProps) {
   const rowClasses = summary
-    ? "bg-slate-50 font-semibold text-slate-900 print:bg-white"
-    : "bg-white even:bg-slate-50/50 print:even:bg-white";
+    ? "border-t-2 border-slate-300 bg-slate-50 font-semibold text-slate-900 print:bg-white"
+    : "bg-white transition-colors duration-150 ease-out even:bg-slate-50/50 hover:bg-slate-50/90 print:even:bg-white print:hover:bg-white";
 
   return (
     <tr className={`print-avoid-break ${rowClasses} ${className}`.trim()}>
@@ -108,7 +111,7 @@ export function DataTableHeaderCell({
       scope="col"
       colSpan={colSpan}
       rowSpan={rowSpan}
-      className={`border-b border-slate-200 px-4 py-3 align-bottom ${alignmentClass} ${className}`.trim()}
+      className={`border-b border-slate-300 px-4 py-3.5 align-bottom ${alignmentClass} ${className}`.trim()}
     >
       {children}
     </th>

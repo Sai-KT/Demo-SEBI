@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 export interface PageHeaderProps {
   eyebrow?: string;
@@ -19,27 +19,47 @@ export function PageHeader({
   const containerWidth = narrow ? "max-w-4xl" : "max-w-6xl";
 
   return (
-    <div className="border-b border-slate-200 bg-slate-50 print:bg-white">
+    <div className="border-b border-slate-200 bg-[#FAF9F6] print:bg-white">
       <div
         className={`mx-auto px-4 py-10 sm:px-6 sm:py-12 lg:px-8 ${containerWidth}`}
       >
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
             {eyebrow ? (
-              <p className="mb-2 text-xs font-semibold tracking-widest text-[#1D4ED8] uppercase print:text-slate-700">
-                {eyebrow}
+              <p
+                className="editorial-fade-up mb-3 flex items-center gap-2.5 text-xs font-semibold tracking-widest text-[#1D4ED8] uppercase print:text-slate-700"
+                style={{ "--enter-delay": "0ms" } as CSSProperties}
+              >
+                <span
+                  aria-hidden="true"
+                  className="editorial-brass-draw h-0.5 w-8 shrink-0 bg-[#B58D3D] print:bg-slate-400"
+                />
+                <span>{eyebrow}</span>
               </p>
             ) : null}
-            <h1 className="font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
+            <h1
+              className="editorial-fade-up font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl"
+              style={{ "--enter-delay": "160ms" } as CSSProperties}
+            >
               {title}
             </h1>
             {description ? (
-              <p className="mt-3 max-w-prose text-base leading-7 text-slate-700">
+              <p
+                className="editorial-fade-up mt-3 max-w-2xl text-base leading-7 text-slate-700"
+                style={{ "--enter-delay": "300ms" } as CSSProperties}
+              >
                 {description}
               </p>
             ) : null}
           </div>
-          {metaSlot ? <div className="shrink-0">{metaSlot}</div> : null}
+          {metaSlot ? (
+            <div
+              className="editorial-fade-up shrink-0"
+              style={{ "--enter-delay": "300ms" } as CSSProperties}
+            >
+              {metaSlot}
+            </div>
+          ) : null}
         </div>
       </div>
     </div>

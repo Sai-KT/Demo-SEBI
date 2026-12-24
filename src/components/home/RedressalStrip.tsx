@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { clientConfig } from "@/config/clientConfig";
 
 function ExternalLinkIcon() {
@@ -20,98 +21,62 @@ function ExternalLinkIcon() {
   );
 }
 
-const COMPLIANCE_DIRECTORY_LINKS = [
-  { label: "Investor Charter", href: "/investor-charter" },
-  { label: "Monthly Complaints Data", href: "/complaints-data" },
-  { label: "Grievance Redressal Matrix", href: "/grievance-redressal" },
-  { label: "Accessibility Statement", href: "/accessibility" },
-] as const;
+const LINK_CLASS =
+  "inline-flex min-h-[44px] items-center rounded-sm text-sm font-medium text-blue-700 underline underline-offset-4 transition-colors duration-150 ease-out hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
 
-/** Prominent homepage access to SMART ODR, SCORES 2.0, and core statutory pages. */
+/** Slim institutional redressal and portal strip flowing cleanly into the Footer. */
 export function RedressalStrip() {
   const { regulatoryLinks } = clientConfig;
-
-  const portalCards = [
-    {
-      title: "SEBI SMART ODR Portal",
-      description:
-        "If a dispute remains unresolved after exhausting direct and SCORES 2.0 redressal steps, investors may initiate online conciliation and arbitration through SEBI's SMART ODR platform.",
-      href: regulatoryLinks.smartOdr,
-      linkLabel: "Open SMART ODR Portal",
-    },
-    {
-      title: "SEBI SCORES 2.0 Portal",
-      description:
-        "Please first contact the Research Analyst directly (21-calendar-day resolution commitment). If unresolved or dissatisfied, lodge a formal grievance on SEBI's SCORES 2.0 portal.",
-      href: regulatoryLinks.scores,
-      linkLabel: "Open SEBI SCORES 2.0",
-    },
-  ] as const;
 
   return (
     <section
       aria-labelledby="redressal-portals-heading"
-      className="bg-white"
+      className="bg-white print:border-t print:border-slate-200"
     >
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-widest text-blue-700 uppercase print:text-slate-700">
-            Investor Protection &amp; Dispute Resolution
-          </p>
+      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+        <ScrollReveal
+          delayMs={60}
+          className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-8"
+        >
           <h2
             id="redressal-portals-heading"
-            className="mt-2 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
+            className="shrink-0 font-serif text-lg font-semibold text-slate-900"
           >
-            Direct Access to Regulatory Portals &amp; Disclosures
+            Investor Grievance &amp; Regulatory Portals
           </h2>
-        </div>
 
-        {/* Two Prominent External Portal Cards */}
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {portalCards.map((portal) => (
-            <article
-              key={portal.title}
-              className="print-avoid-break flex flex-col justify-between rounded-lg border border-slate-200 bg-slate-50 p-6 print:bg-white"
+          <nav
+            aria-label="Regulatory and grievance portals"
+            className="flex flex-wrap items-center gap-x-6 gap-y-1"
+          >
+            <a
+              href={regulatoryLinks.scores}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={LINK_CLASS}
             >
-              <div>
-                <h3 className="font-sans text-lg font-semibold text-slate-900">
-                  {portal.title}
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-slate-700">
-                  {portal.description}
-                </p>
-              </div>
-              <div className="mt-5">
-                <a
-                  href={portal.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center rounded-sm text-sm font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
-                >
-                  <span>{portal.linkLabel}</span>
-                  <ExternalLinkIcon />
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* 4-Link Compliance Directory Strip */}
-        <nav
-          aria-label="Standalone compliance pages"
-          className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4"
-        >
-          {COMPLIANCE_DIRECTORY_LINKS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="flex min-h-[44px] items-center justify-center rounded-md border border-slate-200 bg-white px-3 py-3 text-center text-sm leading-snug font-medium text-blue-700 underline underline-offset-4 transition-colors duration-150 ease-out hover:border-slate-300 hover:bg-slate-50 hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+              <span>SEBI SCORES 2.0</span>
+              <ExternalLinkIcon />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <a
+              href={regulatoryLinks.smartOdr}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={LINK_CLASS}
             >
-              {item.label}
+              <span>SMART ODR</span>
+              <ExternalLinkIcon />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+            <Link href="/grievance-redressal" className={LINK_CLASS}>
+              Grievance Escalation Matrix
             </Link>
-          ))}
-        </nav>
+            <Link href="/complaints-data" className={LINK_CLASS}>
+              Monthly Complaints Data
+            </Link>
+          </nav>
+        </ScrollReveal>
       </div>
     </section>
   );

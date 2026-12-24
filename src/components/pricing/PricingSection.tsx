@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { OnboardingModal } from "@/components/pricing/OnboardingModal";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import type { ServicePlan } from "@/types/config";
 
@@ -17,6 +18,12 @@ const INR_FORMATTER = new Intl.NumberFormat("en-IN", {
 function formatInr(amount: number): string {
   return `₹${INR_FORMATTER.format(amount)}`;
 }
+
+const BILLING_CADENCE_LABEL: Record<ServicePlan["billingCycle"], string> = {
+  Quarterly: "/ quarter",
+  "Half-Yearly": "/ 6 months",
+  Annual: "/ year",
+};
 
 /** Factual research plan cards paired with an anchored `#onboarding` trigger section. */
 export function PricingSection({ plans, isDemoMode }: PricingSectionProps) {
@@ -35,14 +42,26 @@ export function PricingSection({ plans, isDemoMode }: PricingSectionProps) {
     setIsModalOpen(true);
   }
 
+  const closeOnboarding = useCallback(() => {
+    setIsModalOpen(false);
+  }, []);
+
   return (
     <>
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {plans.map((plan) => (
-          <article
+        {plans.map((plan, index) => (
+          <ScrollReveal
             key={plan.id}
-            className="print-avoid-break flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 sm:p-8"
+            delayMs={index * 90}
+            className="flex"
           >
+            <article
+              className={`print-avoid-break flex w-full flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md sm:p-8 print:hover:translate-y-0 print:hover:shadow-none ${
+                plan.billingCycle === "Annual"
+                  ? "border-t-2 border-t-[#B58D3D] print:border-t-slate-900"
+                  : ""
+              }`}
+            >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-serif text-2xl font-semibold tracking-tight text-slate-900">
@@ -52,8 +71,13 @@ export function PricingSection({ plans, isDemoMode }: PricingSectionProps) {
               </div>
 
               <div className="mt-5 border-b border-slate-200 pb-5">
-                <p className="font-mono text-3xl font-semibold text-[#0F2942] tabular-nums print:text-slate-900">
-                  {formatInr(plan.priceInr)}
+                <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span className="font-mono text-3xl font-semibold text-[#0F2942] tabular-nums print:text-slate-900">
+                    {formatInr(plan.priceInr)}
+                  </span>
+                  <span className="text-sm font-medium text-slate-600">
+                    {BILLING_CADENCE_LABEL[plan.billingCycle]}
+                  </span>
                 </p>
                 <p className="mt-1.5 text-sm leading-6 text-slate-600">
                   {plan.gstNote}
@@ -89,6 +113,7 @@ export function PricingSection({ plans, isDemoMode }: PricingSectionProps) {
             <div className="no-print mt-8">
               <button
                 type="button"
+                aria-label={`Request onboarding for ${plan.name}`}
                 onClick={(event) => openOnboarding(plan.id, event.currentTarget)}
                 className="inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 ease-out hover:bg-[#163A5C] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
@@ -96,38 +121,43 @@ export function PricingSection({ plans, isDemoMode }: PricingSectionProps) {
               </button>
             </div>
           </article>
+          </ScrollReveal>
         ))}
       </div>
 
       {/* Anchored Onboarding Entry Point (target for Footer /pricing#onboarding) */}
       <div
         id="onboarding"
-        className="print-avoid-break mt-8 scroll-mt-24 rounded-lg border border-slate-200 bg-[#FAF9F6] p-6 sm:flex sm:items-center sm:justify-between sm:gap-6 print:bg-white"
+        className="print-avoid-break mt-8 scroll-mt-24 rounded-lg border border-slate-200 bg-[#FAF9F6] p-6 print:bg-white"
       >
-        <div className="min-w-0">
-          <h3 className="font-serif text-xl font-semibold text-slate-900">
-            Begin Onboarding Request
-          </h3>
-          <p className="mt-1.5 max-w-prose text-sm leading-6 text-slate-700">
-            Submit your contact preferences, disability-status accessibility
-            requirement, and MITC acknowledgment. KYC verification and
-            verifiable consent are completed prior to any fee payment.
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={(event) =>
-            openOnboarding(plans[0]?.id ?? "", event.currentTarget)
-          }
-          className="no-print mt-4 inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-900 transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none sm:mt-0"
+        <ScrollReveal
+          delayMs={60}
+          className="sm:flex sm:items-center sm:justify-between sm:gap-6"
         >
-          Open Onboarding Form
-        </button>
+          <div className="min-w-0">
+            <h3 className="font-serif text-xl font-semibold text-slate-900">
+              Begin Onboarding Request
+            </h3>
+            <p className="mt-1.5 max-w-prose text-sm leading-6 text-slate-700">
+              KYC verification and verifiable MITC consent are completed before
+              any fee payment.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={(event) =>
+              openOnboarding(plans[0]?.id ?? "", event.currentTarget)
+            }
+            className="no-print mt-4 inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-900 transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none sm:mt-0"
+          >
+            Open Onboarding Form
+          </button>
+        </ScrollReveal>
       </div>
 
       <OnboardingModal
         isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
+        onClose={closeOnboarding}
         initialPlanId={selectedPlanId}
         plans={plans}
         isDemoMode={isDemoMode}

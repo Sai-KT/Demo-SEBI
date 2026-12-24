@@ -3,6 +3,7 @@ import { PrintButton } from "@/components/compliance/PrintButton";
 import { PricingSection } from "@/components/pricing/PricingSection";
 import { UpiVerificationCard } from "@/components/pricing/UpiVerificationCard";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { clientConfig } from "@/config/clientConfig";
 import { sebiStaticTexts } from "@/data/sebiStaticTexts";
 
@@ -32,14 +33,14 @@ const FEE_POLICY_TILES = [
 
 /** Subscription plans, statutory fee/refund disclosures, and verified payment channels. */
 export default function PricingPage() {
-  const { brand, isDemoMode, plans } = clientConfig;
+  const { isDemoMode, plans } = clientConfig;
 
   return (
     <>
       <PageHeader
         eyebrow="Research Services & Fee Transparency"
         title="Research Plans, Fee Rules & Payment Verification"
-        description={`Transparent fee schedule for general equity research subscriptions offered by ${brand.tradeName} (SEBI Reg. No.: ${brand.sebiRegNo}). Services cover non-personalized research reports only.`}
+        description="Transparent fixed fees and @valid UPI verification for general equity research subscriptions."
         metaSlot={<PrintButton label="Print / Save Clean Copy" />}
       />
 
@@ -48,15 +49,10 @@ export default function PricingPage() {
         <section aria-labelledby="research-plans-heading">
           <h2
             id="research-plans-heading"
-            className="font-serif text-2xl font-semibold tracking-tight text-slate-900"
+            className="mb-6 font-serif text-2xl font-semibold tracking-tight text-slate-900"
           >
             Available Research Plans
           </h2>
-          <p className="mt-2 mb-6 max-w-prose text-base leading-7 text-slate-700">
-            All subscription fees are fixed, published upfront, and strictly
-            within SEBI fee limits for Individual and HUF clients. No payment is
-            collected on this page prior to KYC and verifiable MITC consent.
-          </p>
           <PricingSection plans={plans} isDemoMode={isDemoMode} />
         </section>
 
@@ -73,28 +69,33 @@ export default function PricingPage() {
           </h2>
 
           <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {FEE_POLICY_TILES.map((tile) => (
-              <div
+            {FEE_POLICY_TILES.map((tile, index) => (
+              <ScrollReveal
                 key={tile.value}
-                className="print-avoid-break rounded-lg border border-slate-200 bg-[#FAF9F6] p-5 print:bg-white"
+                delayMs={index * 90}
+                className="flex"
               >
-                <p className="font-mono text-lg font-semibold text-[#0F2942] tabular-nums print:text-slate-900">
-                  {tile.value}
-                </p>
-                <p className="mt-1.5 text-sm leading-5 text-slate-700">
-                  {tile.label}
-                </p>
-              </div>
+                <div className="print-avoid-break w-full rounded-lg border border-slate-200 bg-[#FAF9F6] p-5 print:bg-white">
+                  <p className="font-mono text-lg font-semibold text-[#0F2942] tabular-nums print:text-slate-900">
+                    {tile.value}
+                  </p>
+                  <p className="mt-1.5 text-sm leading-5 text-slate-700">
+                    {tile.label}
+                  </p>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
 
-          <div className="print-avoid-break mt-6 rounded-lg border border-slate-200 bg-white p-6">
-            <ul className="max-w-prose list-disc space-y-2.5 pl-6 text-base leading-7 text-slate-700 marker:text-slate-500">
-              {sebiStaticTexts.feeAndRefundPolicyPoints.map((point) => (
-                <li key={point}>{point}</li>
-              ))}
-            </ul>
-          </div>
+          <ScrollReveal delayMs={60}>
+            <div className="print-avoid-break mt-6 rounded-lg border border-slate-200 bg-white p-6">
+              <ul className="max-w-prose list-disc space-y-2.5 pl-6 text-base leading-7 text-slate-700 marker:text-slate-500">
+                {sebiStaticTexts.feeAndRefundPolicyPoints.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          </ScrollReveal>
         </section>
 
         {/* Section 3: Official Payment Channels & SEBI Check */}
@@ -102,17 +103,15 @@ export default function PricingPage() {
           aria-labelledby="payment-verification-heading"
           className="border-t border-slate-200 pt-12"
         >
-          <h2
-            id="payment-verification-heading"
-            className="font-serif text-2xl font-semibold tracking-tight text-slate-900"
-          >
-            Official Payment Channels &amp; SEBI Check Verification
-          </h2>
-          <p className="mt-2 mb-6 max-w-prose text-base leading-7 text-slate-700">
-            Always verify recipient credentials independently on SEBI Check
-            before initiating any bank transfer or UPI payment.
-          </p>
-          <UpiVerificationCard />
+          <ScrollReveal>
+            <h2
+              id="payment-verification-heading"
+              className="mb-6 font-serif text-2xl font-semibold tracking-tight text-slate-900"
+            >
+              Official Payment Channels &amp; SEBI Check Verification
+            </h2>
+            <UpiVerificationCard />
+          </ScrollReveal>
         </section>
       </div>
     </>

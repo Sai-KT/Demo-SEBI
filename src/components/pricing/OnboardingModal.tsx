@@ -48,8 +48,54 @@ const FOCUSABLE_SELECTOR = [
 const INPUT_BASE_CLASS =
   "mt-1.5 block min-h-[44px] w-full rounded-md border border-border-strong bg-white px-3.5 py-2.5 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
 
+const SELECT_CLASS =
+  "block min-h-[44px] w-full appearance-none rounded-md border border-border-strong bg-white py-2.5 pr-10 pl-3.5 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
+
 const CHECKBOX_CLASS =
-  "mt-0.5 h-5 w-5 shrink-0 rounded border border-border-strong accent-[#0F2942] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
+  "relative z-10 mt-1 h-5 w-5 shrink-0 cursor-pointer rounded border border-border-strong accent-[#0F2942] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
+
+const ERROR_FIELD_IDS: Record<keyof OnboardingFormErrors, string> = {
+  fullName: "onboarding-full-name",
+  email: "onboarding-email",
+  mobile: "onboarding-mobile",
+  selectedPlanId: "onboarding-plan",
+  disabilityStatus: "onboarding-disability-status",
+  mitcAccepted: "onboarding-mitc-ack",
+};
+
+function SelectChevron() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-slate-700"
+    >
+      <path strokeLinecap="round" strokeLinejoin="round" d="m4 6 4 4 4-4" />
+    </svg>
+  );
+}
+
+function ExternalLinkIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      className="ml-1 inline-block h-3.5 w-3.5 shrink-0 align-[-0.125em]"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M6.25 3.75H3.75v8.5h8.5v-2.5M9.25 3.75h3v3M12.25 3.75 7.5 8.5"
+      />
+    </svg>
+  );
+}
 
 function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
@@ -79,6 +125,11 @@ function OnboardingModalContent({
   const titleRef = useRef<HTMLHeadingElement>(null);
   const confirmationHeadingRef = useRef<HTMLHeadingElement>(null);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -109,7 +160,7 @@ function OnboardingModalContent({
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
 
@@ -151,7 +202,7 @@ function OnboardingModalContent({
       document.removeEventListener("keydown", handleKeyDown);
       savedTrigger?.focus();
     };
-  }, [onClose, triggerRef]);
+  }, [triggerRef]);
 
   // Move focus cleanly into confirmation panel after valid submission.
   useEffect(() => {
@@ -213,7 +264,7 @@ function OnboardingModalContent({
 
   return (
     <div
-      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-[1px]"
+      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-[2px]"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -226,21 +277,21 @@ function OnboardingModalContent({
         aria-modal="true"
         aria-labelledby="onboarding-modal-title"
         aria-describedby="onboarding-modal-desc"
-        className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-lg border border-slate-300 bg-white p-6 shadow-xl sm:p-8"
+        className="flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-lg border border-slate-300 bg-white shadow-xl"
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b-2 border-[#B58D3D] bg-[#0F2942] px-6 py-4 text-white sm:px-8 sm:py-5">
           <div className="min-w-0">
             <h2
               ref={titleRef}
               id="onboarding-modal-title"
               tabIndex={-1}
-              className="font-serif text-2xl font-semibold tracking-tight text-slate-900 focus:outline-none"
+              className="font-serif text-xl font-semibold tracking-tight text-white focus:outline-none sm:text-2xl"
             >
               Onboarding Request
             </h2>
             <p
               id="onboarding-modal-desc"
-              className="mt-1 text-sm leading-6 text-slate-600"
+              className="mt-1 text-sm leading-6 text-slate-200"
             >
               No payment is collected here. Mandatory KYC verification and
               verifiable MITC consent precede any fee remittance.
@@ -250,7 +301,7 @@ function OnboardingModalContent({
             type="button"
             onClick={onClose}
             aria-label="Close onboarding request dialog"
-            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md border border-slate-300 bg-white text-slate-900 transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md border border-white/50 bg-transparent text-white transition-colors duration-150 ease-out hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2942] focus-visible:outline-none"
           >
             <svg
               aria-hidden="true"
@@ -269,11 +320,12 @@ function OnboardingModalContent({
           </button>
         </div>
 
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-6 sm:px-8">
         {submitted ? (
           <div
             role="status"
             aria-live="polite"
-            className="mt-6 space-y-5"
+            className="space-y-5"
           >
             <div className="space-y-3 rounded-lg border border-emerald-200 bg-[#ECFDF5] p-5 text-[#065F46]">
               <StatusBadge variant="verified">
@@ -329,14 +381,13 @@ function OnboardingModalContent({
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
+          <form onSubmit={handleSubmit} noValidate className="space-y-5">
             {errorEntries.length > 0 ? (
               <div
                 ref={errorSummaryRef}
                 role="alert"
-                aria-live="polite"
                 tabIndex={-1}
-                className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-900 focus:outline-none"
+                className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-900 focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 <p className="font-semibold">
                   Please review {errorEntries.length}{" "}
@@ -344,13 +395,18 @@ function OnboardingModalContent({
                 </p>
                 <ul className="mt-2 list-disc space-y-1 pl-5">
                   {errorEntries.map(([field, message]) => (
-                    <li key={field}>{message}</li>
+                    <li key={field}>
+                      <a
+                        href={`#${ERROR_FIELD_IDS[field]}`}
+                        className="rounded-sm underline underline-offset-4 hover:text-red-950 focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                      >
+                        {message}
+                      </a>
+                    </li>
                   ))}
                 </ul>
               </div>
-            ) : (
-              <div aria-live="polite" className="sr-only" />
-            )}
+            ) : null}
 
             <div>
               <label
@@ -398,6 +454,7 @@ function OnboardingModalContent({
                   name="email"
                   type="email"
                   autoComplete="email"
+                  spellCheck={false}
                   required
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
@@ -429,6 +486,7 @@ function OnboardingModalContent({
                   id="onboarding-mobile"
                   name="mobile"
                   type="tel"
+                  inputMode="tel"
                   autoComplete="tel"
                   required
                   value={mobile}
@@ -466,24 +524,27 @@ function OnboardingModalContent({
                 Research Plan{" "}
                 <span className="font-normal text-slate-600">(Required)</span>
               </label>
-              <select
-                id="onboarding-plan"
-                name="selectedPlanId"
-                required
-                value={selectedPlanId}
-                onChange={(event) => setSelectedPlanId(event.target.value)}
-                aria-invalid={Boolean(errors.selectedPlanId)}
-                aria-describedby={
-                  errors.selectedPlanId ? "onboarding-plan-error" : undefined
-                }
-                className={INPUT_BASE_CLASS}
-              >
-                {plans.map((plan) => (
-                  <option key={plan.id} value={plan.id}>
-                    {plan.name} ({plan.billingCycle})
-                  </option>
-                ))}
-              </select>
+              <div className="relative mt-1.5">
+                <select
+                  id="onboarding-plan"
+                  name="selectedPlanId"
+                  required
+                  value={selectedPlanId}
+                  onChange={(event) => setSelectedPlanId(event.target.value)}
+                  aria-invalid={Boolean(errors.selectedPlanId)}
+                  aria-describedby={
+                    errors.selectedPlanId ? "onboarding-plan-error" : undefined
+                  }
+                  className={SELECT_CLASS}
+                >
+                  {plans.map((plan) => (
+                    <option key={plan.id} value={plan.id}>
+                      {plan.name} ({plan.billingCycle})
+                    </option>
+                  ))}
+                </select>
+                <SelectChevron />
+              </div>
               {errors.selectedPlanId ? (
                 <p
                   id="onboarding-plan-error"
@@ -502,27 +563,30 @@ function OnboardingModalContent({
                 Disability Status{" "}
                 <span className="font-normal text-slate-600">(Required)</span>
               </label>
-              <select
-                id="onboarding-disability-status"
-                name="disabilityStatus"
-                required
-                value={disabilityStatus}
-                onChange={(event) => setDisabilityStatus(event.target.value)}
-                aria-invalid={Boolean(errors.disabilityStatus)}
-                aria-describedby={
-                  errors.disabilityStatus
-                    ? "onboarding-disability-hint onboarding-disability-error"
-                    : "onboarding-disability-hint"
-                }
-                className={INPUT_BASE_CLASS}
-              >
-                <option value="">Select an option</option>
-                {DISABILITY_STATUS_OPTIONS.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
+              <div className="relative mt-1.5">
+                <select
+                  id="onboarding-disability-status"
+                  name="disabilityStatus"
+                  required
+                  value={disabilityStatus}
+                  onChange={(event) => setDisabilityStatus(event.target.value)}
+                  aria-invalid={Boolean(errors.disabilityStatus)}
+                  aria-describedby={
+                    errors.disabilityStatus
+                      ? "onboarding-disability-hint onboarding-disability-error"
+                      : "onboarding-disability-hint"
+                  }
+                  className={SELECT_CLASS}
+                >
+                  <option value="">Select an option</option>
+                  {DISABILITY_STATUS_OPTIONS.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+                <SelectChevron />
+              </div>
               <p
                 id="onboarding-disability-hint"
                 className="mt-1.5 text-sm leading-5 text-slate-600"
@@ -553,7 +617,7 @@ function OnboardingModalContent({
                 />
                 <label
                   htmlFor="onboarding-assisted-callback"
-                  className="text-sm leading-6 text-slate-800"
+                  className="-ml-3 cursor-pointer py-1 pl-3 text-sm leading-6 text-slate-800"
                 >
                   Request an assisted onboarding callback from our team.
                 </label>
@@ -576,7 +640,7 @@ function OnboardingModalContent({
                   />
                   <label
                     htmlFor="onboarding-mitc-ack"
-                    className="text-sm leading-6 text-slate-800"
+                    className="-ml-3 cursor-pointer py-1 pl-3 text-sm leading-6 text-slate-800"
                   >
                     I confirm that I have reviewed the{" "}
                     <a
@@ -585,7 +649,8 @@ function OnboardingModalContent({
                       rel="noopener noreferrer"
                       className="rounded-sm font-medium text-blue-700 underline underline-offset-4 hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                     >
-                      Most Important Terms &amp; Conditions (MITC)
+                      <span>Most Important Terms &amp; Conditions (MITC)</span>
+                      <ExternalLinkIcon />
                       <span className="sr-only"> (opens in a new tab)</span>
                     </a>{" "}
                     and understand that KYC verification and verifiable consent
@@ -621,6 +686,7 @@ function OnboardingModalContent({
             </div>
           </form>
         )}
+        </div>
       </div>
     </div>
   );

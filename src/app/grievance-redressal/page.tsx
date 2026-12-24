@@ -10,6 +10,7 @@ import {
   DataTableRow,
 } from "@/components/ui/DataTable";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { StatutoryCallout } from "@/components/ui/StatutoryCallout";
 import { clientConfig } from "@/config/clientConfig";
 
@@ -61,7 +62,7 @@ export default function GrievanceRedressalPage() {
       <PageHeader
         eyebrow="Investor Grievance Redressal"
         title="Grievance Redressal & Escalation Matrix"
-        description={`Investors may raise grievances directly with ${brand.tradeName} under a 21-calendar-day resolution commitment, or escalate unresolved matters through SEBI SCORES 2.0 and SMART ODR.`}
+        description="Direct 21-day grievance resolution, SEBI escalation portals, and the 5-row matrix."
         metaSlot={<PrintButton />}
       />
 
@@ -74,15 +75,16 @@ export default function GrievanceRedressalPage() {
           >
             Three-Step Grievance Redressal Process
           </h2>
-          <p className="mt-2 max-w-prose text-base leading-7 text-slate-700">
-            Please follow the sequential escalation stages below for timely
-            review and formal dispute resolution.
-          </p>
 
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
-            <article className="print-avoid-break rounded-lg border border-slate-200 bg-white p-6">
-              <p className="font-mono text-sm font-semibold tracking-wider text-blue-700 tabular-nums print:text-slate-700">
-                01
+            <ScrollReveal delayMs={0} className="flex">
+            <article className="print-avoid-break w-full rounded-lg border border-slate-200 bg-white p-6">
+              <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#0F2942] tabular-nums print:text-slate-900">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58D3D] print:bg-slate-500"
+                />
+                <span>01</span>
               </p>
               <h3 className="mt-3 font-sans text-lg font-semibold text-slate-900">
                 Write Directly to the Research Analyst (21-Day SLA)
@@ -135,11 +137,17 @@ export default function GrievanceRedressalPage() {
                 </div>
               </dl>
             </article>
+            </ScrollReveal>
 
-            <article className="print-avoid-break flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-6">
+            <ScrollReveal delayMs={120} className="flex">
+            <article className="print-avoid-break flex w-full flex-col justify-between rounded-lg border border-slate-200 bg-white p-6">
               <div>
-                <p className="font-mono text-sm font-semibold tracking-wider text-blue-700 tabular-nums print:text-slate-700">
-                  02
+                <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#0F2942] tabular-nums print:text-slate-900">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58D3D] print:bg-slate-500"
+                  />
+                  <span>02</span>
                 </p>
                 <h3 className="mt-3 font-sans text-lg font-semibold text-slate-900">
                   Escalate via SEBI SCORES 2.0
@@ -163,11 +171,17 @@ export default function GrievanceRedressalPage() {
                 </a>
               </div>
             </article>
+            </ScrollReveal>
 
-            <article className="print-avoid-break flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-6">
+            <ScrollReveal delayMs={240} className="flex">
+            <article className="print-avoid-break flex w-full flex-col justify-between rounded-lg border border-slate-200 bg-white p-6">
               <div>
-                <p className="font-mono text-sm font-semibold tracking-wider text-blue-700 tabular-nums print:text-slate-700">
-                  03
+                <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#0F2942] tabular-nums print:text-slate-900">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58D3D] print:bg-slate-500"
+                  />
+                  <span>03</span>
                 </p>
                 <h3 className="mt-3 font-sans text-lg font-semibold text-slate-900">
                   Initiate Online Dispute Resolution (SMART ODR)
@@ -191,27 +205,25 @@ export default function GrievanceRedressalPage() {
                 </a>
               </div>
             </article>
+            </ScrollReveal>
           </div>
         </section>
 
         {/* Section 2: Mandatory 5-Row Escalation Matrix Table */}
         <section aria-labelledby="escalation-matrix-heading">
-          <h2
-            id="escalation-matrix-heading"
-            className="font-serif text-2xl font-semibold tracking-tight text-slate-900"
-          >
-            Official Escalation Matrix
-          </h2>
-          <p className="mt-2 max-w-prose text-base leading-7 text-slate-700">
-            All five statutory escalation levels are listed below in accordance
-            with SEBI disclosure requirements.
-          </p>
+          <ScrollReveal>
+            <h2
+              id="escalation-matrix-heading"
+              className="font-serif text-2xl font-semibold tracking-tight text-slate-900"
+            >
+              Official Escalation Matrix
+            </h2>
 
-          <DataTable
-            caption={`Official Grievance Escalation Matrix for ${brand.tradeName}`}
-            minWidthClassName="min-w-[860px]"
-            className="mt-6"
-          >
+            <DataTable
+              caption={`Official Grievance Escalation Matrix for ${brand.tradeName}`}
+              minWidthClassName="min-w-[860px]"
+              className="mt-6"
+            >
             <DataTableHead>
               <DataTableRow>
                 <DataTableHeaderCell>
@@ -261,31 +273,34 @@ export default function GrievanceRedressalPage() {
               ))}
             </DataTableBody>
           </DataTable>
+          </ScrollReveal>
         </section>
 
         {/* Section 3: Related Statutory Resources */}
         <section aria-label="Related statutory resources" className="no-print">
-          <StatutoryCallout title="Related Statutory Resources">
-            <p>
-              Investors may also review monthly complaint disposal statistics
-              or reach the Accessibility Nodal Officer for Persons with
-              Disabilities:
-            </p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
-              <Link
-                href="/complaints-data"
-                className={`inline-flex min-h-[44px] items-center font-medium ${INLINE_LINK_CLASS}`}
-              >
-                Monthly Complaints Data (Annexure E)
-              </Link>
-              <Link
-                href="/accessibility"
-                className={`inline-flex min-h-[44px] items-center font-medium ${INLINE_LINK_CLASS}`}
-              >
-                Digital Accessibility &amp; Nodal Officer Support
-              </Link>
-            </div>
-          </StatutoryCallout>
+          <ScrollReveal>
+            <StatutoryCallout title="Related Statutory Resources">
+              <p>
+                Investors may also review monthly complaint disposal statistics
+                or reach the Accessibility Nodal Officer for Persons with
+                Disabilities:
+              </p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
+                <Link
+                  href="/complaints-data"
+                  className={`inline-flex min-h-[44px] items-center font-medium ${INLINE_LINK_CLASS}`}
+                >
+                  Monthly Complaints Data (Annexure E)
+                </Link>
+                <Link
+                  href="/accessibility"
+                  className={`inline-flex min-h-[44px] items-center font-medium ${INLINE_LINK_CLASS}`}
+                >
+                  Digital Accessibility &amp; Nodal Officer Support
+                </Link>
+              </div>
+            </StatutoryCallout>
+          </ScrollReveal>
         </section>
       </div>
     </>

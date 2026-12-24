@@ -15,7 +15,7 @@ export function DemoBanner() {
       aria-label="Template preview notice"
       className="no-print border-b border-amber-300 bg-[#FEF3C7] text-[#78350F]"
     >
-      <div className="mx-auto max-w-6xl px-4 py-2 text-center text-sm leading-5 font-medium sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-1.5 text-center text-xs leading-5 font-medium sm:px-6 lg:px-8">
         {clientConfig.demoBannerText}
       </div>
     </div>

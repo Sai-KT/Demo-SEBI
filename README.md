@@ -17,18 +17,22 @@ A reusable, config-driven, institutional-grade website template built for Indian
 
 ---
 
-## Route Architecture (7 Routes + `robots.txt`)
+## Route Architecture (10 Public Routes + `robots.txt` + `sitemap.xml`)
 
 | Route | Purpose |
 | :--- | :--- |
-| `/` | Institutional homepage with registration dossier, research methodology, fictional report anatomy, `INH` vs. `INA` boundary statement, and prominent SMART ODR & SCORES 2.0 links |
-| `/pricing` | Factual research plans, `#onboarding` entry point, accessible Onboarding Request modal, statutory fee cap (`₹1,51,000/yr`) & refund rules, and `@valid` UPI / SEBI Check verification card |
+| `/` | 6-band editorial homepage: Hero + dossier + statutory ledger, asymmetric Practice/Analyst & Scope boundary, layered report specimen + 4-stage governance flow, Four Checks due diligence, single-open FAQ accordion, and prominent SMART ODR & SCORES 2.0 strip |
+| `/pricing` | Factual research plans, `#onboarding` entry point, accessible Onboarding Request modal, statutory fee cap (`₹1,51,000/yr`) & refund rules, and `@valid` UPI / SEBI Check verification card with 1-click Copy |
 | `/investor-charter` | Print-ready semantic HTML SEBI Annexure D Investor Charter with in-page jump navigation |
 | `/complaints-data` | SEBI Annexure E monthly, FY-trend, and annual complaint disposal tables (3 official rows, impersonation line, `*`/`#`/`^` footnotes) with build-time math verification |
 | `/grievance-redressal` | 3-step grievance escalation flow (21-day SLA, SCORES 2.0, SMART ODR) and mandatory 5-row Escalation Matrix |
-| `/disclosures` | Verbatim Para 11.2(iii) disclaimer, Conflict of Interest disclosures, Regulation 19(vii) AI-usage statement, MITC (Annexure B), impersonation alert slot, and Annual Compliance Audit Status table |
+| `/disclosures` | Numbered Swiss jump index (`01`–`05`), verbatim Para 11.2(iii) disclaimer, Conflict of Interest, Regulation 19(vii) AI-usage statement, MITC (Annexure B), impersonation alert slot, and Annual Compliance Audit Status table (with optional signed audit folder link) |
 | `/accessibility` | WCAG 2.1 AA / GIGW / IS 17802 accessibility statement, Nodal Officer details, and CAPTCHA-free barrier-reporting form |
-| `/robots.txt` | Generated dynamically from `src/app/robots.ts` (`Disallow: /` in Demo Mode, `Allow: /` in live production) |
+| `/contact` | Official registered office & contact ledger with 1-click Copy, designated statutory officers directory, scope/grievance routing callout, and CAPTCHA-free general inquiry form |
+| `/terms` | Print-ready general website Terms of Use operating alongside SEBI-mandated MITC |
+| `/privacy-policy` | Privacy-first policy documenting zero third-party ad trackers and statutory retention rules |
+| `/robots.txt` | Generated dynamically from `src/app/robots.ts` (`Disallow: /` in Demo Mode; `Allow: /` + `Sitemap:` when live) |
+| `/sitemap.xml` | Generated dynamically from `src/app/sitemap.ts` (empty `<urlset>` in Demo Mode; all 10 live URLs when `isDemoMode: false`) |
 
 ---
 

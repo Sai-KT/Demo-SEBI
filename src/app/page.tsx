@@ -1,17 +1,18 @@
+import { FaqSection } from "@/components/home/FaqSection";
 import { HeroSection } from "@/components/home/HeroSection";
-import { ProcessSection } from "@/components/home/ProcessSection";
+import { PracticeAndScopeSection } from "@/components/home/PracticeAndScopeSection";
 import { RedressalStrip } from "@/components/home/RedressalStrip";
 import { SampleReportPreview } from "@/components/home/SampleReportPreview";
-import { ScopeBoundarySection } from "@/components/home/ScopeBoundarySection";
+import { clientConfig } from "@/config/clientConfig";
 
-/** Institutional homepage composing pure Server Component sections. */
+/** Institutional homepage arranged in 4 calm editorial bands plus a slim redressal bar. */
 export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <ProcessSection />
+      <PracticeAndScopeSection />
       <SampleReportPreview />
-      <ScopeBoundarySection />
+      <FaqSection faqs={clientConfig.faqs} />
       <RedressalStrip />
     </>
   );

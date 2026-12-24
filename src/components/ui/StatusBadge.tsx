@@ -23,7 +23,7 @@ export function StatusBadge({
 }: StatusBadgeProps) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium tracking-wide whitespace-nowrap print:border-slate-400 print:bg-white print:text-slate-900 ${VARIANT_CLASSES[variant]} ${className}`.trim()}
+      className={`inline-flex max-w-full items-center rounded-full border px-2.5 py-0.5 text-center text-xs leading-snug font-medium tracking-wide whitespace-normal sm:whitespace-nowrap print:border-slate-400 print:bg-white print:text-slate-900 ${VARIANT_CLASSES[variant]} ${className}`.trim()}
     >
       {children}
     </span>

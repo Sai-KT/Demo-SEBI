@@ -1,5 +1,7 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { StatusBadge } from "@/components/ui/StatusBadge";
+import { MeridianCrest } from "@/components/ui/BrandLogo";
+import { CopyButton } from "@/components/ui/CopyButton";
 import { clientConfig } from "@/config/clientConfig";
 
 function ExternalLinkIcon() {
@@ -10,7 +12,7 @@ function ExternalLinkIcon() {
       fill="none"
       stroke="currentColor"
       strokeWidth={1.5}
-      className="ml-1 inline-block h-3.5 w-3.5 shrink-0 align-[-0.125em]"
+      className="ml-1 inline-block h-3.5 w-3.5 shrink-0 align-[-0.125em] transition-transform duration-200 ease-out group-hover:translate-x-0.5"
     >
       <path
         strokeLinecap="round"
@@ -21,139 +23,216 @@ function ExternalLinkIcon() {
   );
 }
 
-/** Two-column institutional hero pairing editorial identity with a registration dossier. */
-export function HeroSection() {
-  const { brand, regulatoryLinks } = clientConfig;
+const INR_FORMATTER = new Intl.NumberFormat("en-IN", {
+  maximumFractionDigits: 0,
+});
 
-  const credentialRows = [
-    {
-      label: "Registered Name",
-      value: brand.registeredName,
-      mono: false,
-      emphasize: false,
-    },
-    {
-      label: "SEBI Registration No.",
-      value: brand.sebiRegNo,
-      mono: true,
-      emphasize: true,
-    },
-    {
-      label: "BSE (RAASB) Enlistment No.",
-      value: brand.bseEnlistmentNo,
-      mono: true,
-      emphasize: false,
-    },
-    {
-      label: "Registration Type",
-      value: brand.registrationType,
-      mono: false,
-      emphasize: false,
-    },
-    {
-      label: "Validity",
-      value: brand.registrationValidity,
-      mono: false,
-      emphasize: false,
-    },
+/** Calm editorial hero presenting core RA identity and statutory dossier above the fold. */
+export function HeroSection() {
+  const { analystProfile, brand, payments, regulatoryLinks } = clientConfig;
+  const trustItems = [
+    "BSE Enlisted",
+    `₹${INR_FORMATTER.format(payments.feeCapInrPerYear)}/yr Fee Cap`,
+    "@valid UPI Only",
   ] as const;
 
   return (
     <section className="border-b border-slate-200 bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Editorial Positioning & Primary Actions */}
-          <div className="min-w-0 lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-2">
-              <StatusBadge variant="verified">
+      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Left Column: Crisp Identity Eyebrow, Headline, One-Line Subtitle & Two Buttons */}
+          <div className="min-w-0 lg:col-span-6 lg:border-r lg:border-slate-200/80 lg:pr-10">
+            <div
+              className="editorial-fade-up space-y-1 font-mono text-xs tracking-[0.14em] uppercase"
+              style={{ "--enter-delay": "0ms" } as CSSProperties}
+            >
+              <p className="flex items-center gap-2.5 font-semibold text-slate-900">
+                <span
+                  aria-hidden="true"
+                  className="editorial-brass-draw h-0.5 w-6 shrink-0 bg-[#B58D3D] print:bg-slate-400"
+                />
+                <span>{brand.tradeName}</span>
+              </p>
+              <p className="pl-[34px] text-slate-600">
                 SEBI-Registered Research Analyst
-              </StatusBadge>
-              {brand.isPartTimeRA ? (
-                <StatusBadge variant="neutral">
-                  Part-Time Research Analyst
-                </StatusBadge>
-              ) : null}
+              </p>
             </div>
 
-            <h1 className="mt-5 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl lg:leading-[1.12]">
-              {brand.tradeName}
+            <h1
+              className="editorial-fade-up mt-6 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-[3.15rem] lg:leading-[1.09]"
+              style={{ "--enter-delay": "180ms" } as CSSProperties}
+            >
+              Independent equity research, built on{" "}
+              <em className="font-serif font-semibold italic">verifiable</em>{" "}
+              discipline.
             </h1>
 
-            <p className="mt-5 max-w-prose text-lg leading-8 text-slate-700">
-              {brand.tagline} Published exclusively as general securities
-              research for Indian equity markets, grounded in public filings and
-              explicit risk disclosures.
+            <p
+              className="editorial-fade-up mt-5 max-w-lg text-base leading-7 text-slate-700 sm:text-lg sm:leading-8"
+              style={{ "--enter-delay": "380ms" } as CSSProperties}
+            >
+              General Indian equity research grounded in public filings, clear
+              risks, and transparent disclosures.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div
+              className="editorial-fade-up mt-8 flex flex-wrap items-center gap-3"
+              style={{ "--enter-delay": "380ms" } as CSSProperties}
+            >
               <Link
                 href="/pricing"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 ease-out hover:bg-[#163A5C] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none print:border print:border-slate-900 print:bg-white print:text-slate-900"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-medium text-white transition-[color,background-color,border-color,transform] duration-200 ease-out hover:bg-[#163A5C] active:translate-y-px focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none print:border print:border-slate-900 print:bg-white print:text-slate-900"
               >
-                View Research Plans &amp; Fees
+                View Research Plans
               </Link>
               <Link
-                href="/disclosures"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-900 transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                href="/investor-charter"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-900 transition-[color,background-color,border-color,transform] duration-200 ease-out hover:bg-slate-50 active:translate-y-px focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
-                Regulatory Disclosures
+                Read Investor Charter
               </Link>
             </div>
 
-            <p className="mt-5 max-w-prose text-sm leading-6 text-slate-600">
-              Research Analyst (INH) scope only: non-personalized general
-              securities research. We do not offer personalized investment
-              advice, portfolio management, or trade execution.
-            </p>
+            <ul
+              aria-label="Key regulatory safeguards"
+              className="editorial-fade-up mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-200 pt-5 font-mono text-[11px] tracking-[0.08em] text-slate-600 uppercase"
+              style={{ "--enter-delay": "480ms" } as CSSProperties}
+            >
+              {trustItems.map((item) => (
+                <li
+                  key={item}
+                  className="inline-flex items-center gap-2 whitespace-nowrap"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="h-1 w-1 shrink-0 rounded-full bg-[#B58D3D] print:bg-slate-500"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Right Column: Regulatory Credentials Dossier */}
-          <div className="min-w-0 lg:col-span-5">
-            <div className="print-avoid-break rounded-lg border border-slate-200 bg-[#FAF9F6] p-6 print:bg-white">
-              <h2 className="border-b border-slate-200 pb-3 text-xs font-semibold tracking-widest text-slate-700 uppercase">
-                Official Registration Particulars
-              </h2>
+          {/* Right Column: Official Registration & Analyst Dossier (.paper-elevation) */}
+          <div
+            className="editorial-card-enter min-w-0 lg:col-span-6"
+            style={{ "--enter-delay": "560ms" } as CSSProperties}
+          >
+            <div className="paper-elevation print-avoid-break overflow-hidden rounded-lg border border-slate-200 bg-[#FAF9F6] print:border-slate-300 print:bg-white">
+              <div className="flex items-center justify-between gap-3 border-b-2 border-[#B58D3D] bg-[#0F2942] px-5 py-3 text-white print:border-b print:border-slate-900 print:bg-white print:text-slate-900">
+                <h2 className="font-mono text-xs font-semibold tracking-[0.14em] uppercase">
+                  SEBI Registration &amp; Analyst Particulars
+                </h2>
+                {!brand.logoPath ? (
+                  <MeridianCrest
+                    tone="dark"
+                    sizePx={18}
+                    className="hidden sm:block"
+                  />
+                ) : null}
+              </div>
 
-              <dl className="divide-y divide-slate-200">
-                {credentialRows.map((row) => (
-                  <div key={row.label} className="py-3">
+              <dl className="divide-y divide-slate-200/80 px-5">
+                <div className="py-2.5">
+                  <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
+                    Principal Analyst
+                  </dt>
+                  <dd className="mt-0.5">
+                    <span className="block font-serif text-base font-semibold leading-6 text-[#0F2942] print:text-slate-900">
+                      {analystProfile.name}
+                    </span>
+                    <span className="block text-xs leading-5 text-slate-600">
+                      {analystProfile.role}
+                    </span>
+                  </dd>
+                </div>
+
+                <div className="py-2.5">
+                  <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
+                    Registered Name
+                  </dt>
+                  <dd className="mt-0.5 text-sm leading-5 font-medium break-words text-slate-900">
+                    {brand.registeredName}
+                  </dd>
+                </div>
+
+                <div className="py-2.5">
+                  <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
+                    Trade Name
+                  </dt>
+                  <dd className="mt-0.5 text-sm leading-5 break-words text-slate-900">
+                    {brand.tradeName}
+                  </dd>
+                </div>
+
+                <div className="py-2">
+                  <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
+                    SEBI Registration No.
+                  </dt>
+                  <dd className="mt-0.5 flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-mono text-base leading-6 font-semibold break-all text-[#0F2942] tabular-nums print:text-slate-900">
+                      {brand.sebiRegNo}
+                    </span>
+                    <CopyButton
+                      value={brand.sebiRegNo}
+                      label="Copy"
+                      copiedLabel="Copied"
+                      ariaLabel={`Copy SEBI Registration Number ${brand.sebiRegNo}`}
+                    />
+                  </dd>
+                </div>
+
+                <div className="grid grid-cols-1 divide-y divide-slate-200/80 sm:grid-cols-12 sm:divide-x sm:divide-y-0">
+                  <div className="py-2.5 sm:col-span-5 sm:pr-4">
                     <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
-                      {row.label}
+                      Registration Type
                     </dt>
-                    <dd
-                      className={`mt-1 text-sm leading-6 break-words ${
-                        row.mono ? "font-mono tabular-nums" : ""
-                      } ${
-                        row.emphasize
-                          ? "font-semibold text-[#0F2942] print:text-slate-900"
-                          : row.mono
-                            ? "font-semibold text-slate-900"
-                            : "text-slate-900"
-                      }`}
-                    >
-                      {row.value}
+                    <dd className="mt-0.5 text-sm leading-5 text-slate-900">
+                      {brand.registrationType}
+                      {brand.isPartTimeRA ? (
+                        <span className="block text-xs text-slate-600">
+                          Part-Time Research Analyst
+                        </span>
+                      ) : null}
                     </dd>
                   </div>
-                ))}
+                  <div className="py-2.5 sm:col-span-7 sm:pl-4">
+                    <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
+                      Validity
+                    </dt>
+                    <dd className="mt-0.5 text-xs leading-5 text-slate-800">
+                      {brand.registrationValidity}
+                    </dd>
+                  </div>
+                </div>
+
+                <div className="py-2.5">
+                  <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
+                    BSE (RAASB) Enlistment No.
+                  </dt>
+                  <dd className="mt-0.5 font-mono text-sm leading-5 font-semibold text-slate-900 tabular-nums">
+                    {brand.bseEnlistmentNo}
+                  </dd>
+                </div>
               </dl>
 
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-slate-200 pt-4 text-sm">
-                <Link
-                  href="/investor-charter"
-                  className="inline-flex min-h-[44px] items-center rounded-sm font-medium text-blue-700 underline underline-offset-4 hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
-                >
-                  Investor Charter
-                </Link>
+              <div className="no-print flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-slate-200/80 bg-white/70 px-5 py-1.5 text-sm">
                 <a
                   href={regulatoryLinks.sebiCheck}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[44px] items-center rounded-sm font-medium text-blue-700 underline underline-offset-4 hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                  className="group inline-flex min-h-[44px] items-center rounded-sm font-medium text-blue-700 underline underline-offset-4 transition-colors duration-200 ease-out hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   <span>Verify via SEBI Check</span>
                   <ExternalLinkIcon />
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
+                <Link
+                  href="/contact"
+                  className="inline-flex min-h-[44px] items-center rounded-sm font-medium text-blue-700 underline underline-offset-4 transition-colors duration-200 ease-out hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                >
+                  Official Contact
+                </Link>
               </div>
             </div>
           </div>

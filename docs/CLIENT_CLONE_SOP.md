@@ -58,20 +58,27 @@ npm install
 > Keep `isDemoMode: true` throughout staging until the client's custom domain and verified production assets are ready to launch.
 
 ### Step 2 — Drop Client Assets into `public/brand/`
+- Save the client's logo under `public/brand/`:
+  - **Square `"mark"` format** (default): transparent `SVG` or `PNG` (`>= 128×128px`) paired with the serif trade name.
+  - **Horizontal `"wordmark"` format**: transparent `SVG` or `PNG` (`~380×80px`, rendered unboxed up to `190px` wide).
+  - *(Optional)* Add a light/inverted version for the `#0F2942` Footer (`logoDarkPath`). If omitted, light-background logos are automatically framed on a matte `bg-white/95` plate in the Footer.
 - Save the client's bank-issued `@valid` UPI QR image at the path specified in `clientConfig.payments.upiQrImagePath` (e.g., `public/brand/valid-upi-qr.png`).
+- *(Optional)* Drop the Principal Analyst's `4:5` portrait headshot into `public/brand/` (e.g., `public/brand/analyst-portrait.jpg`) and set `clientConfig.analystProfile.portraitImagePath` — keep the portrait clean with **zero SEBI/BSE logos overlaid**.
 - **Strict Rule:** NEVER add SEBI logos, BSE logos, or `"SEBI Approved"` badges into `public/brand/`.
 
 ### Step 3 — Update `src/config/clientConfig.ts`
 Replace every placeholder field in `src/config/clientConfig.ts`:
-- `brand` (explicitly verify **`brand.isPartTimeRA`** matches the SEBI certificate)
+- `brand` (explicitly verify **`brand.isPartTimeRA`** matches the SEBI certificate, configure **`brand.logoPath`**, optional **`brand.logoDarkPath`**, and **`brand.logoVariant`** (`"mark" | "wordmark"` — omit `logoPath` to fall back to the architectural crest), and set **`brand.websiteUrl`** to the client's live `https://` origin without `example.com` so `/sitemap.xml` and `/robots.txt` emit the real domain)
+- `analystProfile` (Principal Analyst name, role, NISM certification details, factual practice summary, and editorial philosophy; omit `portraitImagePath` to display a clean typographic monogram)
 - `contact` & `regulatoryLinks` (confirm all external URLs use `https://`)
 - `escalationMatrix` (all 5 unique designations required)
 - `accessibility` (explicitly update **`accessibility.lastReviewedDate`**, e.g., `"December 2026"`)
 - `payments` (`@valid` UPI ID, `upiQrImagePath`, bank details, `cefcomNote`, `feeCapInrPerYear: 151000`, `maxAdvanceMonths: 12`)
-- `disclosures` (AI statement, COI summary, **`disclosures.impersonationAlert.active`**, and `annualAuditHistory`)
+- `disclosures` (AI statement, COI summary, **`disclosures.impersonationAlert.active`**, `annualAuditHistory`, and optional **`disclosures.auditReportsFolderUrl`** `https://` link if publishing signed PDF audit reports)
 - `plans` (factual, zero promotional superlatives, zero personalized `INA` advice phrasing)
+- `faqs` (concise factual pre-subscription Q&As aligned with client scope and fee rules)
 
-> **Build-Time Safety Net:** `validateClientConfig(clientConfig)` runs inside `src/app/layout.tsx` and fails the build loudly if `isDemoMode` is set to `false` while placeholder IDs (`INH000000000` or `0000`) remain, if an escalation row is missing/duplicated, if a plan exceeds `₹1,51,000/yr` annualized, or if a personal UPI handle is entered.
+> **Build-Time Safety Net:** `validateClientConfig(clientConfig)` runs inside `src/app/layout.tsx` and fails the build loudly if `isDemoMode` is set to `false` while placeholder IDs (`INH000000000` or `0000`) or an `example.com` / missing `brand.websiteUrl` remain, if an escalation row is missing/duplicated, if a plan exceeds `₹1,51,000/yr` annualized, or if a personal UPI handle is entered.
 
 ### Step 4 — Verify Statutory Texts & Populate Complaints Data
 1. **`src/data/sebiStaticTexts.ts`:**
@@ -103,7 +110,7 @@ Replace every placeholder field in `src/config/clientConfig.ts`:
 ### Step 6 — Deploy to Vercel & Attach Custom Domain
 1. Push the client repository to GitHub/GitLab and import it into Vercel (zero environment variables required for v1).
 2. Attach the client's custom domain in **Vercel → Project → Settings → Domains**, configure the requested DNS `A`/`CNAME` records at the registrar, and verify HTTPS SSL is active.
-3. Smoke-test all 7 live URLs plus `/robots.txt` on desktop and mobile:
+3. Smoke-test all 10 live URLs plus `/robots.txt` and `/sitemap.xml` on desktop and mobile:
    - `/`
    - `/pricing` *(and `/pricing#onboarding`)*
    - `/investor-charter`
@@ -111,7 +118,11 @@ Replace every placeholder field in `src/config/clientConfig.ts`:
    - `/grievance-redressal`
    - `/disclosures`
    - `/accessibility`
-   - `/robots.txt`
+   - `/contact`
+   - `/terms`
+   - `/privacy-policy`
+   - `/robots.txt` *(outputs `Allow: /` + `Sitemap:` line)*
+   - `/sitemap.xml` *(lists all 10 live URLs)*
 
 ---
 

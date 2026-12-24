@@ -10,6 +10,7 @@ import {
   DataTableRow,
 } from "@/components/ui/DataTable";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { StatutoryCallout } from "@/components/ui/StatutoryCallout";
 import { clientConfig } from "@/config/clientConfig";
@@ -68,7 +69,7 @@ export default function ComplaintsDataPage() {
       <PageHeader
         eyebrow="SEBI Annexure E"
         title="Investor Complaints Data"
-        description={`Monthly investor complaints disposal disclosures for ${brand.tradeName} (SEBI Reg. No.: ${brand.sebiRegNo}), published on or before the 7th of every succeeding month.`}
+        description="Monthly and annual Annexure E complaints disclosures, updated by the 7th."
         metaSlot={
           <div className="flex flex-wrap items-center gap-3">
             <StatusBadge variant="neutral">
@@ -80,20 +81,82 @@ export default function ComplaintsDataPage() {
       />
 
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        {/* Compact 3-Metric Transparency Snapshot (computed dynamically from Annexure E data) */}
+        <ScrollReveal>
+          <section aria-label="Complaints transparency snapshot">
+            <dl className="print-avoid-break grid grid-cols-1 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-[#FAF9F6] sm:grid-cols-3 sm:divide-x sm:divide-y-0 print:bg-white">
+              <div className="px-6 py-5">
+                <dt className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-slate-600 uppercase">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58D3D] print:bg-slate-500"
+                  />
+                  <span>Pending This Month</span>
+                </dt>
+                <dd className="mt-2">
+                  <span className="block font-mono text-2xl font-semibold text-[#0F2942] tabular-nums sm:text-3xl print:text-slate-900">
+                    {table1GrandTotal.totalPending}
+                  </span>
+                  <span className="mt-1 block text-xs text-slate-600">
+                    As of {demoComplaints.asOfMonthLabel}
+                  </span>
+                </dd>
+              </div>
+
+              <div className="px-6 py-5">
+                <dt className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-slate-600 uppercase">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58D3D] print:bg-slate-500"
+                  />
+                  <span>Resolved (Current FY)</span>
+                </dt>
+                <dd className="mt-2">
+                  <span className="block font-mono text-2xl font-semibold text-[#0F2942] tabular-nums sm:text-3xl print:text-slate-900">
+                    {monthlyTotalResolved}
+                  </span>
+                  <span className="mt-1 block text-xs text-slate-600">
+                    {demoComplaints.fyLabel} cumulative
+                  </span>
+                </dd>
+              </div>
+
+              <div className="px-6 py-5">
+                <dt className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] text-slate-600 uppercase">
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58D3D] print:bg-slate-500"
+                  />
+                  <span>Impersonation Complaints</span>
+                </dt>
+                <dd className="mt-2">
+                  <span className="block font-mono text-2xl font-semibold text-[#0F2942] tabular-nums sm:text-3xl print:text-slate-900">
+                    {demoComplaints.impersonationComplaintsCount}
+                  </span>
+                  <span className="mt-1 block text-xs text-slate-600">
+                    {demoComplaints.asOfMonthLabel}
+                  </span>
+                </dd>
+              </div>
+            </dl>
+          </section>
+        </ScrollReveal>
+
         {/* Table 1: Current Month Complaints */}
         <section aria-labelledby="table-1-heading">
-          <h2
-            id="table-1-heading"
-            className="font-serif text-2xl font-semibold tracking-tight text-slate-900"
-          >
-            Data for the month ending — {demoComplaints.asOfMonthLabel}
-          </h2>
+          <ScrollReveal>
+            <h2
+              id="table-1-heading"
+              className="font-serif text-2xl font-semibold tracking-tight text-slate-900"
+            >
+              Data for the month ending — {demoComplaints.asOfMonthLabel}
+            </h2>
 
-          <DataTable
-            caption={`SEBI Annexure E Table 1 — Investor complaints data for ${brand.tradeName} for the month ending ${demoComplaints.asOfMonthLabel}`}
-            minWidthClassName="min-w-[920px]"
-            className="mt-5"
-          >
+            <DataTable
+              caption={`SEBI Annexure E Table 1 — Investor complaints data for ${brand.tradeName} for the month ending ${demoComplaints.asOfMonthLabel}`}
+              minWidthClassName="min-w-[920px]"
+              className="mt-5"
+            >
             <DataTableHead>
               <DataTableRow>
                 <DataTableHeaderCell>Sr. No.</DataTableHeaderCell>
@@ -171,23 +234,28 @@ export default function ComplaintsDataPage() {
               </DataTableRow>
             </DataTableBody>
           </DataTable>
+          </ScrollReveal>
 
           {/* Mandatory Impersonation Complaints Line */}
-          <div className="print-avoid-break mt-4 flex flex-col gap-3 rounded-r-lg border border-slate-200 border-l-4 border-l-[#0F2942] bg-[#FAF9F6] px-5 py-4 sm:flex-row sm:items-center sm:justify-between print:border-l-slate-900 print:bg-white">
-            <p className="text-sm leading-6 font-medium text-slate-900">
-              {demoComplaints.impersonationLabel}:
-            </p>
-            <span className="inline-flex w-fit shrink-0 items-center rounded-md border border-slate-300 bg-white px-3 py-1 font-mono text-sm font-semibold text-[#0F2942] tabular-nums print:text-slate-900">
-              {demoComplaints.impersonationComplaintsCount}
-            </span>
-          </div>
+          <ScrollReveal delayMs={90}>
+            <div className="print-avoid-break mt-4 flex flex-col gap-3 rounded-r-lg border border-slate-200 border-l-4 border-l-[#0F2942] bg-[#FAF9F6] px-5 py-4 sm:flex-row sm:items-center sm:justify-between print:border-l-slate-900 print:bg-white">
+              <p className="text-sm leading-6 font-medium text-slate-900">
+                {demoComplaints.impersonationLabel}:
+              </p>
+              <span className="inline-flex w-fit shrink-0 items-center rounded-md border border-slate-300 bg-white px-3 py-1 font-mono text-sm font-semibold text-[#0F2942] tabular-nums print:text-slate-900">
+                {demoComplaints.impersonationComplaintsCount}
+              </span>
+            </div>
+          </ScrollReveal>
 
           {/* Exact Annexure E Footnotes */}
-          <div className="mt-4 max-w-prose space-y-1.5 text-sm leading-6 text-slate-700">
-            <p>{footnotes.resolvedNote}</p>
-            <p>{footnotes.pendingNote}</p>
-            <p>{footnotes.avgTimeNote}</p>
-          </div>
+          <ScrollReveal delayMs={120}>
+            <div className="mt-4 max-w-prose space-y-1.5 text-sm leading-6 text-slate-700">
+              <p>{footnotes.resolvedNote}</p>
+              <p>{footnotes.pendingNote}</p>
+              <p>{footnotes.avgTimeNote}</p>
+            </div>
+          </ScrollReveal>
         </section>
 
         {/* Table 2: Trend of Monthly Disposal (Current FY) */}
@@ -195,18 +263,19 @@ export default function ComplaintsDataPage() {
           aria-labelledby="table-2-heading"
           className="border-t border-slate-200 pt-10"
         >
-          <h2
-            id="table-2-heading"
-            className="font-serif text-2xl font-semibold tracking-tight text-slate-900"
-          >
-            Trend of Monthly Disposal of Complaints ({demoComplaints.fyLabel})
-          </h2>
+          <ScrollReveal>
+            <h2
+              id="table-2-heading"
+              className="font-serif text-2xl font-semibold tracking-tight text-slate-900"
+            >
+              Trend of Monthly Disposal of Complaints ({demoComplaints.fyLabel})
+            </h2>
 
-          <DataTable
-            caption={`SEBI Annexure E Table 2 — Trend of monthly disposal of complaints for ${brand.tradeName} during ${demoComplaints.fyLabel}`}
-            minWidthClassName="min-w-[760px]"
-            className="mt-5"
-          >
+            <DataTable
+              caption={`SEBI Annexure E Table 2 — Trend of monthly disposal of complaints for ${brand.tradeName} during ${demoComplaints.fyLabel}`}
+              minWidthClassName="min-w-[760px]"
+              className="mt-5"
+            >
             <DataTableHead>
               <DataTableRow>
                 <DataTableHeaderCell>Sr. No.</DataTableHeaderCell>
@@ -266,6 +335,7 @@ export default function ComplaintsDataPage() {
             balance of the period and Pending# shows the closing balance;
             Received and Resolved* reflect cumulative totals.
           </p>
+          </ScrollReveal>
         </section>
 
         {/* Table 3: Trend of Annual Disposal */}
@@ -273,18 +343,19 @@ export default function ComplaintsDataPage() {
           aria-labelledby="table-3-heading"
           className="border-t border-slate-200 pt-10"
         >
-          <h2
-            id="table-3-heading"
-            className="font-serif text-2xl font-semibold tracking-tight text-slate-900"
-          >
-            Trend of Annual Disposal of Complaints
-          </h2>
+          <ScrollReveal>
+            <h2
+              id="table-3-heading"
+              className="font-serif text-2xl font-semibold tracking-tight text-slate-900"
+            >
+              Trend of Annual Disposal of Complaints
+            </h2>
 
-          <DataTable
-            caption={`SEBI Annexure E Table 3 — Trend of annual disposal of complaints for ${brand.tradeName}`}
-            minWidthClassName="min-w-[760px]"
-            className="mt-5"
-          >
+            <DataTable
+              caption={`SEBI Annexure E Table 3 — Trend of annual disposal of complaints for ${brand.tradeName}`}
+              minWidthClassName="min-w-[760px]"
+              className="mt-5"
+            >
             <DataTableHead>
               <DataTableRow>
                 <DataTableHeaderCell>Sr. No.</DataTableHeaderCell>
@@ -349,31 +420,34 @@ export default function ComplaintsDataPage() {
             balance across listed years and Pending# shows the latest closing
             balance; Received and Resolved* reflect cumulative totals.
           </p>
+          </ScrollReveal>
         </section>
 
         {/* Bottom Cross-Link */}
         <section aria-label="Related grievance links" className="no-print">
-          <StatutoryCallout title="Need to File or Escalate a Grievance?">
-            <p>
-              View our 5-row Escalation Matrix, 21-calendar-day resolution
-              commitment, and direct SEBI SCORES 2.0 / SMART ODR portals, or
-              review the Investor Charter:
-            </p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
-              <Link
-                href="/grievance-redressal"
-                className={`inline-flex min-h-[44px] items-center font-medium ${INLINE_LINK_CLASS}`}
-              >
-                Grievance Redressal &amp; Escalation Matrix
-              </Link>
-              <Link
-                href="/investor-charter"
-                className={`inline-flex min-h-[44px] items-center font-medium ${INLINE_LINK_CLASS}`}
-              >
-                Investor Charter (Annexure D)
-              </Link>
-            </div>
-          </StatutoryCallout>
+          <ScrollReveal>
+            <StatutoryCallout title="Need to File or Escalate a Grievance?">
+              <p>
+                View our 5-row Escalation Matrix, 21-calendar-day resolution
+                commitment, and direct SEBI SCORES 2.0 / SMART ODR portals, or
+                review the Investor Charter:
+              </p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1">
+                <Link
+                  href="/grievance-redressal"
+                  className={`inline-flex min-h-[44px] items-center font-medium ${INLINE_LINK_CLASS}`}
+                >
+                  Grievance Redressal &amp; Escalation Matrix
+                </Link>
+                <Link
+                  href="/investor-charter"
+                  className={`inline-flex min-h-[44px] items-center font-medium ${INLINE_LINK_CLASS}`}
+                >
+                  Investor Charter (Annexure D)
+                </Link>
+              </div>
+            </StatutoryCallout>
+          </ScrollReveal>
         </section>
       </div>
     </>

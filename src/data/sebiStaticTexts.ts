@@ -186,4 +186,97 @@ export const sebiStaticTexts: SebiStaticTexts = {
       ],
     },
   ],
+
+  /** Original template Terms of Use aligned with SEBI RA scope and MITC rules. */
+  termsOfUse: {
+    title: "Terms of Use",
+    sourceNotice:
+      "Demo Template Notice: Review and finalize these general website Terms of Use with qualified legal counsel prior to live client deployment (isDemoMode: false). These terms operate alongside — and never override — the SEBI-mandated MITC (Annexure B).",
+    sections: [
+      {
+        id: "terms-scope",
+        heading: "1. Informational Scope & Regulatory Boundary",
+        paragraphs: [
+          "This website publishes regulatory disclosures, educational summaries of research methodology, and subscription particulars for a SEBI-registered Research Analyst (INH). Content on this public website is provided for general informational purposes and does not constitute personalized investment advice, portfolio management, or a solicitation to buy, sell, or hold any security.",
+        ],
+      },
+      {
+        id: "terms-onboarding",
+        heading: "2. Onboarding, KYC, and MITC Prerequisite",
+        paragraphs: [
+          "Access to paid research reports begins only after applicable KYC verification is completed and verifiable client consent to the Most Important Terms and Conditions (MITC — Annexure B) is recorded. Submitting an inquiry or onboarding request on this website creates no binding advisory contract and collects no fee.",
+        ],
+      },
+      {
+        id: "terms-fees-refunds",
+        heading: "3. Fees, Authorized Payment Modes & Refunds",
+        items: [
+          "Published subscription fees are capped at Rs. 1,51,000 per annum per family for Individual and HUF clients (excluding statutory levies such as GST), with advance collection capped at 12 months.",
+          "Payments are accepted solely via traceable banking channels, verified @valid UPI handles, or CeFCoM. Cash payments and personal UPI handles are prohibited.",
+          "In the event of premature termination by either party, fees for the unexpired subscription period are refunded on a proportionate basis with zero breakage fee.",
+        ],
+      },
+      {
+        id: "terms-intellectual-property",
+        heading: "4. Research Redistribution & Accuracy Boundaries",
+        paragraphs: [
+          "Subscribed research notes are intended solely for the active subscriber and may not be republished, resold, or redistributed without prior written permission. Analyses rely on publicly available filings and disclosures believed to be reliable, but completeness or future market outcomes are never guaranteed.",
+        ],
+      },
+      {
+        id: "terms-grievance-jurisdiction",
+        heading: "5. Grievance Redressal & Governing Law",
+        paragraphs: [
+          "Any dispute or grievance should first be directed to the Compliance Officer listed in the official 5-row Escalation Matrix (21-calendar-day resolution commitment), followed by SEBI SCORES 2.0 and SMART ODR where applicable. These terms are governed by the laws of India and applicable SEBI regulations.",
+        ],
+      },
+    ],
+  },
+
+  /** Original privacy-first Privacy Policy aligned with zero third-party ad trackers. */
+  privacyPolicy: {
+    title: "Privacy Policy",
+    sourceNotice:
+      "Demo Template Notice: Confirm retention schedules, KYC vendor disclosures, and governing Grievance Officer details with legal counsel before flipping isDemoMode to false.",
+    sections: [
+      {
+        id: "privacy-collection",
+        heading: "1. Information Collected",
+        paragraphs: [
+          "This public template website operates without third-party advertising pixels, behavioral remarketing cookies, or cross-site trackers. Information is collected only when a visitor voluntarily submits an onboarding inquiry or accessibility barrier report (such as name, email, phone number, selected plan, optional assisted-callback request, and accessibility format preferences).",
+          "In Demo Mode (isDemoMode: true), form submissions are processed purely inside your browser for preview purposes and are neither transmitted to nor stored on any server.",
+        ],
+      },
+      {
+        id: "privacy-purpose",
+        heading: "2. Purpose & Use of Information",
+        items: [
+          "Responding to onboarding inquiries and coordinating mandatory SEBI KYC and verifiable MITC consent workflows.",
+          "Providing requested accessible communication formats or assisted callbacks for Persons with Disabilities (PwDs).",
+          "Maintaining statutory compliance records, subscriber communications, and grievance redressal logs as required under SEBI (Research Analysts) Regulations.",
+        ],
+      },
+      {
+        id: "privacy-sharing",
+        heading: "3. Data Sharing & Security Safeguards",
+        paragraphs: [
+          "Personal or KYC information is never sold or rented to third parties and is never submitted to public AI models. In live deployments, data may be shared strictly with regulated KYC agencies, payment intermediaries (e.g., CeFCoM or authorized banks), statutory auditors, or regulatory authorities such as SEBI/RAASB when required by law.",
+        ],
+      },
+      {
+        id: "privacy-retention",
+        heading: "4. Retention & Investor Rights",
+        paragraphs: [
+          "Statutory onboarding, KYC, research, and complaint records are retained for the minimum period prescribed under SEBI regulations (currently five years or longer if required by an ongoing inspection or dispute). Visitors may request correction of contact details or clarification on stored records by emailing the Compliance Officer or Accessibility Nodal Officer listed on this website.",
+        ],
+      },
+      {
+        id: "privacy-updates",
+        heading: "5. External Links & Policy Updates",
+        paragraphs: [
+          "External regulatory links (including SEBI SCORES 2.0, SMART ODR, and SEBI Check) are governed by their respective portals' privacy terms. Material updates to this policy will be published directly on this page.",
+        ],
+      },
+    ],
+  },
 };
