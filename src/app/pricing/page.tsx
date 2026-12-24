@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PrintButton } from "@/components/compliance/PrintButton";
+import { FeeAndRefundCalculator } from "@/components/pricing/FeeAndRefundCalculator";
 import { PricingSection } from "@/components/pricing/PricingSection";
 import { UpiVerificationCard } from "@/components/pricing/UpiVerificationCard";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -33,7 +34,7 @@ const FEE_POLICY_TILES = [
 
 /** Subscription plans, statutory fee/refund disclosures, and verified payment channels. */
 export default function PricingPage() {
-  const { isDemoMode, plans } = clientConfig;
+  const { isDemoMode, payments, plans } = clientConfig;
 
   return (
     <>
@@ -56,7 +57,32 @@ export default function PricingPage() {
           <PricingSection plans={plans} isDemoMode={isDemoMode} />
         </section>
 
-        {/* Section 2: Mandatory Fee Cap & Refund Policy */}
+        {/* Section 2: Fee, 18% GST & Pro-Rata Refund Calculator */}
+        <section
+          id="fee-calculator"
+          aria-labelledby="fee-calculator-heading"
+          className="scroll-mt-24 border-t border-slate-200 pt-12"
+        >
+          <ScrollReveal>
+            <h2
+              id="fee-calculator-heading"
+              className="font-serif text-2xl font-semibold tracking-tight text-slate-900"
+            >
+              Fee, 18% GST &amp; Pro-Rata Refund Calculator
+            </h2>
+            <p className="mt-2 mb-6 max-w-2xl text-sm leading-6 text-slate-700">
+              Preview upfront subscription charges including statutory 18% GST,
+              check annualized fee compliance against SEBI&apos;s annual cap,
+              and model a zero-breakage proportionate refund on early exit.
+            </p>
+            <FeeAndRefundCalculator
+              plans={plans}
+              feeCapInrPerYear={payments.feeCapInrPerYear}
+            />
+          </ScrollReveal>
+        </section>
+
+        {/* Section 3: Mandatory Fee Cap & Refund Policy */}
         <section
           aria-labelledby="fee-policy-heading"
           className="border-t border-slate-200 pt-12"
