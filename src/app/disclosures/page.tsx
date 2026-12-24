@@ -9,6 +9,7 @@ import {
   DataTableRow,
 } from "@/components/ui/DataTable";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { OfficialChannelVerifier } from "@/components/ui/OfficialChannelVerifier";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { StatutoryCallout } from "@/components/ui/StatutoryCallout";
@@ -102,54 +103,80 @@ export default function DisclosuresPage() {
           </nav>
         </ScrollReveal>
 
-        {/* Conditional Impersonation Notice Slot */}
-        <ScrollReveal delayMs={90}>
-          {impersonationAlert.active ? (
-            <StatutoryCallout variant="warning" title="Active Impersonation Alert">
-              {impersonationAlert.publishedDate ? (
-                <p className="font-medium">
-                  Published: {impersonationAlert.publishedDate}
-                </p>
-              ) : null}
-              <p className="max-w-prose">{impersonationAlert.message}</p>
-              {impersonationAlert.officialChannelsNote ? (
-                <p className="max-w-prose">
-                  {impersonationAlert.officialChannelsNote}
-                </p>
-              ) : null}
-            </StatutoryCallout>
-          ) : (
-            <div className="print-avoid-break flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
-              <div className="min-w-0 space-y-1.5">
-                <StatusBadge variant="verified">
-                  No Active Impersonation Alerts
-                </StatusBadge>
-                <p className="max-w-prose text-sm leading-6 text-slate-700">
-                  Always verify communications strictly against our registered
-                  SEBI number{" "}
-                  <span className="font-mono font-medium text-slate-900 tabular-nums">
-                    {brand.sebiRegNo}
-                  </span>
-                  , email{" "}
-                  <a
-                    href={`mailto:${contact.email}`}
-                    className={`break-all ${INLINE_LINK_CLASS}`}
-                  >
-                    {contact.email}
-                  </a>
-                  , and phone{" "}
-                  <a
-                    href={toTelHref(contact.phone)}
-                    className={`font-mono tabular-nums ${INLINE_LINK_CLASS}`}
-                  >
-                    {contact.phone}
-                  </a>
-                  .
-                </p>
-              </div>
+        {/* Conditional Impersonation Notice & Official Channel Verifier */}
+        <section
+          id="channel-verifier"
+          aria-labelledby="official-channels-heading"
+          className="scroll-mt-24 space-y-5"
+        >
+          <ScrollReveal delayMs={90}>
+            <h2
+              id="official-channels-heading"
+              className="font-serif text-2xl font-semibold tracking-tight text-slate-900"
+            >
+              Official Channels &amp; Impersonation Status
+            </h2>
+
+            <div className="mt-4">
+              {impersonationAlert.active ? (
+                <StatutoryCallout
+                  variant="warning"
+                  title="Active Impersonation Alert"
+                >
+                  {impersonationAlert.publishedDate ? (
+                    <p className="font-medium">
+                      Published: {impersonationAlert.publishedDate}
+                    </p>
+                  ) : null}
+                  <p className="max-w-prose">{impersonationAlert.message}</p>
+                  {impersonationAlert.officialChannelsNote ? (
+                    <p className="max-w-prose">
+                      {impersonationAlert.officialChannelsNote}
+                    </p>
+                  ) : null}
+                </StatutoryCallout>
+              ) : (
+                <div className="print-avoid-break flex flex-col gap-3 rounded-lg border border-slate-200 bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="min-w-0 space-y-1.5">
+                    <StatusBadge variant="verified">
+                      No Active Impersonation Alerts
+                    </StatusBadge>
+                    <p className="max-w-prose text-sm leading-6 text-slate-700">
+                      Always verify communications strictly against our
+                      registered SEBI number{" "}
+                      <span className="font-mono font-medium text-slate-900 tabular-nums">
+                        {brand.sebiRegNo}
+                      </span>
+                      , email{" "}
+                      <a
+                        href={`mailto:${contact.email}`}
+                        className={`break-all ${INLINE_LINK_CLASS}`}
+                      >
+                        {contact.email}
+                      </a>
+                      , and phone{" "}
+                      <a
+                        href={toTelHref(contact.phone)}
+                        className={`font-mono tabular-nums ${INLINE_LINK_CLASS}`}
+                      >
+                        {contact.phone}
+                      </a>
+                      .
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
-          )}
-        </ScrollReveal>
+          </ScrollReveal>
+
+          <ScrollReveal delayMs={120}>
+            <OfficialChannelVerifier
+              idPrefix="disclosures"
+              headingLevel="h3"
+              reportLinkMode="contact"
+            />
+          </ScrollReveal>
+        </section>
 
         {/* Section 1: Mandatory SEBI Disclaimer */}
         <section id="sebi-disclaimer" className="scroll-mt-24">

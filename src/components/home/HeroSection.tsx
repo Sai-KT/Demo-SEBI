@@ -228,6 +228,12 @@ export function HeroSection() {
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 <Link
+                  href="/contact#channel-verifier"
+                  className="inline-flex min-h-[44px] items-center rounded-sm font-medium text-blue-700 underline underline-offset-4 transition-colors duration-200 ease-out hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                >
+                  Verify Official Channels
+                </Link>
+                <Link
                   href="/contact"
                   className="inline-flex min-h-[44px] items-center rounded-sm font-medium text-blue-700 underline underline-offset-4 transition-colors duration-200 ease-out hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >

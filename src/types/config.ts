@@ -170,6 +170,19 @@ export interface DisclosuresConfig {
   auditReportsFolderUrl?: string;
 }
 
+/** Optional verified official social/messaging profile belonging to the RA. */
+export interface OfficialSocialHandle {
+  platform: string;
+  handle: string;
+  url?: string;
+}
+
+/** Optional registry of verified social handles and anti-impersonation policy copy. */
+export interface OfficialChannelsConfig {
+  socialHandles?: OfficialSocialHandle[];
+  messagingPolicyNote: string;
+}
+
 /** Master per-client configuration object (`src/config/clientConfig.ts`). */
 export interface ClientConfig {
   isDemoMode: boolean;
@@ -182,6 +195,7 @@ export interface ClientConfig {
   accessibility: AccessibilityConfig;
   payments: PaymentsConfig;
   disclosures: DisclosuresConfig;
+  officialChannels?: OfficialChannelsConfig;
   plans: ServicePlan[];
   faqs: readonly FaqItem[];
 }

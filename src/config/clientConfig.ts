@@ -181,6 +181,11 @@ export const clientConfig: ClientConfig = {
       },
     ],
   },
+  officialChannels: {
+    socialHandles: [],
+    messagingPolicyNote:
+      "We do not operate any paid or free stock-tip groups on Telegram or WhatsApp, and never collect fees into personal bank accounts or non-@valid UPI IDs.",
+  },
   plans: [
     {
       id: "core-equity-research",

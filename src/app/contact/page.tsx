@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PrintButton } from "@/components/compliance/PrintButton";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { CopyButton } from "@/components/ui/CopyButton";
+import { OfficialChannelVerifier } from "@/components/ui/OfficialChannelVerifier";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { StatutoryCallout } from "@/components/ui/StatutoryCallout";
@@ -217,10 +218,27 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Section 2: Designated Statutory Officers (#FAF9F6 Band) */}
+      {/* Section 2: Official Channel & Impersonation Verifier (#FAF9F6 Band) */}
+      <section
+        id="channel-verifier"
+        aria-labelledby="contact-channel-verifier-heading"
+        className="scroll-mt-24 border-b border-slate-200 bg-[#FAF9F6] print:bg-white"
+      >
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <ScrollReveal>
+            <OfficialChannelVerifier
+              idPrefix="contact"
+              headingLevel="h2"
+              reportLinkMode="mailto"
+            />
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* Section 3: Designated Statutory Officers (White Band) */}
       <section
         aria-labelledby="statutory-officers-heading"
-        className="border-b border-slate-200 bg-[#FAF9F6] print:bg-white"
+        className="border-b border-slate-200 bg-white"
       >
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <ScrollReveal delayMs={0} className="max-w-2xl">
@@ -503,10 +521,10 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* Section 3: General Inquiry Desk (White Band) */}
+      {/* Section 4: General Inquiry Desk (#FAF9F6 Band) */}
       <section
         aria-labelledby="general-inquiry-heading"
-        className="bg-white"
+        className="bg-[#FAF9F6] print:bg-white"
       >
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
@@ -582,11 +600,13 @@ export default function ContactPage() {
 
             {/* Right Column: Accessible Inquiry Form */}
             <ScrollReveal delayMs={120} className="min-w-0 lg:col-span-8">
-              <ContactForm
-                isDemoMode={isDemoMode}
-                officialEmail={contact.email}
-                officialPhone={contact.phone}
-              />
+              <div id="inquiry-form" className="scroll-mt-24">
+                <ContactForm
+                  isDemoMode={isDemoMode}
+                  officialEmail={contact.email}
+                  officialPhone={contact.phone}
+                />
+              </div>
               <div className="hidden rounded-lg border border-slate-300 bg-white p-5 text-sm leading-6 text-slate-900 print:block">
                 <p className="font-semibold">
                   Offline / Print Inquiry Instructions
