@@ -193,8 +193,127 @@
   }
 }
 
+/* IS 17802 Root Text Scaling Preferences */
+html[data-text-scale="sm"] {
+  font-size: 93.75%;
+}
+
+html[data-text-scale="lg"] {
+  font-size: 112.5%;
+}
+
+html[data-text-scale="xl"] {
+  font-size: 125%;
+}
+
+/* IS 17802 High-Contrast Mode (crisp institutional high-contrast; preserves white ink on dark surfaces) */
+html[data-contrast="high"],
+html[data-contrast="high"] body,
+html[data-contrast="high"] header,
+html[data-contrast="high"] .bg-\[\#FAF9F6\],
+html[data-contrast="high"] .bg-slate-50,
+html[data-contrast="high"] .bg-\[\#F8FAFC\],
+html[data-contrast="high"] .bg-\[\#F1F5F9\],
+html[data-contrast="high"] .bg-white\/95,
+html[data-contrast="high"] .bg-white\/70 {
+  background-color: #ffffff;
+}
+
+html[data-contrast="high"] .text-slate-500,
+html[data-contrast="high"] .text-slate-600,
+html[data-contrast="high"] .text-slate-700,
+html[data-contrast="high"] .text-slate-800,
+html[data-contrast="high"] .text-slate-900,
+html[data-contrast="high"] .text-\[\#0F2942\] {
+  color: #000000;
+}
+
+html[data-contrast="high"] .text-blue-700,
+html[data-contrast="high"] .text-\[\#1D4ED8\] {
+  color: #0038a8;
+}
+
+html[data-contrast="high"] .border-slate-200,
+html[data-contrast="high"] .border-slate-200\/80,
+html[data-contrast="high"] .border-slate-300,
+html[data-contrast="high"] .border-border-strong,
+html[data-contrast="high"] .divide-slate-200 > :not(:first-child),
+html[data-contrast="high"] .divide-slate-200\/80 > :not(:first-child) {
+  border-color: #0f172a;
+}
+
+html[data-contrast="high"] main a:not(.bg-\[\#0F2942\]):not(.border-slate-300):not(.border-border-strong) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Explicitly protect crisp white ink and borders on every solid dark navy surface
+   (exact class selectors avoid matching `after:bg-[#0F2942]` or `focus:bg-[#0F2942]`) */
+html[data-contrast="high"] footer,
+html[data-contrast="high"] .bg-\[\#0F2942\] {
+  background-color: #0f2942;
+  color: #ffffff;
+}
+
+html[data-contrast="high"] .bg-\[\#0B1F33\] {
+  background-color: #0b1f33;
+  color: #ffffff;
+}
+
+html[data-contrast="high"] :is(footer, .bg-\[\#0F2942\], .bg-\[\#0B1F33\]) :is(h2, h3, p, dt, dd, span, strong, li, a, address):not(.bg-\[\#FEF3C7\]):not(.bg-\[\#ECFDF5\]):not(.bg-red-50):not(.bg-slate-100):not(.bg-white) {
+  color: #ffffff;
+}
+
+html[data-contrast="high"] :is(footer, .bg-\[\#0F2942\], .bg-\[\#0B1F33\]) a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html[data-contrast="high"] :is(footer, .bg-\[\#0F2942\], .bg-\[\#0B1F33\]) :is(.border-white\/10, .border-white\/15, .border-white\/25, .border-white\/30, .border-white\/50) {
+  border-color: #ffffff;
+}
+
+/* Preserve legible high-contrast StatusBadge colors even inside dark headers */
+html[data-contrast="high"] .bg-\[\#FEF3C7\] {
+  background-color: #fef3c7;
+  color: #5c2607;
+  border-color: #5c2607;
+}
+
+html[data-contrast="high"] .bg-\[\#ECFDF5\] {
+  background-color: #ecfdf5;
+  color: #043f2e;
+  border-color: #043f2e;
+}
+
+html[data-contrast="high"] .bg-red-50 {
+  background-color: #fef2f2;
+  color: #7f1d1d;
+  border-color: #7f1d1d;
+}
+
+html[data-contrast="high"] .bg-slate-100 {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #0f172a;
+}
+
+html[data-contrast="high"] :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #000000 !important;
+  outline-offset: 2px !important;
+}
+
+html[data-contrast="high"] :is(footer, .bg-\[\#0F2942\], .bg-\[\#0B1F33\]) :is(a, button, [tabindex]):focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 2px !important;
+}
+
 /* Auditor-grade print stylesheet (readable even with background graphics disabled) */
 @media print {
+  html[data-text-scale] {
+    font-size: 100% !important;
+  }
+
   .no-print {
     display: none !important;
   }

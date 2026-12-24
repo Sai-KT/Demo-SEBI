@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AccessibilityControlsCard } from "@/components/accessibility/AccessibilityControlsCard";
 import { AccessibilityFeedbackForm } from "@/components/accessibility/AccessibilityFeedbackForm";
 import { PrintButton } from "@/components/compliance/PrintButton";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -44,6 +45,10 @@ export default function AccessibilityPage() {
       />
 
       <div className="mx-auto max-w-4xl space-y-12 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <ScrollReveal>
+          <AccessibilityControlsCard />
+        </ScrollReveal>
+
         {/* Section 1: Standards Alignment & Review Status */}
         <section aria-labelledby="standards-alignment-heading">
           <ScrollReveal>

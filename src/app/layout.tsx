@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
+import { AccessibilityProvider } from "@/components/accessibility/AccessibilityProvider";
+import { AccessibilityToolbar } from "@/components/accessibility/AccessibilityToolbar";
 import { DemoBanner } from "@/components/layout/DemoBanner";
 import { Footer } from "@/components/layout/Footer";
 import { ImpersonationAlertBar } from "@/components/layout/ImpersonationAlertBar";
@@ -52,18 +54,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${sourceSerif4.variable} ${jetbrainsMono.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-white font-sans text-slate-900 antialiased">
-        <SkipLink />
-        <DemoBanner />
-        <ImpersonationAlertBar />
-        <Navbar />
-        <main
-          id="main-content"
-          tabIndex={-1}
-          className="flex-1 scroll-mt-24 focus:outline-none"
-        >
-          {children}
-        </main>
-        <Footer />
+        <AccessibilityProvider>
+          <SkipLink />
+          <DemoBanner />
+          <ImpersonationAlertBar />
+          <Navbar />
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="flex-1 scroll-mt-24 focus:outline-none"
+          >
+            {children}
+          </main>
+          <Footer />
+          <AccessibilityToolbar />
+        </AccessibilityProvider>
       </body>
     </html>
   );
