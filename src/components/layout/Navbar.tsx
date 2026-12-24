@@ -13,6 +13,7 @@ interface NavItem {
 const NAV_ITEMS: readonly NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Plans", href: "/pricing" },
+  { label: "Research", href: "/research" },
   { label: "Charter", href: "/investor-charter" },
   { label: "Complaints", href: "/complaints-data" },
   { label: "Grievance", href: "/grievance-redressal" },
@@ -108,7 +109,7 @@ export function Navbar() {
       ref={headerRef}
       className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm transition-shadow duration-200 ease-out print:shadow-none"
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8 lg:py-2.5">
         <Link
           href="/"
           onClick={() => setIsDrawerOpen(false)}
@@ -119,7 +120,7 @@ export function Navbar() {
 
         <nav
           aria-label="Primary navigation"
-          className="no-print hidden items-center gap-5 lg:flex lg:gap-6"
+          className="no-print hidden items-center lg:flex lg:gap-4 xl:gap-6"
         >
           {NAV_ITEMS.map((item) => {
             const active = isRouteActive(pathname, item.href);
@@ -128,7 +129,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`border-b-2 px-0.5 py-2 text-sm whitespace-nowrap transition-colors duration-150 ease-out focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 focus-visible:outline-none ${
+                className={`inline-flex min-h-[44px] items-center border-b-2 px-0.5 text-sm whitespace-nowrap transition-colors duration-150 ease-out focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 focus-visible:outline-none ${
                   active
                     ? "border-[#1D4ED8] font-semibold text-[#0F2942]"
                     : "relative border-transparent font-medium text-slate-700 after:pointer-events-none after:absolute after:right-0 after:bottom-[-2px] after:left-0 after:h-[1.5px] after:origin-left after:scale-x-0 after:bg-[#0F2942] after:transition-transform after:duration-200 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#0F2942] hover:after:scale-x-100 focus-visible:after:scale-x-100"

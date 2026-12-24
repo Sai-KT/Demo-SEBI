@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SampleReportTabs } from "@/components/home/SampleReportTabs";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -75,6 +76,29 @@ export function SampleReportPreview() {
             </div>
           </div>
         </ScrollReveal>
+
+        <div className="no-print mt-8 text-center">
+          <Link
+            href="/research"
+            className="group inline-flex min-h-[44px] items-center gap-1.5 rounded-sm text-sm font-semibold text-blue-700 underline underline-offset-4 transition-colors duration-150 ease-out hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+          >
+            <span>Explore Public Methodology Briefs</span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.6}
+              className="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M3 8h10m0 0-3.5-3.5M13 8l-3.5 3.5"
+              />
+            </svg>
+          </Link>
+        </div>
       </div>
     </section>
   );

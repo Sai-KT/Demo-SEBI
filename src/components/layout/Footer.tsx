@@ -88,6 +88,7 @@ export function Footer() {
   const serviceLinks = [
     { label: "Home", href: "/" },
     { label: "Research Plans & Fees", href: "/pricing" },
+    { label: "Research Briefs", href: "/research" },
     { label: "Onboarding Request", href: "/pricing#onboarding" },
     { label: "Contact Us", href: "/contact" },
   ] as const;
