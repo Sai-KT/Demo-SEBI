@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type {
   ResearchBrief,
   ResearchBriefCategory,
 } from "@/data/researchBriefs";
+import { translations } from "@/data/translations";
 
 export interface ResearchBriefsIndexProps {
   briefs: readonly ResearchBrief[];
@@ -22,6 +24,9 @@ const FILTER_OPTIONS: readonly FilterOption[] = [
 
 /** Filterable institutional archive of public educational research & methodology briefs. */
 export function ResearchBriefsIndex({ briefs }: ResearchBriefsIndexProps) {
+  const { lang } = useLanguage();
+  const r = translations[lang].research;
+
   const [selectedCategory, setSelectedCategory] =
     useState<FilterOption>("All Briefs");
 
@@ -30,13 +35,21 @@ export function ResearchBriefsIndex({ briefs }: ResearchBriefsIndexProps) {
       ? briefs
       : briefs.filter((brief) => brief.category === selectedCategory);
 
+  function getOptionLabel(option: FilterOption): string {
+    return option === "All Briefs" ? r.allBriefs : r.categories[option];
+  }
+
   return (
     <div className="space-y-8">
       {/* Category Filter Strip (screen-only) */}
       <div className="no-print flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div
           role="group"
-          aria-label="Filter methodology briefs by category"
+          aria-label={
+            lang === "hi"
+              ? "श्रेणी के अनुसार कार्यप्रणाली संक्षेप फ़िल्टर करें"
+              : "Filter methodology briefs by category"
+          }
           className="flex flex-wrap items-center gap-2"
         >
           {FILTER_OPTIONS.map((option) => {
@@ -53,7 +66,7 @@ export function ResearchBriefsIndex({ briefs }: ResearchBriefsIndexProps) {
                     : "border-border-strong bg-white text-[#0F2942] hover:bg-slate-50"
                 }`}
               >
-                {option}
+                {getOptionLabel(option)}
               </button>
             );
           })}
@@ -64,15 +77,15 @@ export function ResearchBriefsIndex({ briefs }: ResearchBriefsIndexProps) {
           aria-live="polite"
           className="shrink-0 font-mono text-xs text-slate-600 tabular-nums"
         >
-          Showing {filteredBriefs.length} of {briefs.length} methodology{" "}
-          {briefs.length === 1 ? "brief" : "briefs"}
+          {r.showingPrefix} {filteredBriefs.length} {r.ofWord} {briefs.length}{" "}
+          {r.briefsSuffix}
         </p>
       </div>
 
       {/* Editorial Tear-Sheet Cards */}
       {filteredBriefs.length === 0 ? (
         <div className="rounded-lg border border-slate-200 bg-[#FAF9F6] p-8 text-center text-sm text-slate-700">
-          No methodology briefs match the selected category.
+          {r.emptyState}
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -91,11 +104,14 @@ export function ResearchBriefsIndex({ briefs }: ResearchBriefsIndexProps) {
                     <span>{brief.code}</span>
                   </span>
                   <span className="font-mono text-[11px] text-slate-600">
-                    {brief.category}
+                    {r.categories[brief.category]}
                   </span>
                 </div>
 
-                <h2 className="mt-4 font-serif text-xl font-semibold leading-snug tracking-tight text-slate-900">
+                <h2
+                  lang="en"
+                  className="mt-4 font-serif text-xl font-semibold leading-snug tracking-tight text-slate-900"
+                >
                   <Link
                     href={`/research/${brief.slug}`}
                     className="rounded-sm hover:text-[#0F2942] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
@@ -104,13 +120,16 @@ export function ResearchBriefsIndex({ briefs }: ResearchBriefsIndexProps) {
                   </Link>
                 </h2>
 
-                <p className="mt-3 text-sm leading-6 text-slate-700">
+                <p lang="en" className="mt-3 text-sm leading-6 text-slate-700">
                   {brief.abstract}
                 </p>
               </div>
 
               <div className="mt-6 border-t border-slate-200 pt-4">
-                <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-slate-600 tabular-nums">
+                <p
+                  lang="en"
+                  className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-slate-600 tabular-nums"
+                >
                   <span>{brief.publishedLabel}</span>
                   <span aria-hidden="true" className="text-slate-400">
                     ·
@@ -120,10 +139,10 @@ export function ResearchBriefsIndex({ briefs }: ResearchBriefsIndexProps) {
 
                 <Link
                   href={`/research/${brief.slug}`}
-                  aria-label={`Read methodology brief: ${brief.title}`}
+                  aria-label={`${r.readBrief}: ${brief.title}`}
                   className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-sm text-sm font-semibold text-blue-700 underline underline-offset-4 transition-colors duration-150 ease-out hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
-                  <span>Read Methodology Brief</span>
+                  <span>{r.readBrief}</span>
                   <svg
                     aria-hidden="true"
                     viewBox="0 0 16 16"

@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
+import {
+  Inter,
+  JetBrains_Mono,
+  Noto_Sans_Devanagari,
+  Source_Serif_4,
+} from "next/font/google";
 import { AccessibilityProvider } from "@/components/accessibility/AccessibilityProvider";
 import { AccessibilityToolbar } from "@/components/accessibility/AccessibilityToolbar";
+import { LanguageProvider } from "@/components/i18n/LanguageProvider";
 import { DemoBanner } from "@/components/layout/DemoBanner";
 import { Footer } from "@/components/layout/Footer";
 import { ImpersonationAlertBar } from "@/components/layout/ImpersonationAlertBar";
@@ -32,6 +38,13 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const notoSansDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-devanagari",
+  display: "swap",
+});
+
 // Fail loudly at build or startup if statutory config invariants are violated.
 validateClientConfig(clientConfig);
 
@@ -51,24 +64,26 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${sourceSerif4.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${sourceSerif4.variable} ${jetbrainsMono.variable} ${notoSansDevanagari.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-white font-sans text-slate-900 antialiased">
-        <AccessibilityProvider>
-          <SkipLink />
-          <DemoBanner />
-          <ImpersonationAlertBar />
-          <Navbar />
-          <main
-            id="main-content"
-            tabIndex={-1}
-            className="flex-1 scroll-mt-24 focus:outline-none"
-          >
-            {children}
-          </main>
-          <Footer />
-          <AccessibilityToolbar />
-        </AccessibilityProvider>
+        <LanguageProvider>
+          <AccessibilityProvider>
+            <SkipLink />
+            <DemoBanner />
+            <ImpersonationAlertBar />
+            <Navbar />
+            <main
+              id="main-content"
+              tabIndex={-1}
+              className="flex-1 scroll-mt-24 focus:outline-none"
+            >
+              {children}
+            </main>
+            <Footer />
+            <AccessibilityToolbar />
+          </AccessibilityProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

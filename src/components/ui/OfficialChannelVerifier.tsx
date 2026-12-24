@@ -3,8 +3,10 @@
 import type { FormEvent } from "react";
 import { useRef, useState } from "react";
 import Link from "next/link";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { clientConfig } from "@/config/clientConfig";
+import { translations } from "@/data/translations";
 
 export interface OfficialChannelVerifierProps {
   /** Prefix ensuring unique DOM IDs when mounted across multiple routes. */
@@ -313,6 +315,10 @@ export function OfficialChannelVerifier({
   headingLevel = "h2",
   reportLinkMode = "mailto",
 }: OfficialChannelVerifierProps) {
+  const { lang } = useLanguage();
+  const t = translations[lang];
+  const v = t.contact.verifier;
+
   const [query, setQuery] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [result, setResult] = useState<VerificationOutcome | null>(null);
@@ -337,9 +343,9 @@ export function OfficialChannelVerifier({
   )}`;
 
   const demoQuickTests = [
-    { label: "Sample Official UPI", value: clientConfig.payments.validUpiId },
-    { label: "Sample Official Email", value: clientConfig.contact.email },
-    { label: "Sample Unverified Telegram", value: "@fake_tips_ra" },
+    { label: v.chipUpi, value: clientConfig.payments.validUpiId },
+    { label: v.chipEmail, value: clientConfig.contact.email },
+    { label: v.chipTelegram, value: "@fake_tips_ra" },
   ] as const;
 
   const printEmails = Array.from(OFFICIAL_WHITELIST.emails.values());
@@ -349,9 +355,7 @@ export function OfficialChannelVerifier({
   function runVerification(raw: string) {
     if (!raw.trim()) {
       setResult(null);
-      setErrorMessage(
-        "Enter a UPI ID, phone number, email address, website, or handle to verify.",
-      );
+      setErrorMessage(v.emptyError);
       inputRef.current?.focus();
       return;
     }
@@ -387,21 +391,18 @@ export function OfficialChannelVerifier({
             aria-hidden="true"
             className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58D3D] print:bg-slate-500"
           />
-          <span>Official Channel Verification</span>
+          <span>{v.eyebrow}</span>
         </p>
 
         <HeadingTag
           id={headingId}
           className="mt-2 font-serif text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl"
         >
-          Verify an Official Channel or Detect Impersonation
+          {v.heading}
         </HeadingTag>
 
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-700">
-          Cross-check any UPI ID, telephone number, email address, website
-          domain, or messaging handle against{" "}
-          {clientConfig.brand.tradeName}&apos;s registered records before
-          sharing information or paying fees.
+          {v.intro}
         </p>
 
         {/* Interactive Form (screen-only) */}
@@ -410,7 +411,7 @@ export function OfficialChannelVerifier({
             htmlFor={inputId}
             className="block text-sm font-medium text-slate-900"
           >
-            Paste a UPI ID, phone number, email, domain, or handle
+            {v.inputLabel}
           </label>
 
           <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-stretch">
@@ -438,7 +439,7 @@ export function OfficialChannelVerifier({
                 type="submit"
                 className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-medium whitespace-nowrap text-white transition-colors duration-150 ease-out hover:bg-[#163A5C] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none sm:flex-initial"
               >
-                Verify Channel
+                {v.verifyBtn}
               </button>
               {query || result || errorMessage ? (
                 <button
@@ -446,15 +447,14 @@ export function OfficialChannelVerifier({
                   onClick={handleClear}
                   className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
-                  Clear
+                  {v.clearBtn}
                 </button>
               ) : null}
             </div>
           </div>
 
           <p id={hintId} className="mt-2 text-xs leading-5 text-slate-600">
-            Checked locally in your browser against published registration
-            records — nothing you enter is stored or transmitted.
+            {v.hint}
           </p>
 
           {errorMessage ? (
@@ -470,11 +470,11 @@ export function OfficialChannelVerifier({
           {clientConfig.isDemoMode ? (
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <span className="font-mono text-[11px] tracking-[0.1em] text-slate-600 uppercase">
-                Quick Test:
+                {v.quickTestLabel}
               </span>
               {demoQuickTests.map((chip) => (
                 <button
-                  key={chip.label}
+                  key={chip.value}
                   type="button"
                   onClick={() => handleQuickTest(chip.value)}
                   className="inline-flex min-h-[44px] items-center rounded-md border border-slate-300 bg-[#FAF9F6] px-3 py-2 text-xs font-medium text-slate-800 transition-colors duration-150 ease-out hover:border-slate-400 hover:bg-white focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
@@ -492,9 +492,12 @@ export function OfficialChannelVerifier({
             <div className="mt-5 rounded-md border border-emerald-200 border-l-4 border-l-[#065F46] bg-[#ECFDF5] p-4 sm:p-5">
               <div className="flex flex-wrap items-center gap-2.5">
                 <StatusBadge variant="verified">
-                  Verified Official Channel
+                  {v.verifiedBadge}
                 </StatusBadge>
-                <span className="text-sm font-semibold text-[#065F46]">
+                <span
+                  lang="en"
+                  className="text-sm font-semibold text-[#065F46]"
+                >
                   {result.match.channelType}
                 </span>
               </div>
@@ -502,7 +505,7 @@ export function OfficialChannelVerifier({
               <dl className="mt-3 grid grid-cols-1 gap-2 text-sm text-slate-900 sm:grid-cols-2">
                 <div className="min-w-0">
                   <dt className="font-mono text-[11px] tracking-[0.1em] text-slate-700 uppercase">
-                    Canonical Registered Value
+                    {v.canonicalLabel}
                   </dt>
                   <dd className="mt-0.5 font-mono font-semibold break-all text-[#0F2942] tabular-nums">
                     {result.match.canonicalValue}
@@ -510,7 +513,7 @@ export function OfficialChannelVerifier({
                 </div>
                 <div className="min-w-0">
                   <dt className="font-mono text-[11px] tracking-[0.1em] text-slate-700 uppercase">
-                    Matched Query
+                    {v.matchedQueryLabel}
                   </dt>
                   <dd className="mt-0.5 font-mono break-all text-slate-800">
                     {result.submittedQuery}
@@ -520,25 +523,26 @@ export function OfficialChannelVerifier({
 
               {result.match.roles.length > 1 ? (
                 <p className="mt-2.5 text-xs leading-5 text-slate-700">
-                  Registered roles: {result.match.roles.join(", ")}.
+                  {v.rolesLabel}
+                  <span lang="en">{result.match.roles.join(", ")}</span>.
                 </p>
               ) : null}
 
               <p className="mt-3 text-sm leading-6 text-slate-800">
-                Before transferring any fee, always cross-check our{" "}
+                {v.crossCheckPrefix}
                 <span className="font-mono break-all font-medium">
                   {clientConfig.payments.validUpiId}
-                </span>{" "}
-                handle or bank details independently on{" "}
+                </span>
+                {v.crossCheckMiddle}
                 <a
                   href={clientConfig.regulatoryLinks.sebiCheck}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded-sm font-medium text-blue-700 underline underline-offset-4 hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
-                  <span>SEBI Check</span>
+                  <span lang="en">SEBI Check</span>
                   <ExternalLinkIcon />
-                  <span className="sr-only"> (opens in a new tab)</span>
+                  <span className="sr-only">{t.opensInNewTab}</span>
                 </a>
                 .
               </p>
@@ -549,7 +553,7 @@ export function OfficialChannelVerifier({
             <div className="mt-5 rounded-md border border-red-200 border-l-4 border-l-red-700 bg-red-50 p-4 sm:p-5">
               <div className="flex flex-wrap items-center gap-2.5">
                 <StatusBadge variant="alert">
-                  Unrecognized — Potential Impersonation
+                  {v.unrecognizedBadge}
                 </StatusBadge>
               </div>
 
@@ -557,16 +561,10 @@ export function OfficialChannelVerifier({
                 <strong className="font-semibold break-all">
                   {result.submittedQuery}
                 </strong>{" "}
-                is <strong>not</strong> an official channel of{" "}
-                {clientConfig.brand.tradeName} (SEBI Reg. No.:{" "}
-                <span className="font-mono tabular-nums">
-                  {clientConfig.brand.sebiRegNo}
-                </span>
-                ). Do not pay fees or share OTPs, passwords, or demat details
-                through it.
+                {v.unrecognizedSuffix}
               </p>
 
-              <p className="mt-2 text-sm leading-6 text-red-900">
+              <p lang="en" className="mt-2 text-sm leading-6 text-red-900">
                 {messagingPolicyNote}
               </p>
 
@@ -577,9 +575,9 @@ export function OfficialChannelVerifier({
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center rounded-sm text-sm font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
-                  <span>Verify via SEBI Check</span>
+                  <span>{v.verifySebiCheck}</span>
                   <ExternalLinkIcon />
-                  <span className="sr-only"> (opens in a new tab)</span>
+                  <span className="sr-only">{t.opensInNewTab}</span>
                 </a>
 
                 {reportLinkMode === "contact" ? (
@@ -587,14 +585,14 @@ export function OfficialChannelVerifier({
                     href="/contact#inquiry-form"
                     className="inline-flex min-h-[44px] items-center rounded-sm text-sm font-semibold text-red-800 underline underline-offset-4 hover:text-red-950 focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
-                    Report Suspicious Handle
+                    {v.reportHandle}
                   </Link>
                 ) : (
                   <a
                     href={mailtoReportHref}
                     className="inline-flex min-h-[44px] items-center rounded-sm text-sm font-semibold text-red-800 underline underline-offset-4 hover:text-red-950 focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
-                    Report Suspicious Handle
+                    {v.reportHandle}
                   </a>
                 )}
               </div>

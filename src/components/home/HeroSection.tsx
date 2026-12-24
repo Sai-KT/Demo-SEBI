@@ -1,8 +1,12 @@
+"use client";
+
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { MeridianCrest } from "@/components/ui/BrandLogo";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { clientConfig } from "@/config/clientConfig";
+import { translations } from "@/data/translations";
 
 function ExternalLinkIcon() {
   return (
@@ -29,11 +33,14 @@ const INR_FORMATTER = new Intl.NumberFormat("en-IN", {
 
 /** Calm editorial hero presenting core RA identity and statutory dossier above the fold. */
 export function HeroSection() {
+  const { lang } = useLanguage();
+  const h = translations[lang].home.hero;
+  const opensInNewTab = translations[lang].opensInNewTab;
   const { analystProfile, brand, payments, regulatoryLinks } = clientConfig;
   const trustItems = [
-    "BSE Enlisted",
-    `₹${INR_FORMATTER.format(payments.feeCapInrPerYear)}/yr Fee Cap`,
-    "@valid UPI Only",
+    h.trustBse,
+    `₹${INR_FORMATTER.format(payments.feeCapInrPerYear)}${h.trustFeeCapSuffix}`,
+    h.trustUpi,
   ] as const;
 
   return (
@@ -53,26 +60,23 @@ export function HeroSection() {
                 />
                 <span>{brand.tradeName}</span>
               </p>
-              <p className="pl-[34px] text-slate-600">
-                SEBI-Registered Research Analyst
-              </p>
+              <p className="pl-[34px] text-slate-600">{h.roleLabel}</p>
             </div>
 
             <h1
               className="editorial-fade-up mt-6 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-[3.15rem] lg:leading-[1.09]"
               style={{ "--enter-delay": "180ms" } as CSSProperties}
             >
-              Independent equity research, built on{" "}
-              <em className="font-serif font-semibold italic">verifiable</em>{" "}
-              discipline.
+              {h.h1Prefix}
+              <em className="font-serif font-semibold italic">{h.h1Em}</em>
+              {h.h1Suffix}
             </h1>
 
             <p
               className="editorial-fade-up mt-5 max-w-lg text-base leading-7 text-slate-700 sm:text-lg sm:leading-8"
               style={{ "--enter-delay": "380ms" } as CSSProperties}
             >
-              General Indian equity research grounded in public filings, clear
-              risks, and transparent disclosures.
+              {h.subtitle}
             </p>
 
             <div
@@ -83,18 +87,18 @@ export function HeroSection() {
                 href="/pricing"
                 className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-medium text-white transition-[color,background-color,border-color,transform] duration-200 ease-out hover:bg-[#163A5C] active:translate-y-px focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none print:border print:border-slate-900 print:bg-white print:text-slate-900"
               >
-                View Research Plans
+                {h.primaryCta}
               </Link>
               <Link
                 href="/investor-charter"
                 className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-900 transition-[color,background-color,border-color,transform] duration-200 ease-out hover:bg-slate-50 active:translate-y-px focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
-                Read Investor Charter
+                {h.secondaryCta}
               </Link>
             </div>
 
             <ul
-              aria-label="Key regulatory safeguards"
+              aria-label={lang === "hi" ? "प्रमुख विनियामक सुरक्षा उपाय" : "Key regulatory safeguards"}
               className="editorial-fade-up mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-200 pt-5 font-mono text-[11px] tracking-[0.08em] text-slate-600 uppercase"
               style={{ "--enter-delay": "480ms" } as CSSProperties}
             >
@@ -121,7 +125,7 @@ export function HeroSection() {
             <div className="paper-elevation print-avoid-break overflow-hidden rounded-lg border border-slate-200 bg-[#FAF9F6] print:border-slate-300 print:bg-white">
               <div className="flex items-center justify-between gap-3 border-b-2 border-[#B58D3D] bg-[#0F2942] px-5 py-3 text-white print:border-b print:border-slate-900 print:bg-white print:text-slate-900">
                 <h2 className="font-mono text-xs font-semibold tracking-[0.14em] uppercase">
-                  SEBI Registration &amp; Analyst Particulars
+                  {h.dossierTitle}
                 </h2>
                 {!brand.logoPath ? (
                   <MeridianCrest
@@ -135,13 +139,19 @@ export function HeroSection() {
               <dl className="divide-y divide-slate-200/80 px-5">
                 <div className="py-2.5">
                   <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
-                    Principal Analyst
+                    {h.principalAnalyst}
                   </dt>
                   <dd className="mt-0.5">
-                    <span className="block font-serif text-base font-semibold leading-6 text-[#0F2942] print:text-slate-900">
+                    <span
+                      lang="en"
+                      className="block font-serif text-base font-semibold leading-6 text-[#0F2942] print:text-slate-900"
+                    >
                       {analystProfile.name}
                     </span>
-                    <span className="block text-xs leading-5 text-slate-600">
+                    <span
+                      lang="en"
+                      className="block text-xs leading-5 text-slate-600"
+                    >
                       {analystProfile.role}
                     </span>
                   </dd>
@@ -149,25 +159,31 @@ export function HeroSection() {
 
                 <div className="py-2.5">
                   <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
-                    Registered Name
+                    {h.registeredName}
                   </dt>
-                  <dd className="mt-0.5 text-sm leading-5 font-medium break-words text-slate-900">
+                  <dd
+                    lang="en"
+                    className="mt-0.5 text-sm leading-5 font-medium break-words text-slate-900"
+                  >
                     {brand.registeredName}
                   </dd>
                 </div>
 
                 <div className="py-2.5">
                   <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
-                    Trade Name
+                    {h.tradeName}
                   </dt>
-                  <dd className="mt-0.5 text-sm leading-5 break-words text-slate-900">
+                  <dd
+                    lang="en"
+                    className="mt-0.5 text-sm leading-5 break-words text-slate-900"
+                  >
                     {brand.tradeName}
                   </dd>
                 </div>
 
                 <div className="py-2">
                   <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
-                    SEBI Registration No.
+                    {h.sebiRegNo}
                   </dt>
                   <dd className="mt-0.5 flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-base leading-6 font-semibold break-all text-[#0F2942] tabular-nums print:text-slate-900">
@@ -175,9 +191,9 @@ export function HeroSection() {
                     </span>
                     <CopyButton
                       value={brand.sebiRegNo}
-                      label="Copy"
-                      copiedLabel="Copied"
-                      ariaLabel={`Copy SEBI Registration Number ${brand.sebiRegNo}`}
+                      label={h.copy}
+                      copiedLabel={h.copied}
+                      ariaLabel={`${h.copy} ${h.sebiRegNo} ${brand.sebiRegNo}`}
                     />
                   </dd>
                 </div>
@@ -185,22 +201,25 @@ export function HeroSection() {
                 <div className="grid grid-cols-1 divide-y divide-slate-200/80 sm:grid-cols-12 sm:divide-x sm:divide-y-0">
                   <div className="py-2.5 sm:col-span-5 sm:pr-4">
                     <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
-                      Registration Type
+                      {h.registrationType}
                     </dt>
                     <dd className="mt-0.5 text-sm leading-5 text-slate-900">
-                      {brand.registrationType}
+                      <span lang="en">{brand.registrationType}</span>
                       {brand.isPartTimeRA ? (
                         <span className="block text-xs text-slate-600">
-                          Part-Time Research Analyst
+                          {h.partTimeRa}
                         </span>
                       ) : null}
                     </dd>
                   </div>
                   <div className="py-2.5 sm:col-span-7 sm:pl-4">
                     <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
-                      Validity
+                      {h.validity}
                     </dt>
-                    <dd className="mt-0.5 text-xs leading-5 text-slate-800">
+                    <dd
+                      lang="en"
+                      className="mt-0.5 text-xs leading-5 text-slate-800"
+                    >
                       {brand.registrationValidity}
                     </dd>
                   </div>
@@ -208,7 +227,7 @@ export function HeroSection() {
 
                 <div className="py-2.5">
                   <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
-                    BSE (RAASB) Enlistment No.
+                    {h.bseEnlistment}
                   </dt>
                   <dd className="mt-0.5 font-mono text-sm leading-5 font-semibold text-slate-900 tabular-nums">
                     {brand.bseEnlistmentNo}
@@ -223,21 +242,21 @@ export function HeroSection() {
                   rel="noopener noreferrer"
                   className="group inline-flex min-h-[44px] items-center rounded-sm font-medium text-blue-700 underline underline-offset-4 transition-colors duration-200 ease-out hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
-                  <span>Verify via SEBI Check</span>
+                  <span>{h.verifySebiCheck}</span>
                   <ExternalLinkIcon />
-                  <span className="sr-only"> (opens in a new tab)</span>
+                  <span className="sr-only">{opensInNewTab}</span>
                 </a>
                 <Link
                   href="/contact#channel-verifier"
                   className="inline-flex min-h-[44px] items-center rounded-sm font-medium text-blue-700 underline underline-offset-4 transition-colors duration-200 ease-out hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
-                  Verify Official Channels
+                  {h.verifyChannels}
                 </Link>
                 <Link
                   href="/contact"
                   className="inline-flex min-h-[44px] items-center rounded-sm font-medium text-blue-700 underline underline-offset-4 transition-colors duration-200 ease-out hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
-                  Official Contact
+                  {h.officialContact}
                 </Link>
               </div>
             </div>

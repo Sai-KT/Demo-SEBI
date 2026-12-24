@@ -1,41 +1,10 @@
+"use client";
+
 import Image from "next/image";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { clientConfig } from "@/config/clientConfig";
-
-const METHODOLOGY_STEPS = [
-  {
-    index: "01",
-    title: "Fundamental Analysis",
-    description:
-      "Bottom-up review of audited filings, annual reports, industry structure, and governance records.",
-  },
-  {
-    index: "02",
-    title: "Risk-First Rationale",
-    description:
-      "Every report states key assumptions, valuation framework, and material downside risks upfront.",
-  },
-  {
-    index: "03",
-    title: "Equal & Transparent Governance",
-    description:
-      "Published research reaches all active subscribers uniformly alongside conflict disclosures and audit trails.",
-  },
-] as const;
-
-const PROVIDED_ITEMS = [
-  "Written equity research from public filings.",
-  "Documented rationale and material risk factors.",
-  "Published fee caps, complaints, and disclosures.",
-  "Equal dissemination after KYC and MITC.",
-] as const;
-
-const EXCLUDED_ITEMS = [
-  "No guaranteed returns or accuracy claims.",
-  "No personalized investment advice or PMS.",
-  "No trade execution or broker credentials.",
-  "No cash payments or personal UPI.",
-] as const;
+import { translations } from "@/data/translations";
 
 /** Refined minimalist human silhouette for the Demo Mode / unconfigured portrait frame. */
 function EditorialPortraitPlaceholder() {
@@ -117,6 +86,8 @@ function EditorialPortraitPlaceholder() {
 
 /** Tightened asymmetric 4/8 editorial band combining Principal Analyst credentials, methodology, and scope ledger. */
 export function PracticeAndScopeSection() {
+  const { lang } = useLanguage();
+  const p = translations[lang].home.practice;
   const { analystProfile, brand, isDemoMode } = clientConfig;
   const showRealPortrait = Boolean(
     !isDemoMode && analystProfile.portraitImagePath,
@@ -136,13 +107,13 @@ export function PracticeAndScopeSection() {
                 aria-hidden="true"
                 className="h-0.5 w-8 shrink-0 bg-[#B58D3D] print:bg-slate-400"
               />
-              <span>Research Practice</span>
+              <span>{p.eyebrow}</span>
             </p>
             <h2
               id="practice-and-scope-heading"
               className="mt-3 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
             >
-              Principal Analyst &amp; Practice
+              {p.heading}
             </h2>
 
             <div className="print-avoid-break mt-7 border-t border-slate-300 pt-5">
@@ -165,16 +136,19 @@ export function PracticeAndScopeSection() {
                   </div>
                   {isDemoMode && !showRealPortrait ? (
                     <figcaption className="mt-1.5 text-center font-mono text-[11px] tracking-wide text-slate-600 uppercase">
-                      Portrait Slot
+                      {p.portraitSlot}
                     </figcaption>
                   ) : null}
                 </figure>
 
                 <div className="min-w-0 pt-0.5 lg:pt-0 xl:pt-0.5">
-                  <p className="font-serif text-base font-semibold leading-snug text-slate-900">
+                  <p
+                    lang="en"
+                    className="font-serif text-base font-semibold leading-snug text-slate-900"
+                  >
                     {analystProfile.name}
                   </p>
-                  <p className="mt-1 text-xs leading-5 text-slate-600">
+                  <p lang="en" className="mt-1 text-xs leading-5 text-slate-600">
                     {analystProfile.role}
                   </p>
                 </div>
@@ -183,9 +157,9 @@ export function PracticeAndScopeSection() {
               <dl className="divide-y divide-slate-200 border-t border-slate-200 text-sm">
                 <div className="py-3">
                   <dt className="font-mono text-xs tracking-[0.12em] text-slate-600 uppercase">
-                    Certification
+                    {p.certification}
                   </dt>
-                  <dd className="mt-1 space-y-1 leading-6 text-slate-800">
+                  <dd lang="en" className="mt-1 space-y-1 leading-6 text-slate-800">
                     {analystProfile.certifications.map((cert) => (
                       <p key={cert}>{cert}</p>
                     ))}
@@ -193,7 +167,7 @@ export function PracticeAndScopeSection() {
                 </div>
                 <div className="py-3">
                   <dt className="font-mono text-xs tracking-[0.12em] text-slate-600 uppercase">
-                    Registration
+                    {p.registration}
                   </dt>
                   <dd className="mt-1 font-mono leading-6 font-semibold text-[#0F2942] tabular-nums print:text-slate-900">
                     {brand.sebiRegNo}
@@ -201,9 +175,9 @@ export function PracticeAndScopeSection() {
                 </div>
                 <div className="py-3">
                   <dt className="font-mono text-xs tracking-[0.12em] text-slate-600 uppercase">
-                    Focus
+                    {p.focus}
                   </dt>
-                  <dd className="mt-1 leading-6 text-slate-700">
+                  <dd lang="en" className="mt-1 leading-6 text-slate-700">
                     {analystProfile.experienceSummary}
                   </dd>
                 </div>
@@ -214,7 +188,7 @@ export function PracticeAndScopeSection() {
           {/* Right Column: Three Tight Hairline Methodology Rows */}
           <div className="min-w-0 lg:col-span-8 lg:pt-9">
             <ol className="divide-y divide-slate-200 border-y border-slate-200">
-              {METHODOLOGY_STEPS.map((step, index) => (
+              {p.steps.map((step, index) => (
                 <ScrollReveal
                   as="li"
                   key={step.index}
@@ -247,10 +221,10 @@ export function PracticeAndScopeSection() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-0">
             <ScrollReveal delayMs={0} className="lg:pr-10">
               <h3 className="font-serif text-lg font-semibold text-slate-900">
-                In Scope (SEBI RA)
+                {p.inScopeHeading}
               </h3>
               <ul className="mt-4 divide-y divide-slate-200 border-t border-slate-200">
-                {PROVIDED_ITEMS.map((item) => (
+                {p.inScopeItems.map((item) => (
                   <li
                     key={item}
                     className="flex items-start gap-3 py-3 text-sm leading-6 text-slate-700"
@@ -280,10 +254,10 @@ export function PracticeAndScopeSection() {
               className="lg:border-l lg:border-slate-200 lg:pl-10"
             >
               <h3 className="font-serif text-lg font-semibold text-slate-900">
-                Outside Scope (Never Provided)
+                {p.outsideScopeHeading}
               </h3>
               <ul className="mt-4 divide-y divide-slate-200 border-t border-slate-200">
-                {EXCLUDED_ITEMS.map((item) => (
+                {p.outsideScopeItems.map((item) => (
                   <li
                     key={item}
                     className="flex items-start gap-3 py-3 text-sm leading-6 text-slate-700"

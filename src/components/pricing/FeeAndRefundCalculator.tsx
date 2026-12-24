@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { annualizePlanFeeInr } from "@/config/clientConfig";
+import { translations } from "@/data/translations";
 import type { BillingCycle, ServicePlan } from "@/types/config";
 
 export interface FeeAndRefundCalculatorProps {
@@ -36,6 +38,10 @@ export function FeeAndRefundCalculator({
   plans,
   feeCapInrPerYear,
 }: FeeAndRefundCalculatorProps) {
+  const { lang } = useLanguage();
+  const p = translations[lang].pricing;
+  const c = p.calc;
+
   const initialPlan = plans[0];
   const initialTotalDays = initialPlan
     ? BILLING_CYCLE_DAYS[initialPlan.billingCycle]
@@ -75,9 +81,9 @@ export function FeeAndRefundCalculator({
   const refundAmount = Math.round(baseFee * (unexpiredDays / totalDays));
 
   const presets = [
-    { label: "Day 0", days: 0 },
-    { label: "30 Days", days: Math.min(30, totalDays) },
-    { label: "Mid-Term", days: Math.round(totalDays / 2) },
+    { label: c.presetDay0, days: 0 },
+    { label: c.preset30Days, days: Math.min(30, totalDays) },
+    { label: c.presetMidTerm, days: Math.round(totalDays / 2) },
   ] as const;
 
   function handleSelectPlan(plan: ServicePlan) {
@@ -96,7 +102,7 @@ export function FeeAndRefundCalculator({
               aria-hidden="true"
               className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58D3D]"
             />
-            <span>Select Research Plan</span>
+            <span>{c.selectPlan}</span>
           </legend>
 
           <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -114,13 +120,16 @@ export function FeeAndRefundCalculator({
                       : "border-border-strong bg-white text-[#0F2942] hover:bg-slate-50"
                   }`}
                 >
-                  <span className="font-medium">{plan.name}</span>
+                  <span lang="en" className="font-medium">
+                    {plan.name}
+                  </span>
                   <span
                     className={`font-mono text-xs tabular-nums ${
                       isSelected ? "text-slate-200" : "text-slate-700"
                     }`}
                   >
-                    {formatInr(plan.priceInr)} · {plan.billingCycle}
+                    {formatInr(plan.priceInr)} ·{" "}
+                    {p.cadenceLabel[plan.billingCycle]}
                   </span>
                 </button>
               );
@@ -134,10 +143,10 @@ export function FeeAndRefundCalculator({
               htmlFor="refund-days-slider"
               className="text-sm font-medium text-slate-900"
             >
-              Illustrative Termination Day (Days Completed)
+              {c.terminationLabel}
             </label>
             <p className="font-mono text-sm font-semibold text-[#0F2942] tabular-nums">
-              Day {clampedDaysUsed} of {totalDays}
+              {c.dayWord} {clampedDaysUsed} {c.ofWord} {totalDays}
             </p>
           </div>
 
@@ -150,19 +159,21 @@ export function FeeAndRefundCalculator({
               step={1}
               value={clampedDaysUsed}
               onChange={(event) => setDaysUsed(Number(event.target.value))}
-              aria-valuetext={`${clampedDaysUsed} of ${totalDays} days completed, ${unexpiredDays} days remaining`}
+              aria-valuetext={`${clampedDaysUsed} / ${totalDays} (${unexpiredDays})`}
               className="h-2 w-full cursor-pointer rounded-lg border border-border-strong bg-slate-200 accent-[#0F2942] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
             />
           </div>
 
           <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 tabular-nums">
-            <span>Day 0</span>
-            <span>Day {totalDays}</span>
+            <span>{c.presetDay0}</span>
+            <span>
+              {c.dayWord} {totalDays}
+            </span>
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span className="font-mono text-[11px] tracking-[0.1em] text-slate-600 uppercase">
-              Presets:
+              {c.presetsLabel}
             </span>
             {presets.map((preset) => {
               const isActive = clampedDaysUsed === preset.days;
@@ -191,13 +202,13 @@ export function FeeAndRefundCalculator({
         {/* Left Column: Upfront Fee & Statutory Cap Check */}
         <div className="p-5 sm:p-8">
           <h3 className="font-serif text-xl font-semibold tracking-tight text-slate-900">
-            Upfront Fee &amp; Statutory Cap Check
+            {c.leftHeading}
           </h3>
 
           <dl className="mt-5 divide-y divide-slate-200 border-t border-slate-200 text-sm">
             <div className="flex items-baseline justify-between gap-4 py-3">
               <dt className="text-slate-700">
-                Base Subscription Fee ({activePlan.billingCycle})
+                {c.baseFeeLabel} ({p.cadenceLabel[activePlan.billingCycle]})
               </dt>
               <dd className="font-mono font-medium text-slate-900 tabular-nums">
                 {formatInr(baseFee)}
@@ -205,7 +216,7 @@ export function FeeAndRefundCalculator({
             </div>
 
             <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="text-slate-700">Statutory GST (18%)</dt>
+              <dt className="text-slate-700">{c.gstLabel}</dt>
               <dd className="font-mono font-medium text-slate-900 tabular-nums">
                 {formatInr(gstAmount)}
               </dd>
@@ -213,7 +224,7 @@ export function FeeAndRefundCalculator({
 
             <div className="flex flex-wrap items-baseline justify-between gap-4 py-4">
               <dt className="font-medium text-slate-900">
-                Total Payable (@valid UPI / Banking Channel)
+                {c.totalPayableLabel}
               </dt>
               <dd className="font-serif text-2xl font-semibold text-[#0F2942] tabular-nums">
                 {formatInr(totalPayable)}
@@ -224,30 +235,28 @@ export function FeeAndRefundCalculator({
           <div className="mt-4 rounded-md border border-slate-200 bg-[#FAF9F6] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-slate-700 uppercase">
-                SEBI Statutory Cap Verification
+                {c.capVerificationTitle}
               </p>
               <StatusBadge variant={isWithinCap ? "verified" : "alert"}>
-                {isWithinCap ? "Within SEBI Fee Cap" : "Exceeds SEBI Fee Cap"}
+                {isWithinCap ? c.withinCap : c.exceedsCap}
               </StatusBadge>
             </div>
 
             <dl className="mt-3 space-y-1.5 text-sm">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <dt className="text-slate-700">Annualized Base Fee</dt>
+                <dt className="text-slate-700">{c.annualizedBaseLabel}</dt>
                 <dd className="font-mono font-semibold text-[#0F2942] tabular-nums">
                   {formatInr(annualizedBaseFee)} / yr
                 </dd>
               </div>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <dt className="text-slate-700">
-                  Statutory Cap (excl. GST)
-                </dt>
+                <dt className="text-slate-700">{c.statutoryCapLabel}</dt>
                 <dd className="font-mono text-slate-800 tabular-nums">
                   {formatInr(feeCapInrPerYear)} / yr
                 </dd>
               </div>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <dt className="text-slate-700">Statutory Cap Utilized</dt>
+                <dt className="text-slate-700">{c.capUtilizedLabel}</dt>
                 <dd className="font-mono font-semibold text-slate-900 tabular-nums">
                   {capPercentLabel}%
                 </dd>
@@ -272,34 +281,30 @@ export function FeeAndRefundCalculator({
         <div className="flex flex-col justify-between p-5 sm:p-8">
           <div>
             <h3 className="font-serif text-xl font-semibold tracking-tight text-slate-900">
-              Proportionate Pro-Rata Refund Illustration
+              {c.rightHeading}
             </h3>
 
             <dl className="mt-5 divide-y divide-slate-200 border-t border-slate-200 text-sm">
               <div className="flex flex-wrap items-baseline justify-between gap-4 py-3">
-                <dt className="text-slate-700">Period Breakdown</dt>
+                <dt className="text-slate-700">{c.periodBreakdownLabel}</dt>
                 <dd className="font-mono font-medium text-slate-900 tabular-nums">
-                  {clampedDaysUsed} days used · {unexpiredDays} unexpired days
-                  remaining
+                  {clampedDaysUsed} {c.daysUsedSuffix} · {unexpiredDays}{" "}
+                  {c.daysRemainingSuffix}
                 </dd>
               </div>
 
               <div className="flex flex-wrap items-baseline justify-between gap-4 py-3">
-                <dt className="text-slate-700">
-                  Breakage / Cancellation Fee
-                </dt>
+                <dt className="text-slate-700">{c.breakageLabel}</dt>
                 <dd className="font-mono font-medium text-slate-900 tabular-nums">
                   ₹0
                   <span className="ml-2 font-sans text-xs font-normal text-slate-600">
-                    Zero breakage fee under SEBI RA norms
+                    {c.zeroBreakageNote}
                   </span>
                 </dd>
               </div>
 
               <div className="flex flex-wrap items-baseline justify-between gap-4 py-4">
-                <dt className="font-medium text-slate-900">
-                  Illustrative Pro-Rata Base Refund
-                </dt>
+                <dt className="font-medium text-slate-900">{c.refundLabel}</dt>
                 <dd className="font-serif text-3xl font-semibold text-[#0F2942] tabular-nums">
                   {formatInr(refundAmount)}
                 </dd>
@@ -308,13 +313,10 @@ export function FeeAndRefundCalculator({
           </div>
 
           <p className="mt-5 border-t border-slate-200 pt-4 text-xs leading-5 text-slate-600">
-            Illustrative calculation only — not tax or legal advice. Under
-            SEBI Research Analyst norms, premature termination entitles the
-            client to a proportionate refund of the unexpired base subscription
-            period with zero breakage penalty. SEBI&apos;s{" "}
-            {formatInr(feeCapInrPerYear)}/year family cap excludes statutory 18%
-            GST, and any GST adjustment on early exit follows applicable GST
-            credit-note regulations.
+            {lang === "hi"
+              ? `केवल उदाहरणार्थ गणना — कर या कानूनी सलाह नहीं। SEBI की ${formatInr(feeCapInrPerYear)}/वर्ष `
+              : `Illustrative calculation only — not tax or legal advice. Under SEBI Research Analyst norms, premature termination entitles the client to a proportionate refund of the unexpired base subscription period with zero breakage penalty. SEBI's ${formatInr(feeCapInrPerYear)}/year `}
+            {c.footnoteSuffix}
           </p>
         </div>
       </div>

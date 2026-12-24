@@ -3,7 +3,9 @@
 import Link from "next/link";
 import type { MouseEvent } from "react";
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { translations } from "@/data/translations";
 import type { FaqItem } from "@/types/config";
 
 export interface FaqSectionProps {
@@ -23,6 +25,8 @@ function getFaqIdFromHash(
 
 /** Asymmetric editorial FAQ band using single-open native `<details>` with deep-link auto-expand. */
 export function FaqSection({ faqs }: FaqSectionProps) {
+  const { lang, isHindi } = useLanguage();
+  const f = translations[lang].home.faq;
   const [openId, setOpenId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -80,23 +84,23 @@ export function FaqSection({ faqs }: FaqSectionProps) {
                 aria-hidden="true"
                 className="h-0.5 w-8 shrink-0 bg-[#B58D3D] print:bg-slate-400"
               />
-              <span>Pre-Subscription Notes</span>
+              <span>{f.eyebrow}</span>
             </p>
             <h2
               id="faq-heading"
               className="mt-3 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
             >
-              Frequently Asked Questions
+              {f.heading}
             </h2>
             <p className="mt-3 text-sm leading-6 text-slate-700">
-              Key answers on scope, verification, fees, and refunds.
+              {f.subtitle}
             </p>
             <div className="mt-4 flex flex-col items-start gap-1">
               <Link href="/disclosures" className={linkClass}>
-                Read Disclosures &amp; MITC
+                {f.readDisclosures}
               </Link>
               <Link href="/grievance-redressal" className={linkClass}>
-                View 5-Row Escalation Matrix
+                {f.viewMatrix}
               </Link>
             </div>
           </ScrollReveal>
@@ -106,6 +110,9 @@ export function FaqSection({ faqs }: FaqSectionProps) {
             <div className="divide-y divide-slate-200 border-y border-slate-200">
               {faqs.map((item, index) => {
                 const isOpen = openId === item.id;
+                const localized = isHindi ? f.items[item.id] : undefined;
+                const question = localized?.question ?? item.question;
+                const answer = localized?.answer ?? item.answer;
                 return (
                   <ScrollReveal
                     key={item.id}
@@ -122,7 +129,7 @@ export function FaqSection({ faqs }: FaqSectionProps) {
                         className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-5 text-left text-base font-medium text-slate-900 transition-colors duration-150 ease-out hover:text-[#0F2942] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none [&::-webkit-details-marker]:hidden"
                       >
                         <span className="font-serif text-lg font-semibold leading-snug">
-                          {item.question}
+                          {question}
                         </span>
                         <svg
                           aria-hidden="true"
@@ -140,7 +147,7 @@ export function FaqSection({ faqs }: FaqSectionProps) {
                         </svg>
                       </summary>
                       <div className="faq-panel-animate max-w-prose pb-6 pr-8 text-sm leading-7 text-slate-700">
-                        <p>{item.answer}</p>
+                        <p>{answer}</p>
                       </div>
                     </details>
                   </ScrollReveal>

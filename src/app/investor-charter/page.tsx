@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PrintButton } from "@/components/compliance/PrintButton";
+import { EnglishContentRegion } from "@/components/i18n/EnglishContentRegion";
+import { HindiPrecedenceNotice } from "@/components/i18n/HindiPrecedenceNotice";
+import { T } from "@/components/i18n/TranslatedText";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { StatutoryCallout } from "@/components/ui/StatutoryCallout";
@@ -19,14 +22,16 @@ export default function InvestorCharterPage() {
   return (
     <>
       <PageHeader
+        i18nKey="investorCharter"
         narrow={true}
         eyebrow="SEBI Annexure D"
         title={investorCharter.title}
         description={`Investor Charter published pursuant to the SEBI Master Circular for Research Analysts by ${clientConfig.brand.tradeName} (SEBI Reg. No.: ${clientConfig.brand.sebiRegNo}).`}
-        metaSlot={<PrintButton label="Print / Save Clean Copy" />}
+        metaSlot={<PrintButton i18nKey="default" label="Print / Save Clean Copy" />}
       />
+      <HindiPrecedenceNotice />
 
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <EnglishContentRegion className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <ScrollReveal>
           <StatutoryCallout variant="default">
             <p>{investorCharter.sourceNotice}</p>
@@ -40,7 +45,7 @@ export default function InvestorCharterPage() {
             className="no-print mt-8"
           >
             <p className="mb-3 font-mono text-xs tracking-[0.14em] text-slate-600 uppercase">
-              Contents — Jump to Section
+              <T en="Contents — Jump to Section" hi="विषय-सूची — अनुभाग पर जाएँ" />
             </p>
             <ol className="grid grid-cols-1 border-t border-l border-slate-200 sm:grid-cols-2 lg:grid-cols-3">
               {investorCharter.sections.map((section, index) => (
@@ -130,7 +135,7 @@ export default function InvestorCharterPage() {
             </div>
           </div>
         </ScrollReveal>
-      </div>
+      </EnglishContentRegion>
     </>
   );
 }

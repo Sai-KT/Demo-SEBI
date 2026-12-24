@@ -3,22 +3,34 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { BrandLogo } from "@/components/ui/BrandLogo";
+import { translations } from "@/data/translations";
+
+type NavKey =
+  | "home"
+  | "pricing"
+  | "research"
+  | "charter"
+  | "complaints"
+  | "grievance"
+  | "disclosures"
+  | "contact";
 
 interface NavItem {
-  label: string;
+  key: NavKey;
   href: string;
 }
 
 const NAV_ITEMS: readonly NavItem[] = [
-  { label: "Home", href: "/" },
-  { label: "Plans", href: "/pricing" },
-  { label: "Research", href: "/research" },
-  { label: "Charter", href: "/investor-charter" },
-  { label: "Complaints", href: "/complaints-data" },
-  { label: "Grievance", href: "/grievance-redressal" },
-  { label: "Disclosures", href: "/disclosures" },
-  { label: "Contact", href: "/contact" },
+  { key: "home", href: "/" },
+  { key: "pricing", href: "/pricing" },
+  { key: "research", href: "/research" },
+  { key: "charter", href: "/investor-charter" },
+  { key: "complaints", href: "/complaints-data" },
+  { key: "grievance", href: "/grievance-redressal" },
+  { key: "disclosures", href: "/disclosures" },
+  { key: "contact", href: "/contact" },
 ];
 
 function isRouteActive(pathname: string, href: string): boolean {
@@ -31,6 +43,8 @@ function isRouteActive(pathname: string, href: string): boolean {
 /** Sticky institutional header with config-driven brand lockup and keyboard-accessible mobile drawer. */
 export function Navbar() {
   const pathname = usePathname() ?? "/";
+  const { lang, setLang } = useLanguage();
+  const navCopy = translations[lang].nav;
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -119,7 +133,7 @@ export function Navbar() {
         </Link>
 
         <nav
-          aria-label="Primary navigation"
+          aria-label={navCopy.ariaLabel}
           className="no-print hidden items-center lg:flex lg:gap-4 xl:gap-6"
         >
           {NAV_ITEMS.map((item) => {
@@ -135,7 +149,7 @@ export function Navbar() {
                     : "relative border-transparent font-medium text-slate-700 after:pointer-events-none after:absolute after:right-0 after:bottom-[-2px] after:left-0 after:h-[1.5px] after:origin-left after:scale-x-0 after:bg-[#0F2942] after:transition-transform after:duration-200 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#0F2942] hover:after:scale-x-100 focus-visible:after:scale-x-100"
                 }`}
               >
-                {item.label}
+                {navCopy[item.key]}
               </Link>
             );
           })}
@@ -146,9 +160,7 @@ export function Navbar() {
           type="button"
           aria-expanded={isDrawerOpen}
           aria-controls="mobile-nav-drawer"
-          aria-label={
-            isDrawerOpen ? "Close navigation menu" : "Open navigation menu"
-          }
+          aria-label={isDrawerOpen ? navCopy.closeMenu : navCopy.openMenu}
           onClick={() => setIsDrawerOpen((prev) => !prev)}
           className="no-print inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md border border-border-strong bg-white text-slate-900 transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 focus-visible:outline-none lg:hidden"
         >
@@ -189,7 +201,7 @@ export function Navbar() {
       {isDrawerOpen ? (
         <nav
           id="mobile-nav-drawer"
-          aria-label="Mobile navigation"
+          aria-label={navCopy.mobileAriaLabel}
           className="no-print max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white lg:hidden"
         >
           <ul className="mx-auto max-w-6xl space-y-1 px-4 py-3 sm:px-6">
@@ -207,12 +219,43 @@ export function Navbar() {
                         : "border-transparent font-medium text-slate-700 hover:bg-slate-50 hover:text-[#0F2942]"
                     }`}
                   >
-                    {item.label}
+                    {navCopy[item.key]}
                   </Link>
                 </li>
               );
             })}
           </ul>
+          <div className="mx-auto flex max-w-6xl items-center justify-between border-t border-slate-200 px-4 py-3 sm:px-6">
+            <span className="text-xs font-semibold tracking-wide text-slate-700 uppercase">
+              {navCopy.languageLabel}
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-pressed={lang === "en"}
+                onClick={() => setLang("en")}
+                className={`inline-flex min-h-[44px] items-center rounded-md border px-3.5 text-xs font-semibold transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
+                  lang === "en"
+                    ? "border-[#0F2942] bg-[#0F2942] text-white"
+                    : "border-border-strong bg-white text-[#0F2942] hover:bg-slate-50"
+                }`}
+              >
+                <span lang="en">EN</span>
+              </button>
+              <button
+                type="button"
+                aria-pressed={lang === "hi"}
+                onClick={() => setLang("hi")}
+                className={`inline-flex min-h-[44px] items-center rounded-md border px-3.5 text-xs font-semibold transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
+                  lang === "hi"
+                    ? "border-[#0F2942] bg-[#0F2942] text-white"
+                    : "border-border-strong bg-white text-[#0F2942] hover:bg-slate-50"
+                }`}
+              >
+                <span lang="hi">हिंदी</span>
+              </button>
+            </div>
+          </div>
         </nav>
       ) : null}
 

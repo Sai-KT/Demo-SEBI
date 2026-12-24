@@ -1,6 +1,10 @@
+"use client";
+
 import Link from "next/link";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { clientConfig } from "@/config/clientConfig";
+import { translations } from "@/data/translations";
 
 function ExternalLinkIcon() {
   return (
@@ -26,6 +30,9 @@ const LINK_CLASS =
 
 /** Slim institutional redressal and portal strip flowing cleanly into the Footer. */
 export function RedressalStrip() {
+  const { lang } = useLanguage();
+  const t = translations[lang];
+  const r = t.home.redressal;
   const { regulatoryLinks } = clientConfig;
 
   return (
@@ -42,11 +49,11 @@ export function RedressalStrip() {
             id="redressal-portals-heading"
             className="shrink-0 font-serif text-lg font-semibold text-slate-900"
           >
-            Investor Grievance &amp; Regulatory Portals
+            {r.heading}
           </h2>
 
           <nav
-            aria-label="Regulatory and grievance portals"
+            aria-label={r.heading}
             className="flex flex-wrap items-center gap-x-6 gap-y-1"
           >
             <a
@@ -55,9 +62,9 @@ export function RedressalStrip() {
               rel="noopener noreferrer"
               className={LINK_CLASS}
             >
-              <span>SEBI SCORES 2.0</span>
+              <span lang="en">SEBI SCORES 2.0</span>
               <ExternalLinkIcon />
-              <span className="sr-only"> (opens in a new tab)</span>
+              <span className="sr-only">{t.opensInNewTab}</span>
             </a>
             <a
               href={regulatoryLinks.smartOdr}
@@ -65,15 +72,15 @@ export function RedressalStrip() {
               rel="noopener noreferrer"
               className={LINK_CLASS}
             >
-              <span>SMART ODR</span>
+              <span lang="en">SMART ODR</span>
               <ExternalLinkIcon />
-              <span className="sr-only"> (opens in a new tab)</span>
+              <span className="sr-only">{t.opensInNewTab}</span>
             </a>
             <Link href="/grievance-redressal" className={LINK_CLASS}>
-              Grievance Escalation Matrix
+              {r.matrixLink}
             </Link>
             <Link href="/complaints-data" className={LINK_CLASS}>
-              Monthly Complaints Data
+              {r.complaintsLink}
             </Link>
           </nav>
         </ScrollReveal>

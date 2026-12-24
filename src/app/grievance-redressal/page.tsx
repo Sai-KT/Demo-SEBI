@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PrintButton } from "@/components/compliance/PrintButton";
+import { EnglishContentRegion } from "@/components/i18n/EnglishContentRegion";
+import { HindiPrecedenceNotice } from "@/components/i18n/HindiPrecedenceNotice";
 import {
   DataTable,
   DataTableBody,
@@ -60,13 +62,15 @@ export default function GrievanceRedressalPage() {
   return (
     <>
       <PageHeader
+        i18nKey="grievanceRedressal"
         eyebrow="Investor Grievance Redressal"
         title="Grievance Redressal & Escalation Matrix"
         description="Direct 21-day grievance resolution, SEBI escalation portals, and the 5-row matrix."
-        metaSlot={<PrintButton />}
+        metaSlot={<PrintButton i18nKey="default" />}
       />
+      <HindiPrecedenceNotice />
 
-      <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+      <EnglishContentRegion className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         {/* Section 1: 3-Step Escalation Process */}
         <section aria-labelledby="escalation-process-heading">
           <h2
@@ -302,7 +306,7 @@ export default function GrievanceRedressalPage() {
             </StatutoryCallout>
           </ScrollReveal>
         </section>
-      </div>
+      </EnglishContentRegion>
     </>
   );
 }

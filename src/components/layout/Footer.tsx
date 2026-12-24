@@ -2,9 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { clientConfig } from "@/config/clientConfig";
 import { sebiStaticTexts } from "@/data/sebiStaticTexts";
+import { translations } from "@/data/translations";
 
 function ExternalLinkIcon() {
   return (
@@ -31,19 +33,29 @@ const FOOTER_LINK_CLASS =
 const COMPACT_LINK_CLASS =
   "inline-flex min-h-[44px] items-center rounded-sm text-xs text-slate-300 underline-offset-4 transition-colors duration-150 ease-out hover:text-white hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2942]";
 
-const COMPACT_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Contact", href: "/contact" },
-  { label: "Disclosures", href: "/disclosures" },
-  { label: "Terms", href: "/terms" },
-  { label: "Privacy", href: "/privacy-policy" },
-] as const;
-
-/** Route-aware institutional footer: full 4-column directory on `/`, slim colophon bar on inner routes. */
+/** Route-aware bilingual institutional footer: full 4-column directory on `/`, slim colophon bar on inner routes. */
 export function Footer() {
   const pathname = usePathname() ?? "/";
+  const { lang, isHindi } = useLanguage();
+  const t = translations[lang];
+  const f = t.footer;
+
+  const noGuaranteeText = isHindi
+    ? t.disclaimers.noGuaranteeText
+    : sebiStaticTexts.verbatimNoGuaranteeDisclaimer;
+  const riskWarningText = isHindi
+    ? t.disclaimers.riskWarningText
+    : sebiStaticTexts.standardMarketRiskWarning;
 
   if (pathname !== "/") {
+    const compactLinks = [
+      { label: f.links.home, href: "/" },
+      { label: f.links.contactShort, href: "/contact" },
+      { label: f.links.disclosuresShort, href: "/disclosures" },
+      { label: f.links.termsShort, href: "/terms" },
+      { label: f.links.privacyShort, href: "/privacy-policy" },
+    ] as const;
+
     return (
       <footer className="border-t border-slate-200/15 bg-[#0F2942] py-6 text-white print:border-t print:border-slate-300 print:bg-white print:text-slate-900">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -55,10 +67,10 @@ export function Footer() {
               </span>
             </p>
             <nav
-              aria-label="Footer quick links"
+              aria-label={isHindi ? "फुटर त्वरित लिंक" : "Footer quick links"}
               className="no-print flex flex-wrap items-center gap-x-5 gap-y-0"
             >
-              {COMPACT_LINKS.map((link) => (
+              {compactLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -71,8 +83,7 @@ export function Footer() {
           </div>
           <div className="print-avoid-break mt-3 border-t border-white/10 pt-3 print:border-slate-300">
             <p className="text-[11px] leading-relaxed text-slate-300 print:text-slate-900">
-              {sebiStaticTexts.verbatimNoGuaranteeDisclaimer}{" "}
-              {sebiStaticTexts.standardMarketRiskWarning}
+              {noGuaranteeText} {riskWarningText}
             </p>
           </div>
         </div>
@@ -86,25 +97,25 @@ export function Footer() {
   const telHref = `tel:${clientConfig.contact.phone.replace(/[^+\d]/g, "")}`;
 
   const serviceLinks = [
-    { label: "Home", href: "/" },
-    { label: "Research Plans & Fees", href: "/pricing" },
-    { label: "Research Briefs", href: "/research" },
-    { label: "Onboarding Request", href: "/pricing#onboarding" },
-    { label: "Contact Us", href: "/contact" },
+    { label: f.links.home, href: "/" },
+    { label: f.links.plansFees, href: "/pricing" },
+    { label: f.links.researchBriefs, href: "/research" },
+    { label: f.links.onboardingRequest, href: "/pricing#onboarding" },
+    { label: f.links.contactUs, href: "/contact" },
   ] as const;
 
   const complianceLinks = [
-    { label: "Investor Charter", href: "/investor-charter" },
-    { label: "Monthly Complaints Data", href: "/complaints-data" },
-    { label: "Grievance Redressal", href: "/grievance-redressal" },
-    { label: "Disclosures & Audit Status", href: "/disclosures" },
+    { label: f.links.investorCharter, href: "/investor-charter" },
+    { label: f.links.complaintsData, href: "/complaints-data" },
+    { label: f.links.grievanceRedressal, href: "/grievance-redressal" },
+    { label: f.links.disclosuresAudit, href: "/disclosures" },
   ] as const;
 
   const externalLinks = [
     { label: "SEBI SCORES 2.0", href: clientConfig.regulatoryLinks.scores },
     { label: "SMART ODR Portal", href: clientConfig.regulatoryLinks.smartOdr },
     {
-      label: "SEBI Check Verification",
+      label: f.links.sebiCheck,
       href: clientConfig.regulatoryLinks.sebiCheck,
     },
   ] as const;
@@ -118,11 +129,12 @@ export function Footer() {
             <div>
               <BrandLogo surface="dark" showRegNo={false} size="footer" />
               <p className="mt-2.5 text-sm leading-6 text-slate-200 print:text-slate-700">
-                Registered Name: {clientConfig.brand.registeredName}
+                {f.registeredName}
+                <span lang="en">{clientConfig.brand.registeredName}</span>
               </p>
               {clientConfig.brand.isPartTimeRA ? (
                 <p className="mt-1 inline-block rounded border border-white/30 px-2 py-0.5 text-xs font-medium text-white print:border-slate-400 print:text-slate-900">
-                  Part-Time Research Analyst
+                  {f.partTimeBadge}
                 </p>
               ) : null}
             </div>
@@ -130,7 +142,7 @@ export function Footer() {
             <dl className="space-y-1.5 text-sm leading-6 text-slate-200 print:text-slate-800">
               <div>
                 <dt className="inline font-semibold text-white print:text-slate-900">
-                  SEBI Reg. No.:{" "}
+                  {f.sebiRegNo}
                 </dt>
                 <dd className="inline font-mono tabular-nums">
                   {clientConfig.brand.sebiRegNo}
@@ -138,7 +150,7 @@ export function Footer() {
               </div>
               <div>
                 <dt className="inline font-semibold text-white print:text-slate-900">
-                  BSE Enlistment No.:{" "}
+                  {f.bseEnlistmentNo}
                 </dt>
                 <dd className="inline font-mono tabular-nums">
                   {clientConfig.brand.bseEnlistmentNo}
@@ -147,23 +159,25 @@ export function Footer() {
               {complianceOfficer ? (
                 <div>
                   <dt className="inline font-semibold text-white print:text-slate-900">
-                    Compliance Officer:{" "}
+                    {f.complianceOfficer}
                   </dt>
-                  <dd className="inline">{complianceOfficer.contactPerson}</dd>
+                  <dd className="inline" lang="en">
+                    {complianceOfficer.contactPerson}
+                  </dd>
                 </div>
               ) : null}
             </dl>
 
             <address className="space-y-1 text-sm leading-6 text-slate-200 not-italic print:text-slate-800">
-              <p>{clientConfig.contact.officeAddress}</p>
+              <p lang="en">{clientConfig.contact.officeAddress}</p>
               <p>
-                Phone:{" "}
+                {f.phone}
                 <a href={telHref} className={FOOTER_LINK_CLASS}>
                   {clientConfig.contact.phone}
                 </a>
               </p>
               <p>
-                Email:{" "}
+                {f.email}
                 <a
                   href={`mailto:${clientConfig.contact.email}`}
                   className={`${FOOTER_LINK_CLASS} break-all`}
@@ -172,15 +186,16 @@ export function Footer() {
                 </a>
               </p>
               <p className="text-slate-200 print:text-slate-700">
-                Hours: {clientConfig.contact.workingHours}
+                {f.hours}
+                <span lang="en">{clientConfig.contact.workingHours}</span>
               </p>
             </address>
           </div>
 
           {/* Column 1: Services */}
-          <nav aria-label="Services links">
+          <nav aria-label={f.servicesHeading}>
             <h2 className="text-sm font-semibold tracking-wide text-white uppercase print:text-slate-900">
-              Services
+              {f.servicesHeading}
             </h2>
             <ul className="mt-4 space-y-2.5">
               {serviceLinks.map((link) => (
@@ -194,9 +209,9 @@ export function Footer() {
           </nav>
 
           {/* Column 2: Regulatory Compliance */}
-          <nav aria-label="Regulatory compliance links">
+          <nav aria-label={f.complianceHeading}>
             <h2 className="text-sm font-semibold tracking-wide text-white uppercase print:text-slate-900">
-              Regulatory Compliance
+              {f.complianceHeading}
             </h2>
             <ul className="mt-4 space-y-2.5">
               {complianceLinks.map((link) => (
@@ -210,24 +225,24 @@ export function Footer() {
           </nav>
 
           {/* Column 3: Legal & Accessibility */}
-          <nav aria-label="Legal and accessibility links">
+          <nav aria-label={f.legalHeading}>
             <h2 className="text-sm font-semibold tracking-wide text-white uppercase print:text-slate-900">
-              Legal &amp; Accessibility
+              {f.legalHeading}
             </h2>
             <ul className="mt-4 space-y-2.5">
               <li>
                 <Link href="/accessibility" className={FOOTER_LINK_CLASS}>
-                  Accessibility Statement
+                  {f.links.accessibilityStatement}
                 </Link>
               </li>
               <li>
                 <Link href="/terms" className={FOOTER_LINK_CLASS}>
-                  Terms of Use
+                  {f.links.termsOfUse}
                 </Link>
               </li>
               <li>
                 <Link href="/privacy-policy" className={FOOTER_LINK_CLASS}>
-                  Privacy Policy
+                  {f.links.privacyPolicy}
                 </Link>
               </li>
               {externalLinks.map((link) => (
@@ -240,7 +255,7 @@ export function Footer() {
                   >
                     <span>{link.label}</span>
                     <ExternalLinkIcon />
-                    <span className="sr-only"> (opens in a new tab)</span>
+                    <span className="sr-only">{t.opensInNewTab}</span>
                   </a>
                 </li>
               ))}
@@ -252,19 +267,24 @@ export function Footer() {
         <div className="print-avoid-break mt-10 space-y-3 border-t border-white/15 pt-8 print:border-slate-300">
           <p className="text-sm leading-6 text-slate-100 print:text-slate-900">
             <strong className="font-semibold text-white print:text-slate-900">
-              Statutory Disclaimer:{" "}
+              {t.disclaimers.noGuaranteeLabel}
             </strong>
-            {sebiStaticTexts.verbatimNoGuaranteeDisclaimer}
+            {noGuaranteeText}
           </p>
           <p className="text-sm leading-6 text-slate-100 print:text-slate-900">
             <strong className="font-semibold text-white print:text-slate-900">
-              Standard Risk Warning:{" "}
+              {t.disclaimers.riskWarningLabel}
             </strong>
-            {sebiStaticTexts.standardMarketRiskWarning}
+            {riskWarningText}
           </p>
           <div className="flex flex-col gap-1 pt-2 text-sm leading-6 text-slate-200 sm:flex-row sm:items-center sm:justify-between print:text-slate-700">
-            <p>© {clientConfig.brand.tradeName}. All rights reserved.</p>
-            <p>Registration Validity: {clientConfig.brand.registrationValidity}</p>
+            <p>
+              © {clientConfig.brand.tradeName}. {f.rightsReserved}
+            </p>
+            <p>
+              {f.validityLabel}
+              <span lang="en">{clientConfig.brand.registrationValidity}</span>
+            </p>
           </div>
         </div>
       </div>

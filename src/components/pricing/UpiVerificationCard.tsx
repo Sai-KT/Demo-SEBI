@@ -1,7 +1,11 @@
+"use client";
+
 import Image from "next/image";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { clientConfig } from "@/config/clientConfig";
+import { translations } from "@/data/translations";
 
 function ExternalLinkIcon() {
   return (
@@ -76,13 +80,16 @@ function DemoValidQrGuideSvg() {
 
 /** Payment verification panel displaying `@valid` UPI handle, bank particulars, CeFCoM note, and SEBI Check link. */
 export function UpiVerificationCard() {
+  const { lang } = useLanguage();
+  const t = translations[lang];
+  const u = t.pricing.upi;
   const { brand, isDemoMode, payments, regulatoryLinks } = clientConfig;
 
   const bankRows = [
-    { label: "Account Name", value: payments.bankAccountName, mono: false },
-    { label: "Bank Name", value: payments.bankName, mono: false },
-    { label: "Account Number", value: payments.accountNumber, mono: true },
-    { label: "IFSC Code", value: payments.ifscCode, mono: true },
+    { label: u.accountName, value: payments.bankAccountName, mono: false },
+    { label: u.bankName, value: payments.bankName, mono: false },
+    { label: u.accountNumber, value: payments.accountNumber, mono: true },
+    { label: u.ifscCode, value: payments.ifscCode, mono: true },
   ] as const;
 
   return (
@@ -90,17 +97,15 @@ export function UpiVerificationCard() {
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         {/* Left Column: Handle, Bank Details & SEBI Check */}
         <div className="min-w-0 lg:col-span-7">
-          <StatusBadge variant="verified">
-            SEBI Validated Payment Channel
-          </StatusBadge>
+          <StatusBadge variant="verified">{u.badge}</StatusBadge>
           <h3 className="mt-3 font-serif text-xl font-semibold text-slate-900 sm:text-2xl">
-            Verify Before You Pay — @valid UPI &amp; Bank Particulars
+            {u.heading}
           </h3>
 
           <div className="mt-5 rounded-md border border-emerald-200 bg-[#ECFDF5] p-4 print:border-slate-300 print:bg-white">
             <p className="text-xs font-semibold tracking-wide text-[#065F46] uppercase print:text-slate-700">
-              Verified @valid UPI ID
-              {isDemoMode ? " (Demo Placeholder)" : ""}
+              {u.verifiedUpiLabel}
+              {isDemoMode ? u.demoPlaceholderSuffix : ""}
             </p>
             <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-base font-semibold break-all text-slate-900 sm:text-lg">
@@ -108,9 +113,9 @@ export function UpiVerificationCard() {
               </p>
               <CopyButton
                 value={payments.validUpiId}
-                label="Copy"
-                copiedLabel="Copied"
-                ariaLabel={`Copy @valid UPI ID ${payments.validUpiId}`}
+                label={u.copy}
+                copiedLabel={u.copied}
+                ariaLabel={`${u.copy} @valid UPI ID ${payments.validUpiId}`}
               />
             </div>
           </div>
@@ -123,6 +128,7 @@ export function UpiVerificationCard() {
               >
                 <dt className="font-medium text-slate-600">{row.label}</dt>
                 <dd
+                  lang="en"
                   className={`break-words text-slate-900 sm:text-right ${
                     row.mono ? "font-mono font-semibold tabular-nums" : ""
                   }`}
@@ -134,8 +140,7 @@ export function UpiVerificationCard() {
           </dl>
 
           <p className="mt-4 max-w-prose text-sm leading-6 text-slate-700">
-            {payments.cefcomNote} Personal or unverified UPI handles and cash
-            payments are strictly prohibited.
+            <span lang="en">{payments.cefcomNote}</span> {u.prohibitionNote}
           </p>
 
           <div className="mt-5">
@@ -145,9 +150,9 @@ export function UpiVerificationCard() {
               rel="noopener noreferrer"
               className="inline-flex min-h-[44px] items-center rounded-sm text-sm font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
-              <span>Verify via SEBI Check</span>
+              <span>{u.verifySebiCheck}</span>
               <ExternalLinkIcon />
-              <span className="sr-only"> (opens in a new tab)</span>
+              <span className="sr-only">{t.opensInNewTab}</span>
             </a>
           </div>
         </div>
@@ -155,9 +160,7 @@ export function UpiVerificationCard() {
         {/* Right Column: Zero-404 QR Presentation */}
         <div className="flex flex-col items-center rounded-lg border border-slate-200 bg-[#FAF9F6] p-4 text-center sm:p-6 lg:col-span-5 print:bg-white">
           <p className="mb-4 text-xs font-semibold tracking-widest text-slate-700 uppercase">
-            {isDemoMode
-              ? "Illustrative @valid UPI QR Guide"
-              : "Official @valid UPI QR Code"}
+            {isDemoMode ? u.qrGuideDemo : u.qrGuideLive}
           </p>
 
           {isDemoMode ? (
@@ -174,9 +177,7 @@ export function UpiVerificationCard() {
           )}
 
           <p className="mt-4 max-w-xs text-sm leading-6 text-slate-700">
-            {isDemoMode
-              ? "Illustrative Demo QR Guide — Production client websites display the RA's bank-issued @valid UPI QR code here."
-              : "Look for the green triangle with white thumbs-up symbol and confirm details on SEBI Check before approving any transfer."}
+            {isDemoMode ? u.qrNoteDemo : u.qrNoteLive}
           </p>
         </div>
       </div>

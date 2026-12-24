@@ -37,11 +37,12 @@ export default function AccessibilityPage() {
   return (
     <>
       <PageHeader
+        i18nKey="accessibility"
         narrow={true}
         eyebrow="WCAG 2.1 AA · GIGW · IS 17802"
         title="Digital Accessibility Statement"
         description="WCAG 2.1 AA, GIGW, and IS 17802 commitment and Nodal Officer support."
-        metaSlot={<PrintButton label="Print / Save Clean Copy" />}
+        metaSlot={<PrintButton i18nKey="default" label="Print / Save Clean Copy" />}
       />
 
       <div className="mx-auto max-w-4xl space-y-12 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">

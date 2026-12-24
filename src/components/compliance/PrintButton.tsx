@@ -1,15 +1,25 @@
 "use client";
 
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import type { PrintLabelKey } from "@/data/translations";
+import { translations } from "@/data/translations";
+
 export interface PrintButtonProps {
   label?: string;
+  i18nKey?: PrintLabelKey;
   className?: string;
 }
 
 /** Secondary action button triggering browser print / clean PDF save (`no-print`). */
 export function PrintButton({
   label = "Print / Save Clean Copy",
+  i18nKey,
   className = "",
 }: PrintButtonProps) {
+  const { lang, isHindi } = useLanguage();
+  const resolvedLabel =
+    isHindi && i18nKey ? translations[lang].printLabels[i18nKey] : label;
+
   return (
     <button
       type="button"
@@ -30,7 +40,7 @@ export function PrintButton({
           d="M6.25 6.25V3.75h7.5v2.5M6.25 14.5H4.5a1.5 1.5 0 0 1-1.5-1.5V8.75a1.5 1.5 0 0 1 1.5-1.5h11a1.5 1.5 0 0 1 1.5 1.5V13a1.5 1.5 0 0 1-1.5 1.5h-1.75M6.25 11.75h7.5v4.5h-7.5v-4.5Z"
         />
       </svg>
-      <span>{label}</span>
+      <span>{resolvedLabel}</span>
     </button>
   );
 }

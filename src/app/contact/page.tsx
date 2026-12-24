@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PrintButton } from "@/components/compliance/PrintButton";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { T } from "@/components/i18n/TranslatedText";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { OfficialChannelVerifier } from "@/components/ui/OfficialChannelVerifier";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -75,10 +76,11 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
+        i18nKey="contact"
         eyebrow="Official Contact Directory"
         title="Contact & Official Channels"
         description="Registered office details, designated statutory officers, and general inquiry desk."
-        metaSlot={<PrintButton label="Print / Save Clean Copy" />}
+        metaSlot={<PrintButton i18nKey="default" label="Print / Save Clean Copy" />}
       />
 
       {/* Section 1: Registered Office & Official Contact Channels (White Band) */}
@@ -95,13 +97,18 @@ export default function ContactPage() {
                   aria-hidden="true"
                   className="h-0.5 w-8 shrink-0 bg-[#B58D3D] print:bg-slate-400"
                 />
-                <span>Statutory Identity</span>
+                <span>
+                  <T en="Statutory Identity" hi="वैधानिक पहचान" />
+                </span>
               </p>
               <h2
                 id="registered-office-heading"
                 className="mt-3 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
               >
-                Registered Office &amp; Official Contact Channels
+                <T
+                  en="Registered Office & Official Contact Channels"
+                  hi="पंजीकृत कार्यालय एवं आधिकारिक संपर्क माध्यम"
+                />
               </h2>
 
               <dl className="print-avoid-break mt-7 divide-y divide-slate-200 border-y border-slate-200 text-sm">
@@ -247,13 +254,18 @@ export default function ContactPage() {
                 aria-hidden="true"
                 className="h-0.5 w-8 shrink-0 bg-[#B58D3D] print:bg-slate-400"
               />
-              <span>Accountability Directory</span>
+              <span>
+                <T en="Accountability Directory" hi="जवाबदेही निर्देशिका" />
+              </span>
             </p>
             <h2
               id="statutory-officers-heading"
               className="mt-3 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
             >
-              Designated Statutory Officers
+              <T
+                en="Designated Statutory Officers"
+                hi="नामित वैधानिक अधिकारी"
+              />
             </h2>
             <p className="mt-2.5 text-sm leading-6 text-slate-700">
               See all five levels in our{" "}
@@ -535,13 +547,15 @@ export default function ContactPage() {
                   aria-hidden="true"
                   className="h-0.5 w-8 shrink-0 bg-[#B58D3D] print:bg-slate-400"
                 />
-                <span>Inquiry Desk</span>
+                <span>
+                  <T en="Inquiry Desk" hi="पूछताछ डेस्क" />
+                </span>
               </p>
               <h2
                 id="general-inquiry-heading"
                 className="mt-3 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
               >
-                General Inquiry Desk
+                <T en="General Inquiry Desk" hi="सामान्य पूछताछ डेस्क" />
               </h2>
 
               <StatutoryCallout

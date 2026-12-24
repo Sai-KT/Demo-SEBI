@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { PrintButton } from "@/components/compliance/PrintButton";
+import { EnglishContentRegion } from "@/components/i18n/EnglishContentRegion";
+import { HindiPrecedenceNotice } from "@/components/i18n/HindiPrecedenceNotice";
+import { T } from "@/components/i18n/TranslatedText";
 import {
   DataTable,
   DataTableBody,
@@ -63,11 +66,13 @@ export default function DisclosuresPage() {
   return (
     <>
       <PageHeader
+        i18nKey="disclosures"
         eyebrow="Regulatory Transparency"
         title="Disclosures, MITC & Annual Audit Status"
         description="Statutory disclaimers, conflict framework, AI disclosure, MITC, and compliance audit status."
-        metaSlot={<PrintButton />}
+        metaSlot={<PrintButton i18nKey="default" />}
       />
+      <HindiPrecedenceNotice />
 
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         {/* Swiss Numbered Quick-Jump Index Grid (01–05) */}
@@ -114,7 +119,10 @@ export default function DisclosuresPage() {
               id="official-channels-heading"
               className="font-serif text-2xl font-semibold tracking-tight text-slate-900"
             >
-              Official Channels &amp; Impersonation Status
+              <T
+                en="Official Channels & Impersonation Status"
+                hi="आधिकारिक माध्यम एवं प्रतिरूपण स्थिति"
+              />
             </h2>
 
             <div className="mt-4">
@@ -179,6 +187,7 @@ export default function DisclosuresPage() {
         </section>
 
         {/* Section 1: Mandatory SEBI Disclaimer */}
+        <EnglishContentRegion className="space-y-12">
         <section id="sebi-disclaimer" className="scroll-mt-24">
           <ScrollReveal>
             <h2 className="font-serif text-2xl font-semibold tracking-tight text-slate-900">
@@ -421,6 +430,7 @@ export default function DisclosuresPage() {
           ) : null}
           </ScrollReveal>
         </section>
+        </EnglishContentRegion>
       </div>
     </>
   );

@@ -1,9 +1,14 @@
 "use client";
 
 import { useAccessibilityPrefs } from "@/components/accessibility/AccessibilityProvider";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { translations } from "@/data/translations";
 
-/** Inline IS 17802 Display & Reading Preferences card mounted on `/accessibility`. */
+/** Inline IS 17802 Display, Reading & Language Preferences card mounted on `/accessibility`. */
 export function AccessibilityControlsCard() {
+  const { lang, setLang } = useLanguage();
+  const t = translations[lang].a11yDock;
+
   const {
     textScalePercent,
     canDecrease,
@@ -29,13 +34,13 @@ export function AccessibilityControlsCard() {
               aria-hidden="true"
               className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58D3D]"
             />
-            <span>IS 17802 Utility</span>
+            <span>{t.inlineEyebrow}</span>
           </p>
           <h2
             id="display-preferences-heading"
             className="mt-1.5 font-serif text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl"
           >
-            Display &amp; Reading Preferences
+            {t.inlineTitle}
           </h2>
         </div>
 
@@ -45,36 +50,34 @@ export function AccessibilityControlsCard() {
           disabled={isDefault}
           className="inline-flex min-h-[44px] items-center rounded-sm text-xs font-medium text-slate-700 underline underline-offset-4 transition-colors duration-150 ease-out hover:text-slate-900 disabled:cursor-not-allowed disabled:no-underline disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
-          Reset to Defaults
+          {t.resetAll}
         </button>
       </div>
 
       <p className="mt-2 max-w-prose text-sm leading-6 text-slate-700">
-        Adjust root text size or enable high-contrast presentation. Preferences
-        are stored locally in your browser and synchronized with the{" "}
-        <strong>Aa · Display</strong> control on every page.
+        {t.inlineIntro}
       </p>
 
-      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
         <div>
           <p className="mb-2 text-xs font-semibold tracking-wide text-slate-700 uppercase">
-            Text Size ({textScalePercent})
+            {t.textSize} ({textScalePercent})
           </p>
           <div className="grid grid-cols-3 gap-2">
             <button
               type="button"
               onClick={decreaseText}
               disabled={!canDecrease}
-              aria-label="Decrease text size"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-strong bg-white px-3 text-sm font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+              aria-label={t.decreaseAria}
+              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-strong bg-white px-2 text-sm font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               A-
             </button>
             <button
               type="button"
               onClick={resetText}
-              aria-label="Reset text size to 100%"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-strong bg-white px-3 text-sm font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+              aria-label={t.resetTextAria}
+              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-strong bg-white px-2 text-xs font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               A ({textScalePercent})
             </button>
@@ -82,8 +85,8 @@ export function AccessibilityControlsCard() {
               type="button"
               onClick={increaseText}
               disabled={!canIncrease}
-              aria-label="Increase text size"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-strong bg-white px-3 text-sm font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+              aria-label={t.increaseAria}
+              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-strong bg-white px-2 text-sm font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               A+
             </button>
@@ -92,7 +95,7 @@ export function AccessibilityControlsCard() {
 
         <div>
           <p className="mb-2 text-xs font-semibold tracking-wide text-slate-700 uppercase">
-            Contrast
+            {t.contrastLabel}
           </p>
           <button
             type="button"
@@ -105,15 +108,47 @@ export function AccessibilityControlsCard() {
                 : "border-border-strong bg-white text-[#0F2942] hover:bg-slate-50"
             }`}
           >
-            <span>High-Contrast Mode</span>
+            <span>{t.highContrastMode}</span>
             <span
               className={`font-mono text-xs uppercase ${
                 highContrast ? "text-white" : "text-slate-700"
               }`}
             >
-              {highContrast ? "Active" : "Off"}
+              {highContrast ? t.active : t.off}
             </span>
           </button>
+        </div>
+
+        <div>
+          <p className="mb-2 text-xs font-semibold tracking-wide text-slate-700 uppercase">
+            {t.languageHeading}
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              aria-pressed={lang === "en"}
+              onClick={() => setLang("en")}
+              className={`inline-flex min-h-[44px] items-center justify-center rounded-md border px-3 text-sm font-semibold transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
+                lang === "en"
+                  ? "border-[#0F2942] bg-[#0F2942] text-white hover:bg-[#163A5C]"
+                  : "border-border-strong bg-white text-[#0F2942] hover:bg-slate-50"
+              }`}
+            >
+              <span lang="en">English</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={lang === "hi"}
+              onClick={() => setLang("hi")}
+              className={`inline-flex min-h-[44px] items-center justify-center rounded-md border px-3 text-sm font-semibold transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
+                lang === "hi"
+                  ? "border-[#0F2942] bg-[#0F2942] text-white hover:bg-[#163A5C]"
+                  : "border-border-strong bg-white text-[#0F2942] hover:bg-slate-50"
+              }`}
+            >
+              <span lang="hi">हिंदी</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>

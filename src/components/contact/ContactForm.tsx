@@ -2,7 +2,9 @@
 
 import type { FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { translations } from "@/data/translations";
 
 export interface ContactFormProps {
   isDemoMode: boolean;
@@ -65,6 +67,9 @@ export function ContactForm({
   officialEmail,
   officialPhone,
 }: ContactFormProps) {
+  const { lang } = useLanguage();
+  const f = translations[lang].contact.form;
+
   const fullNameInputRef = useRef<HTMLInputElement>(null);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
   const confirmationHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -98,21 +103,19 @@ export function ContactForm({
     const nextErrors: ContactFormErrors = {};
 
     if (!trimmedName || trimmedName.length < 2) {
-      nextErrors.fullName = "Please enter your full name.";
+      nextErrors.fullName = f.errors.fullName;
     }
     if (!trimmedEmail || !EMAIL_REGEX.test(trimmedEmail)) {
-      nextErrors.email = "Please enter a valid email address.";
+      nextErrors.email = f.errors.email;
     }
     if (normalizedMobile && !INDIAN_MOBILE_REGEX.test(normalizedMobile)) {
-      nextErrors.mobile =
-        "Please enter a valid 10-digit Indian mobile number (optional +91 prefix).";
+      nextErrors.mobile = f.errors.mobile;
     }
     if (!isInquiryCategory(category)) {
-      nextErrors.category = "Please select an inquiry category.";
+      nextErrors.category = f.errors.category;
     }
     if (!trimmedMessage || trimmedMessage.length < 10) {
-      nextErrors.message =
-        "Please enter your message (at least 10 characters).";
+      nextErrors.message = f.errors.message;
     }
 
     if (Object.keys(nextErrors).length > 0 || !isInquiryCategory(category)) {
@@ -154,59 +157,56 @@ export function ContactForm({
         className="rounded-lg border border-emerald-200 bg-[#ECFDF5] p-6 text-[#065F46] print:border-slate-300 print:bg-white print:text-slate-900"
       >
         <StatusBadge variant="verified">
-          {isDemoMode
-            ? "Inquiry Preview Recorded (Demo Mode)"
-            : "Inquiry Details Validated"}
+          {isDemoMode ? f.confirmedBadgeDemo : f.confirmedBadgeLive}
         </StatusBadge>
         <h3
           ref={confirmationHeadingRef}
           tabIndex={-1}
           className="mt-3 font-serif text-xl font-semibold text-slate-900 focus:outline-none"
         >
-          Thank you, {submitted.fullName}
+          {f.thankYou} {submitted.fullName}
         </h3>
         <dl className="mt-3 space-y-1 text-sm leading-6 text-slate-800">
           <div>
             <dt className="inline font-semibold text-slate-900">
-              Inquiry Category:{" "}
+              {f.submittedCategory}:{" "}
             </dt>
-            <dd className="inline">{submitted.category}</dd>
+            <dd className="inline">
+              {f.categories[INQUIRY_CATEGORIES.indexOf(submitted.category)] ??
+                submitted.category}
+            </dd>
           </div>
           <div>
             <dt className="inline font-semibold text-slate-900">
-              Reply Email:{" "}
+              {f.submittedEmail}:{" "}
             </dt>
             <dd className="inline break-all">{submitted.email}</dd>
           </div>
         </dl>
         <p className="mt-3 max-w-prose text-sm leading-6 text-slate-800">
-          {isDemoMode
-            ? "DEMO TEMPLATE ONLY: No personal information was transmitted or stored. In a live deployment, this form would require a connected backend email handler to deliver messages."
-            : "This static form does not transmit messages electronically unless connected to a backend delivery service. Please contact our official email address or telephone line below for immediate assistance."}
+          {isDemoMode ? f.demoSuccessBody : f.liveSuccessBody}
         </p>
         <p className="mt-3 max-w-prose text-sm leading-6 text-slate-800">
-          Direct official channels:{" "}
           <a
             href={`mailto:${officialEmail}`}
             className={`break-all ${INLINE_LINK_CLASS}`}
           >
             {officialEmail}
           </a>{" "}
-          or{" "}
+          ·{" "}
           <a
             href={toTelHref(officialPhone)}
             className={`font-mono tabular-nums ${INLINE_LINK_CLASS}`}
           >
             {officialPhone}
           </a>
-          .
         </p>
         <button
           type="button"
           onClick={handleReset}
           className="no-print mt-5 inline-flex min-h-[44px] items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900 transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
-          Send Another Inquiry
+          {f.sendAnother}
         </button>
       </div>
     );
@@ -226,8 +226,8 @@ export function ContactForm({
           className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-900 focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           <p className="font-semibold">
-            Please review {errorEntries.length}{" "}
-            {errorEntries.length === 1 ? "field" : "fields"} below:
+            {f.reviewPrefix} {errorEntries.length}{" "}
+            {errorEntries.length === 1 ? f.fieldSingle : f.fieldPlural}
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5">
             {errorEntries.map(([field, msg]) => (
@@ -250,8 +250,8 @@ export function ContactForm({
             htmlFor="contact-full-name"
             className="block text-sm font-medium text-slate-900"
           >
-            Full Name{" "}
-            <span className="font-normal text-slate-600">(Required)</span>
+            {f.fullName}{" "}
+            <span className="font-normal text-slate-600">{f.requiredTag}</span>
           </label>
           <input
             ref={fullNameInputRef}
@@ -283,8 +283,8 @@ export function ContactForm({
             htmlFor="contact-email"
             className="block text-sm font-medium text-slate-900"
           >
-            Email Address{" "}
-            <span className="font-normal text-slate-600">(Required)</span>
+            {f.email}{" "}
+            <span className="font-normal text-slate-600">{f.requiredTag}</span>
           </label>
           <input
             id="contact-email"
@@ -313,8 +313,10 @@ export function ContactForm({
             htmlFor="contact-mobile"
             className="block text-sm font-medium text-slate-900"
           >
-            Mobile Number{" "}
-            <span className="font-normal text-slate-600">(Optional)</span>
+            {f.mobile}{" "}
+            <span className="font-normal text-slate-600">
+              {lang === "hi" ? "(वैकल्पिक)" : "(Optional)"}
+            </span>
           </label>
           <input
             id="contact-mobile"
@@ -336,7 +338,7 @@ export function ContactForm({
             id="contact-mobile-hint"
             className="mt-1 text-xs leading-5 text-slate-600"
           >
-            10-digit Indian mobile number (optional +91 prefix).
+            {f.mobileHint}
           </p>
           {errors.mobile ? (
             <p
@@ -353,8 +355,8 @@ export function ContactForm({
             htmlFor="contact-category"
             className="block text-sm font-medium text-slate-900"
           >
-            Inquiry Category{" "}
-            <span className="font-normal text-slate-600">(Required)</span>
+            {f.category}{" "}
+            <span className="font-normal text-slate-600">{f.requiredTag}</span>
           </label>
           <div className="relative mt-1.5">
             <select
@@ -369,10 +371,10 @@ export function ContactForm({
               }
               className="block min-h-[44px] w-full appearance-none rounded-md border border-border-strong bg-white py-2.5 pr-10 pl-3.5 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
             >
-              <option value="">Select an inquiry category</option>
-              {INQUIRY_CATEGORIES.map((option) => (
+              <option value="">{f.selectCategory}</option>
+              {INQUIRY_CATEGORIES.map((option, index) => (
                 <option key={option} value={option}>
-                  {option}
+                  {f.categories[index] ?? option}
                 </option>
               ))}
             </select>
@@ -407,8 +409,8 @@ export function ContactForm({
           htmlFor="contact-message"
           className="block text-sm font-medium text-slate-900"
         >
-          Message{" "}
-          <span className="font-normal text-slate-600">(Required)</span>
+          {f.message}{" "}
+          <span className="font-normal text-slate-600">{f.requiredTag}</span>
         </label>
         <textarea
           id="contact-message"
@@ -429,7 +431,7 @@ export function ContactForm({
           id="contact-message-hint"
           className="mt-1 text-xs leading-5 text-slate-600"
         >
-          Minimum 10 characters.
+          {f.messageHint}
         </p>
         {errors.message ? (
           <p id="contact-message-error" className="mt-1 text-sm text-red-700">
@@ -443,10 +445,12 @@ export function ContactForm({
           type="submit"
           className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 ease-out hover:bg-[#163A5C] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
-          Submit General Inquiry
+          {f.submit}
         </button>
         <p className="text-sm text-slate-600">
-          Do not include demat, broker, or banking credentials.
+          {lang === "hi"
+            ? "डीमैट, ब्रोकर या बैंकिंग क्रेडेंशियल साझा न करें।"
+            : "Do not include demat, broker, or banking credentials."}
         </p>
       </div>
     </form>

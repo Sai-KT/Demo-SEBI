@@ -3,6 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PrintButton } from "@/components/compliance/PrintButton";
+import { EnglishContentRegion } from "@/components/i18n/EnglishContentRegion";
+import { HindiPrecedenceNotice } from "@/components/i18n/HindiPrecedenceNotice";
+import { T } from "@/components/i18n/TranslatedText";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { clientConfig } from "@/config/clientConfig";
@@ -77,7 +80,9 @@ async function ResearchBriefContent({
                 d="M13 8H3m0 0 3.5-3.5M3 8l3.5 3.5"
               />
             </svg>
-            <span>All Methodology Briefs</span>
+            <span>
+              <T en="All Methodology Briefs" hi="सभी कार्यप्रणाली संक्षेप" />
+            </span>
           </Link>
         </div>
       </div>
@@ -87,8 +92,9 @@ async function ResearchBriefContent({
         eyebrow={`${brief.code} · ${brief.category}`}
         title={brief.title}
         description={brief.abstract}
-        metaSlot={<PrintButton label="Print / Save PDF" />}
+        metaSlot={<PrintButton i18nKey="briefPdf" label="Print / Save PDF" />}
       />
+      <HindiPrecedenceNotice />
 
       <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         {/* 4-Item Hairline Metadata Strip */}
@@ -96,7 +102,7 @@ async function ResearchBriefContent({
           <dl className="print-avoid-break grid grid-cols-1 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-[#FAF9F6] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 print:bg-white">
             <div className="border-b border-slate-200 px-4 py-3.5 sm:border-r lg:border-b-0">
               <dt className="font-mono text-[11px] tracking-[0.12em] text-slate-600 uppercase">
-                Document Code
+                <T en="Document Code" hi="दस्तावेज़ कोड" />
               </dt>
               <dd className="mt-0.5 font-mono text-sm font-semibold text-[#0F2942] tabular-nums print:text-slate-900">
                 {brief.code}
@@ -104,33 +110,36 @@ async function ResearchBriefContent({
             </div>
             <div className="border-b border-slate-200 px-4 py-3.5 lg:border-r lg:border-b-0">
               <dt className="font-mono text-[11px] tracking-[0.12em] text-slate-600 uppercase">
-                Published
+                <T en="Published" hi="प्रकाशित" />
               </dt>
-              <dd className="mt-0.5 text-sm font-medium text-slate-900">
+              <dd lang="en" className="mt-0.5 text-sm font-medium text-slate-900">
                 {brief.publishedLabel}
               </dd>
             </div>
             <div className="border-b border-slate-200 px-4 py-3.5 sm:border-r sm:border-b-0">
               <dt className="font-mono text-[11px] tracking-[0.12em] text-slate-600 uppercase">
-                Reading Time
+                <T en="Reading Time" hi="पठन समय" />
               </dt>
-              <dd className="mt-0.5 text-sm font-medium text-slate-900">
+              <dd lang="en" className="mt-0.5 text-sm font-medium text-slate-900">
                 {brief.readTimeLabel}
               </dd>
             </div>
             <div className="px-4 py-3.5">
               <dt className="font-mono text-[11px] tracking-[0.12em] text-slate-600 uppercase">
-                Classification
+                <T en="Classification" hi="वर्गीकरण" />
               </dt>
               <dd className="mt-0.5 text-sm font-medium text-slate-900">
-                Educational Framework Only
+                <T
+                  en="Educational Framework Only"
+                  hi="केवल शैक्षणिक ढांचा"
+                />
               </dd>
             </div>
           </dl>
         </ScrollReveal>
 
         {/* Reading Body */}
-        <div className="mt-10 max-w-3xl space-y-10">
+        <EnglishContentRegion className="mt-10 max-w-3xl space-y-10">
           {/* Key Framework Takeaways */}
           <ScrollReveal delayMs={60}>
             <section
@@ -284,7 +293,7 @@ async function ResearchBriefContent({
               <div className="hidden flex-1 sm:block" />
             )}
           </nav>
-        </div>
+        </EnglishContentRegion>
       </article>
     </>
   );

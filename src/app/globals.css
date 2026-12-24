@@ -29,9 +29,9 @@
   --color-status-error: #B91C1C;
 
   /* Font Stacks (bound to next/font/google CSS variables in layout.tsx) */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-source-serif-4), Georgia, Cambria, serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-inter), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif-4), var(--font-devanagari), Georgia, Cambria, serif;
+  --font-mono: var(--font-jetbrains-mono), var(--font-devanagari), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
@@ -48,6 +48,17 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Devanagari typography polish: crisp Noto Sans Devanagari + generous matra clearance */
+  html[lang="hi"] body {
+    font-family: var(--font-devanagari), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    line-height: 1.65;
+  }
+
+  html[lang="hi"] :is(h1, h2, h3) {
+    font-family: var(--font-devanagari), var(--font-source-serif-4), Georgia, Cambria, serif;
+    line-height: 1.32;
   }
 
   h1,

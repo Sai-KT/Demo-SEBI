@@ -1,11 +1,17 @@
+"use client";
+
 import Link from "next/link";
 import { SampleReportTabs } from "@/components/home/SampleReportTabs";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { clientConfig } from "@/config/clientConfig";
+import { translations } from "@/data/translations";
 
 /** Concise layered institutional research specimen with interactive cover/appendix tabs. */
 export function SampleReportPreview() {
+  const { lang } = useLanguage();
+  const s = translations[lang].home.sampleReport;
   const { brand } = clientConfig;
 
   return (
@@ -20,7 +26,7 @@ export function SampleReportPreview() {
               aria-hidden="true"
               className="h-0.5 w-6 bg-[#B58D3D] print:bg-slate-400"
             />
-            <span>Report Anatomy</span>
+            <span>{s.eyebrow}</span>
             <span
               aria-hidden="true"
               className="h-0.5 w-6 bg-[#B58D3D] print:bg-slate-400"
@@ -30,7 +36,7 @@ export function SampleReportPreview() {
             id="report-anatomy-heading"
             className="mt-2 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
           >
-            Illustrative Research Report Format
+            {s.heading}
           </h2>
         </ScrollReveal>
 
@@ -48,7 +54,10 @@ export function SampleReportPreview() {
           <div className="paper-elevation print-avoid-break relative z-10 overflow-hidden rounded-lg border border-slate-300 bg-white">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-b-[#B58D3D] bg-[#0F2942] px-6 py-3.5 text-white print:border-b print:border-b-slate-300 print:bg-white print:text-slate-900">
               <div className="min-w-0">
-                <p className="font-serif text-base font-semibold text-white print:text-slate-900">
+                <p
+                  lang="en"
+                  className="font-serif text-base font-semibold text-white print:text-slate-900"
+                >
                   {brand.tradeName}
                 </p>
                 <p className="font-mono text-xs text-slate-200 tabular-nums print:text-slate-700">
@@ -56,23 +65,23 @@ export function SampleReportPreview() {
                 </p>
               </div>
               <StatusBadge variant="demo" className="whitespace-normal">
-                Illustrative Format — Not a Recommendation
+                {s.badge}
               </StatusBadge>
             </div>
 
             <div className="flex flex-col gap-3 border-b border-slate-200 bg-[#FAF9F6] px-6 py-4 sm:flex-row sm:items-baseline sm:justify-between print:bg-white">
               <p className="font-serif text-lg font-semibold break-words text-slate-900">
-                Sample Industrial Components Ltd. (Fictional)
+                {s.sampleCompany}
               </p>
               <p className="shrink-0 font-mono text-xs text-slate-600">
-                Capital Goods · Coverage Format
+                {s.sectorLine}
               </p>
             </div>
 
             <SampleReportTabs />
 
             <div className="border-t border-slate-200 bg-[#FAF9F6] px-6 py-3 text-sm text-slate-700 print:bg-white">
-              Structural preview only — not a buy, sell, or hold recommendation.
+              {s.footerNote}
             </div>
           </div>
         </ScrollReveal>
@@ -82,7 +91,7 @@ export function SampleReportPreview() {
             href="/research"
             className="group inline-flex min-h-[44px] items-center gap-1.5 rounded-sm text-sm font-semibold text-blue-700 underline underline-offset-4 transition-colors duration-150 ease-out hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
           >
-            <span>Explore Public Methodology Briefs</span>
+            <span>{s.exploreBriefs}</span>
             <svg
               aria-hidden="true"
               viewBox="0 0 16 16"

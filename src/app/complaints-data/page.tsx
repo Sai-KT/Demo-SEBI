@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PrintButton } from "@/components/compliance/PrintButton";
+import { EnglishContentRegion } from "@/components/i18n/EnglishContentRegion";
+import { HindiPrecedenceNotice } from "@/components/i18n/HindiPrecedenceNotice";
+import { T } from "@/components/i18n/TranslatedText";
 import {
   DataTable,
   DataTableBody,
@@ -67,18 +70,21 @@ export default function ComplaintsDataPage() {
   return (
     <>
       <PageHeader
+        i18nKey="complaintsData"
         eyebrow="SEBI Annexure E"
         title="Investor Complaints Data"
         description="Monthly and annual Annexure E complaints disclosures, updated by the 7th."
         metaSlot={
           <div className="flex flex-wrap items-center gap-3">
             <StatusBadge variant="neutral">
-              Data Updated As Of: {demoComplaints.lastUpdatedDate}
+              <T en="Data Updated As Of: " hi="अद्यतन तिथि: " />
+              {demoComplaints.lastUpdatedDate}
             </StatusBadge>
-            <PrintButton label="Print / Save Clean Copy" />
+            <PrintButton i18nKey="default" label="Print / Save Clean Copy" />
           </div>
         }
       />
+      <HindiPrecedenceNotice />
 
       <div className="mx-auto max-w-6xl space-y-12 px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         {/* Compact 3-Metric Transparency Snapshot (computed dynamically from Annexure E data) */}
@@ -91,14 +97,17 @@ export default function ComplaintsDataPage() {
                     aria-hidden="true"
                     className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58D3D] print:bg-slate-500"
                   />
-                  <span>Pending This Month</span>
+                  <span>
+                    <T en="Pending This Month" hi="इस माह लंबित" />
+                  </span>
                 </dt>
                 <dd className="mt-2">
                   <span className="block font-mono text-2xl font-semibold text-[#0F2942] tabular-nums sm:text-3xl print:text-slate-900">
                     {table1GrandTotal.totalPending}
                   </span>
                   <span className="mt-1 block text-xs text-slate-600">
-                    As of {demoComplaints.asOfMonthLabel}
+                    <T en="As of " hi="माह अंत: " />
+                    {demoComplaints.asOfMonthLabel}
                   </span>
                 </dd>
               </div>
@@ -109,14 +118,17 @@ export default function ComplaintsDataPage() {
                     aria-hidden="true"
                     className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58D3D] print:bg-slate-500"
                   />
-                  <span>Resolved (Current FY)</span>
+                  <span>
+                    <T en="Resolved (Current FY)" hi="निस्तारित (चालू वित्त वर्ष)" />
+                  </span>
                 </dt>
                 <dd className="mt-2">
                   <span className="block font-mono text-2xl font-semibold text-[#0F2942] tabular-nums sm:text-3xl print:text-slate-900">
                     {monthlyTotalResolved}
                   </span>
                   <span className="mt-1 block text-xs text-slate-600">
-                    {demoComplaints.fyLabel} cumulative
+                    {demoComplaints.fyLabel}{" "}
+                    <T en="cumulative" hi="संचयी" />
                   </span>
                 </dd>
               </div>
@@ -127,7 +139,9 @@ export default function ComplaintsDataPage() {
                     aria-hidden="true"
                     className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58D3D] print:bg-slate-500"
                   />
-                  <span>Impersonation Complaints</span>
+                  <span>
+                    <T en="Impersonation Complaints" hi="प्रतिरूपण शिकायतें" />
+                  </span>
                 </dt>
                 <dd className="mt-2">
                   <span className="block font-mono text-2xl font-semibold text-[#0F2942] tabular-nums sm:text-3xl print:text-slate-900">
@@ -143,6 +157,7 @@ export default function ComplaintsDataPage() {
         </ScrollReveal>
 
         {/* Table 1: Current Month Complaints */}
+        <EnglishContentRegion className="space-y-12">
         <section aria-labelledby="table-1-heading">
           <ScrollReveal>
             <h2
@@ -449,6 +464,7 @@ export default function ComplaintsDataPage() {
             </StatutoryCallout>
           </ScrollReveal>
         </section>
+        </EnglishContentRegion>
       </div>
     </>
   );

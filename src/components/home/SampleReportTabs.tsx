@@ -2,110 +2,50 @@
 
 import type { CSSProperties, KeyboardEvent } from "react";
 import { useRef, useState } from "react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { translations } from "@/data/translations";
 
 type SpecimenTabId = "cover" | "appendix";
-
-const SPECIMEN_TABS: readonly {
-  id: SpecimenTabId;
-  tabId: string;
-  panelId: string;
-  label: string;
-}[] = [
-  {
-    id: "cover",
-    tabId: "specimen-tab-cover",
-    panelId: "specimen-panel-cover",
-    label: "Research Note Cover",
-  },
-  {
-    id: "appendix",
-    tabId: "specimen-tab-appendix",
-    panelId: "specimen-panel-appendix",
-    label: "Reg. 19 Disclosure Appendix",
-  },
-];
-
-const COVER_METADATA = [
-  { label: "Format", value: "Fundamental Equity Note" },
-  { label: "Horizon", value: "Multi-Year" },
-  { label: "Dissemination", value: "Simultaneous" },
-] as const;
-
-const GOVERNANCE_STAGES = [
-  { step: "01", label: "Public Filings", detail: "Exchange & annual reports" },
-  { step: "02", label: "Financial Review", detail: "Business & balance sheet" },
-  {
-    step: "03",
-    label: "Risk & Conflict Check",
-    detail: "Downside & disclosures",
-  },
-  { step: "04", label: "Equal Release", detail: "Uniform subscriber archive" },
-] as const;
-
-const REPORT_ANATOMY = [
-  {
-    label: "01",
-    title: "Business Overview",
-    detail: "Revenue drivers, segments, and industry structure from filings.",
-  },
-  {
-    label: "02",
-    title: "Fundamental Thesis",
-    detail: "Capital allocation, balance sheet, and earnings quality.",
-  },
-  {
-    label: "03",
-    title: "Key Risk Factors",
-    detail: "Cyclicality, margin sensitivity, and governance risks.",
-  },
-  {
-    label: "04",
-    title: "SEBI Disclosures",
-    detail: "Conflict status, independence, and standard risk warnings.",
-  },
-] as const;
-
-const REG_19_CHECKLIST = [
-  {
-    index: "01",
-    title: "Financial Interest Status",
-    field: "Reg. 19(i)(a)",
-    detail:
-      "States whether the Research Analyst, entity, or relatives hold any financial interest in the subject company and the nature of that interest.",
-  },
-  {
-    index: "02",
-    title: "Ownership >= 1% Check",
-    field: "Reg. 19(i)(b)",
-    detail:
-      "Discloses whether actual or beneficial ownership of 1% or more of the subject company's securities existed at the end of the preceding month.",
-  },
-  {
-    index: "03",
-    title: "Compensation & Subject-Company Independence",
-    field: "Reg. 19(ii)–(iii)",
-    detail:
-      "Confirms receipt or non-receipt of compensation from the subject company for research, investment banking, or brokerage services in the past 12 months.",
-  },
-  {
-    index: "04",
-    title: "Analyst Certification",
-    field: "Reg. 20 Attestation",
-    detail:
-      "Records the signed analyst declaration that views reflect independent judgment from public filings and are not influenced by subject-company compensation.",
-  },
-] as const;
 
 /**
  * Accessible WAI-ARIA two-tab specimen body switching between the Research Note Cover
  * and the structural Reg. 19 Disclosure Appendix. Print always renders the cover overview.
  */
 export function SampleReportTabs() {
+  const { lang } = useLanguage();
+  const s = translations[lang].home.sampleReport;
+
+  const specimenTabs: readonly {
+    id: SpecimenTabId;
+    tabId: string;
+    panelId: string;
+    label: string;
+  }[] = [
+    {
+      id: "cover",
+      tabId: "specimen-tab-cover",
+      panelId: "specimen-panel-cover",
+      label: s.tabCover,
+    },
+    {
+      id: "appendix",
+      tabId: "specimen-tab-appendix",
+      panelId: "specimen-panel-appendix",
+      label: s.tabAppendix,
+    },
+  ];
+
+  const coverMetadata = [
+    { label: s.metaFormatLabel, value: s.metaFormatValue },
+    { label: s.metaHorizonLabel, value: s.metaHorizonValue },
+    { label: s.metaDissemLabel, value: s.metaDissemValue },
+  ] as const;
+
   const [activeTab, setActiveTab] = useState<SpecimenTabId>("cover");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   function activateByIndex(index: number) {
-    const next = SPECIMEN_TABS[index];
+    const next = specimenTabs[index];
     if (!next) {
       return;
     }
@@ -117,7 +57,7 @@ export function SampleReportTabs() {
     event: KeyboardEvent<HTMLButtonElement>,
     currentIndex: number,
   ) {
-    const lastIndex = SPECIMEN_TABS.length - 1;
+    const lastIndex = specimenTabs.length - 1;
     switch (event.key) {
       case "ArrowRight":
         event.preventDefault();
@@ -144,10 +84,10 @@ export function SampleReportTabs() {
     <>
       <div
         role="tablist"
-        aria-label="Research report specimen views"
+        aria-label={s.tabListAria}
         className="no-print flex flex-wrap border-b border-slate-200 bg-white px-4 sm:px-6"
       >
-        {SPECIMEN_TABS.map((tab, index) => {
+        {specimenTabs.map((tab, index) => {
           const isActive = activeTab === tab.id;
           return (
             <button
@@ -185,9 +125,8 @@ export function SampleReportTabs() {
           activeTab === "cover" ? "block" : "hidden print:block"
         } focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-700`}
       >
-        {/* 1-Row Institutional Metadata Strip */}
         <dl className="grid grid-cols-1 divide-y divide-slate-200 border-b border-slate-200 bg-white px-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          {COVER_METADATA.map((entry) => (
+          {coverMetadata.map((entry) => (
             <div
               key={entry.label}
               className="py-2.5 sm:px-4 sm:first:pl-0 sm:last:pr-0"
@@ -202,13 +141,12 @@ export function SampleReportTabs() {
           ))}
         </dl>
 
-        {/* Responsive 4-Stage Qualitative Governance Flow */}
         <div className="border-b border-slate-200 bg-white px-6 py-4">
           <ol
-            aria-label="Four-stage research governance workflow"
+            aria-label={s.workflowAria}
             className="flex flex-col gap-2 md:flex-row md:items-stretch md:gap-0"
           >
-            {GOVERNANCE_STAGES.map((stage, index) => (
+            {s.stages.map((stage, index) => (
               <li
                 key={stage.step}
                 style={{ "--stage-delay": `${index * 130}ms` } as CSSProperties}
@@ -230,7 +168,7 @@ export function SampleReportTabs() {
                   </p>
                 </div>
 
-                {index < GOVERNANCE_STAGES.length - 1 ? (
+                {index < s.stages.length - 1 ? (
                   <>
                     <div
                       aria-hidden="true"
@@ -275,10 +213,9 @@ export function SampleReportTabs() {
           </ol>
         </div>
 
-        {/* 2x2 Concise Anatomy Grid */}
         <div className="grid grid-cols-1 divide-y divide-slate-200 md:grid-cols-2 md:divide-x md:divide-y-0">
           <div className="divide-y divide-slate-200">
-            {REPORT_ANATOMY.slice(0, 2).map((item) => (
+            {s.anatomy.slice(0, 2).map((item) => (
               <div key={item.label} className="px-6 py-5">
                 <h3 className="flex items-baseline gap-2.5 text-base font-semibold text-slate-900">
                   <span className="font-mono text-xs text-slate-600 tabular-nums">
@@ -293,7 +230,7 @@ export function SampleReportTabs() {
             ))}
           </div>
           <div className="divide-y divide-slate-200">
-            {REPORT_ANATOMY.slice(2, 4).map((item) => (
+            {s.anatomy.slice(2, 4).map((item) => (
               <div key={item.label} className="px-6 py-5">
                 <h3 className="flex items-baseline gap-2.5 text-base font-semibold text-slate-900">
                   <span className="font-mono text-xs text-slate-600 tabular-nums">
@@ -310,7 +247,7 @@ export function SampleReportTabs() {
         </div>
       </div>
 
-      {/* Tab 2: Reg. 19 Disclosure Appendix (screen-only tab; print shows Cover overview) */}
+      {/* Tab 2: Reg. 19 Disclosure Appendix */}
       <div
         id="specimen-panel-appendix"
         role="tabpanel"
@@ -321,14 +258,11 @@ export function SampleReportTabs() {
         } focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-blue-700`}
       >
         <div className="border-b border-slate-200 bg-white px-6 py-3.5">
-          <p className="text-sm leading-6 text-slate-700">
-            Standard statutory appendix attached to each published research note
-            under SEBI (Research Analysts) Regulations — structural fields only.
-          </p>
+          <p className="text-sm leading-6 text-slate-700">{s.appendixIntro}</p>
         </div>
 
         <ul className="divide-y divide-slate-200 bg-white">
-          {REG_19_CHECKLIST.map((item) => (
+          {s.appendixItems.map((item) => (
             <li
               key={item.index}
               className="grid grid-cols-1 gap-2 px-6 py-4 sm:grid-cols-12 sm:items-start sm:gap-4"
@@ -341,7 +275,7 @@ export function SampleReportTabs() {
                 <span className="font-mono text-xs font-semibold text-[#0F2942] tabular-nums">
                   {item.index}
                 </span>
-                <span className="font-mono text-[11px] text-slate-600">
+                <span lang="en" className="font-mono text-[11px] text-slate-600">
                   {item.field}
                 </span>
               </div>

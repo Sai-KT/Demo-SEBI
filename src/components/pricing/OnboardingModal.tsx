@@ -2,7 +2,9 @@
 
 import type { FormEvent, RefObject } from "react";
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { translations } from "@/data/translations";
 import type { ServicePlan } from "@/types/config";
 
 export interface OnboardingModalProps {
@@ -121,6 +123,9 @@ function OnboardingModalContent({
   isDemoMode,
   triggerRef,
 }: OnboardingModalContentProps) {
+  const { lang } = useLanguage();
+  const t = translations[lang];
+  const m = t.pricing.modal;
   const dialogRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const confirmationHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -287,20 +292,19 @@ function OnboardingModalContent({
               tabIndex={-1}
               className="font-serif text-xl font-semibold tracking-tight text-white focus:outline-none sm:text-2xl"
             >
-              Onboarding Request
+              {m.title}
             </h2>
             <p
               id="onboarding-modal-desc"
               className="mt-1 text-sm leading-6 text-slate-200"
             >
-              No payment is collected here. Mandatory KYC verification and
-              verifiable MITC consent precede any fee remittance.
+              {m.subtitle}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close onboarding request dialog"
+            aria-label={m.closeAria}
             className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md border border-white/50 bg-transparent text-white transition-colors duration-150 ease-out hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2942] focus-visible:outline-none"
           >
             <svg
@@ -329,45 +333,43 @@ function OnboardingModalContent({
           >
             <div className="space-y-3 rounded-lg border border-emerald-200 bg-[#ECFDF5] p-5 text-[#065F46]">
               <StatusBadge variant="verified">
-                Request Recorded ({isDemoMode ? "Demo Preview" : "Received"})
+                {isDemoMode ? m.demoRecorded : m.liveRecorded}
               </StatusBadge>
               <h3
                 ref={confirmationHeadingRef}
                 tabIndex={-1}
                 className="font-serif text-xl font-semibold text-slate-900 focus:outline-none"
               >
-                Thank you, {submitted.fullName}
+                {m.thankYou} {submitted.fullName}
               </h3>
               <p className="text-sm leading-6 text-slate-800">
-                {isDemoMode
-                  ? "DEMO TEMPLATE ONLY: No personal data has been transmitted, saved, or shared with any third party. In a live deployment, the onboarding team would contact you to complete KYC and verifiable MITC consent."
-                  : "Your onboarding inquiry has been recorded. Our compliance team will reach out with KYC verification steps and verifiable MITC consent instructions before any fee collection."}
+                {isDemoMode ? m.demoBody : m.liveBody}
               </p>
             </div>
 
             <dl className="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-slate-50 px-4 text-sm">
               <div className="py-3">
                 <dt className="text-xs font-semibold tracking-wide text-slate-600 uppercase">
-                  Selected Plan
+                  {m.selectedPlan}
                 </dt>
-                <dd className="mt-1 font-medium text-slate-900">
+                <dd lang="en" className="mt-1 font-medium text-slate-900">
                   {submitted.planName}
                 </dd>
               </div>
               <div className="py-3">
                 <dt className="text-xs font-semibold tracking-wide text-slate-600 uppercase">
-                  Disability Status
+                  {m.disabilityStatus}
                 </dt>
-                <dd className="mt-1 text-slate-900">
+                <dd lang="en" className="mt-1 text-slate-900">
                   {submitted.disabilityStatus}
                 </dd>
               </div>
               <div className="py-3">
                 <dt className="text-xs font-semibold tracking-wide text-slate-600 uppercase">
-                  Assisted Callback
+                  {m.assistedCallback}
                 </dt>
                 <dd className="mt-1 text-slate-900">
-                  {submitted.assistedCallback ? "Requested" : "Not requested"}
+                  {submitted.assistedCallback ? m.requested : m.notRequested}
                 </dd>
               </div>
             </dl>
@@ -377,7 +379,7 @@ function OnboardingModalContent({
               onClick={onClose}
               className="inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 ease-out hover:bg-[#163A5C] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
-              Done &amp; Close
+              {m.doneClose}
             </button>
           </div>
         ) : (
@@ -390,8 +392,8 @@ function OnboardingModalContent({
                 className="rounded-md border border-red-300 bg-red-50 p-4 text-sm text-red-900 focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 <p className="font-semibold">
-                  Please review {errorEntries.length}{" "}
-                  {errorEntries.length === 1 ? "field" : "fields"} below:
+                  {m.reviewPrefix} {errorEntries.length}{" "}
+                  {errorEntries.length === 1 ? m.fieldSingle : m.fieldPlural}
                 </p>
                 <ul className="mt-2 list-disc space-y-1 pl-5">
                   {errorEntries.map(([field, message]) => (
@@ -413,8 +415,10 @@ function OnboardingModalContent({
                 htmlFor="onboarding-full-name"
                 className="block text-sm font-medium text-slate-900"
               >
-                Full Name{" "}
-                <span className="font-normal text-slate-600">(Required)</span>
+                {m.fullName}{" "}
+                <span className="font-normal text-slate-600">
+                  {m.requiredTag}
+                </span>
               </label>
               <input
                 id="onboarding-full-name"
@@ -446,8 +450,10 @@ function OnboardingModalContent({
                   htmlFor="onboarding-email"
                   className="block text-sm font-medium text-slate-900"
                 >
-                  Email Address{" "}
-                  <span className="font-normal text-slate-600">(Required)</span>
+                  {m.email}{" "}
+                  <span className="font-normal text-slate-600">
+                    {m.requiredTag}
+                  </span>
                 </label>
                 <input
                   id="onboarding-email"
@@ -479,8 +485,10 @@ function OnboardingModalContent({
                   htmlFor="onboarding-mobile"
                   className="block text-sm font-medium text-slate-900"
                 >
-                  Mobile Number{" "}
-                  <span className="font-normal text-slate-600">(Required)</span>
+                  {m.mobile}{" "}
+                  <span className="font-normal text-slate-600">
+                    {m.requiredTag}
+                  </span>
                 </label>
                 <input
                   id="onboarding-mobile"
@@ -503,7 +511,7 @@ function OnboardingModalContent({
                   id="onboarding-mobile-hint"
                   className="mt-1 text-xs leading-5 text-slate-600"
                 >
-                  10-digit Indian number (optional +91 prefix).
+                  {m.mobileHint}
                 </p>
                 {errors.mobile ? (
                   <p
@@ -521,8 +529,10 @@ function OnboardingModalContent({
                 htmlFor="onboarding-plan"
                 className="block text-sm font-medium text-slate-900"
               >
-                Research Plan{" "}
-                <span className="font-normal text-slate-600">(Required)</span>
+                {m.researchPlan}{" "}
+                <span className="font-normal text-slate-600">
+                  {m.requiredTag}
+                </span>
               </label>
               <div className="relative mt-1.5">
                 <select
@@ -560,8 +570,10 @@ function OnboardingModalContent({
                 htmlFor="onboarding-disability-status"
                 className="block text-sm font-medium text-slate-900"
               >
-                Disability Status{" "}
-                <span className="font-normal text-slate-600">(Required)</span>
+                {m.disabilityLabel}{" "}
+                <span className="font-normal text-slate-600">
+                  {m.requiredTag}
+                </span>
               </label>
               <div className="relative mt-1.5">
                 <select
@@ -578,7 +590,7 @@ function OnboardingModalContent({
                   }
                   className={SELECT_CLASS}
                 >
-                  <option value="">Select an option</option>
+                  <option value="">{m.selectOption}</option>
                   {DISABILITY_STATUS_OPTIONS.map((option) => (
                     <option key={option} value={option}>
                       {option}
@@ -591,9 +603,7 @@ function OnboardingModalContent({
                 id="onboarding-disability-hint"
                 className="mt-1.5 text-sm leading-5 text-slate-600"
               >
-                Collected solely to provide accessible document formats and
-                onboarding support in line with SEBI digital accessibility
-                guidelines.
+                {m.disabilityHint}
               </p>
               {errors.disabilityStatus ? (
                 <p
@@ -619,7 +629,7 @@ function OnboardingModalContent({
                   htmlFor="onboarding-assisted-callback"
                   className="-ml-3 cursor-pointer py-1 pl-3 text-sm leading-6 text-slate-800"
                 >
-                  Request an assisted onboarding callback from our team.
+                  {m.callbackLabel}
                 </label>
               </div>
 
@@ -642,20 +652,19 @@ function OnboardingModalContent({
                     htmlFor="onboarding-mitc-ack"
                     className="-ml-3 cursor-pointer py-1 pl-3 text-sm leading-6 text-slate-800"
                   >
-                    I confirm that I have reviewed the{" "}
+                    {m.mitcPrefix}
                     <a
                       href="/disclosures#mitc"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="rounded-sm font-medium text-blue-700 underline underline-offset-4 hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                     >
-                      <span>Most Important Terms &amp; Conditions (MITC)</span>
+                      <span>{m.mitcLink}</span>
                       <ExternalLinkIcon />
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    </a>{" "}
-                    and understand that KYC verification and verifiable consent
-                    are mandatory before any fee collection.{" "}
-                    <span className="text-slate-600">(Required)</span>
+                      <span className="sr-only">{t.opensInNewTab}</span>
+                    </a>
+                    {m.mitcSuffix}{" "}
+                    <span className="text-slate-600">{m.requiredTag}</span>
                   </label>
                 </div>
                 {errors.mitcAccepted ? (
@@ -675,13 +684,13 @@ function OnboardingModalContent({
                 onClick={onClose}
                 className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-900 transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
-                Cancel
+                {m.cancel}
               </button>
               <button
                 type="submit"
                 className="no-print inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 ease-out hover:bg-[#163A5C] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
-                Submit Onboarding Request
+                {m.submit}
               </button>
             </div>
           </form>
