@@ -75,7 +75,7 @@ export function AccessibilityToolbar() {
           id="a11y-preferences-panel"
           role="dialog"
           aria-labelledby="a11y-panel-title"
-          className="fixed right-4 bottom-[68px] z-30 w-[calc(100vw-2rem)] max-w-[320px] overflow-hidden rounded-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-white shadow-xl"
+          className="paper-elevation-lg fixed right-4 bottom-[70px] z-30 w-[calc(100vw-2rem)] max-w-[320px] overflow-hidden rounded-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-white"
         >
           <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-[#FAF9F6] px-4 py-2.5">
             <h2
@@ -92,14 +92,14 @@ export function AccessibilityToolbar() {
                 triggerRef.current?.focus();
               }}
               aria-label={a11y.closeAria}
-              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md border border-border-strong bg-white text-slate-900 transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-md border border-border-strong bg-white text-slate-900 transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth={1.75}
+                strokeWidth={1.5}
                 className="h-4 w-4"
               >
                 <path
@@ -114,7 +114,7 @@ export function AccessibilityToolbar() {
           <div className="space-y-4 p-4">
             {/* Text Size Controls */}
             <div>
-              <p className="mb-2 text-xs font-semibold tracking-wide text-slate-700 uppercase">
+              <p className="mb-2 font-mono text-[11px] font-semibold tracking-[0.12em] text-slate-700 uppercase">
                 {a11y.textSize}
               </p>
               <div className="grid grid-cols-3 gap-2">
@@ -123,7 +123,7 @@ export function AccessibilityToolbar() {
                   onClick={decreaseText}
                   disabled={!canDecrease}
                   aria-label={a11y.decreaseAria}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-strong bg-white px-2 text-sm font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md border border-border-strong bg-white px-2 text-sm font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   A-
                 </button>
@@ -131,7 +131,7 @@ export function AccessibilityToolbar() {
                   type="button"
                   onClick={resetText}
                   aria-label={a11y.resetTextAria}
-                  className="inline-flex min-h-[44px] flex-col items-center justify-center rounded-md border border-border-strong bg-[#FAF9F6] px-2 text-xs font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                  className="inline-flex min-h-[44px] cursor-pointer flex-col items-center justify-center rounded-md border border-border-strong bg-[#FAF9F6] px-2 text-xs font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   <span className="leading-none">A</span>
                   <span className="mt-0.5 font-mono text-[10px] leading-none tabular-nums">
@@ -143,7 +143,7 @@ export function AccessibilityToolbar() {
                   onClick={increaseText}
                   disabled={!canIncrease}
                   aria-label={a11y.increaseAria}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-strong bg-white px-2 text-sm font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md border border-border-strong bg-white px-2 text-sm font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   A+
                 </button>
@@ -157,7 +157,7 @@ export function AccessibilityToolbar() {
                 role="switch"
                 aria-checked={highContrast}
                 onClick={toggleHighContrast}
-                className={`flex min-h-[44px] w-full items-center justify-between gap-3 rounded-md border px-3.5 py-2 text-sm font-medium transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
+                className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-3 rounded-md border px-3.5 py-2 text-sm font-medium transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
                   highContrast
                     ? "border-[#0F2942] bg-[#0F2942] text-white hover:bg-[#163A5C]"
                     : "border-border-strong bg-white text-[#0F2942] hover:bg-slate-50"
@@ -180,14 +180,14 @@ export function AccessibilityToolbar() {
                 type="button"
                 onClick={resetAll}
                 disabled={isDefault}
-                className="inline-flex min-h-[44px] items-center rounded-sm text-xs font-medium text-slate-700 underline underline-offset-4 transition-colors duration-150 ease-out hover:text-slate-900 disabled:cursor-not-allowed disabled:no-underline disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                className="inline-flex min-h-[44px] cursor-pointer items-center rounded-sm text-xs font-medium text-slate-700 underline underline-offset-4 transition-colors duration-150 ease-out hover:text-slate-900 disabled:cursor-not-allowed disabled:no-underline disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 {a11y.resetAll}
               </button>
               <Link
                 href="/accessibility"
                 onClick={() => setIsOpen(false)}
-                className="inline-flex min-h-[44px] items-center rounded-sm text-xs font-medium text-blue-700 underline underline-offset-4 transition-colors duration-150 ease-out hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                className="inline-flex min-h-[44px] cursor-pointer items-center rounded-sm text-xs font-medium text-blue-700 underline underline-offset-4 transition-colors duration-150 ease-out hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 {a11y.statementLink}
               </Link>
@@ -196,8 +196,8 @@ export function AccessibilityToolbar() {
         </div>
       ) : null}
 
-      {/* Unified Utility Dock (constrained within mobile viewport even at 125% text scale) */}
-      <div className="fixed right-4 bottom-4 z-30 flex max-w-[calc(100vw-2rem)] items-center gap-2">
+      {/* Unified Utility Capsule (no overflow-hidden so focus-visible rings & HC outlines never clip) */}
+      <div className="paper-elevation fixed right-4 bottom-4 z-30 flex max-w-[calc(100vw-2rem)] items-center rounded-lg border border-slate-300 bg-white">
         <button
           type="button"
           onClick={toggleLang}
@@ -206,7 +206,7 @@ export function AccessibilityToolbar() {
               ? "Switch language to Hindi (हिंदी)"
               : "भाषा अंग्रेज़ी (English) में बदलें"
           }
-          className="paper-elevation inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 text-xs font-semibold whitespace-nowrap text-[#0F2942] shadow-md transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none sm:px-3 sm:text-sm"
+          className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1 rounded-l-[7px] bg-white px-2.5 text-xs font-semibold whitespace-nowrap text-[#0F2942] transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:relative focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none sm:gap-1.5 sm:px-3.5 sm:text-sm"
         >
           <span
             lang="en"
@@ -225,6 +225,11 @@ export function AccessibilityToolbar() {
           </span>
         </button>
 
+        <span
+          aria-hidden="true"
+          className="h-6 w-px shrink-0 bg-slate-200"
+        />
+
         <button
           ref={triggerRef}
           type="button"
@@ -232,7 +237,7 @@ export function AccessibilityToolbar() {
           aria-label={a11y.displayAriaLabel}
           aria-expanded={isOpen}
           aria-controls="a11y-preferences-panel"
-          className="paper-elevation inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-md border border-slate-300 bg-white px-2.5 text-xs font-medium whitespace-nowrap text-[#0F2942] shadow-md transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none sm:gap-2 sm:px-3 sm:text-sm"
+          className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-r-[7px] bg-white px-2.5 text-xs font-medium whitespace-nowrap text-[#0F2942] transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:relative focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none sm:gap-2 sm:px-3.5 sm:text-sm"
         >
           <span
             lang="en"

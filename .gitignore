@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local ui-ux-pro-max skill & generated design-system artifacts
+.agents/skills/
+design-system/

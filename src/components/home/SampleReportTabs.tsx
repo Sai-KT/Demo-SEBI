@@ -103,10 +103,10 @@ export function SampleReportTabs() {
               tabIndex={isActive ? 0 : -1}
               onClick={() => setActiveTab(tab.id)}
               onKeyDown={(event) => handleTabKeyDown(event, index)}
-              className={`inline-flex min-h-[44px] items-center border-b-2 px-3 py-2.5 text-sm font-medium transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:outline-none focus-visible:ring-inset sm:px-4 ${
+              className={`inline-flex min-h-[44px] cursor-pointer items-center border-b-2 px-3 py-2.5 text-sm transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:outline-none focus-visible:ring-inset sm:px-4 ${
                 isActive
-                  ? "border-b-[#B58D3D] text-[#0F2942]"
-                  : "border-b-transparent text-slate-600 hover:border-b-slate-300 hover:text-slate-900"
+                  ? "border-b-[#B58D3D] font-semibold text-[#0F2942]"
+                  : "border-b-transparent font-medium text-slate-600 hover:border-b-slate-300 hover:bg-slate-50 hover:text-slate-900"
               }`}
             >
               {tab.label}
@@ -152,7 +152,7 @@ export function SampleReportTabs() {
                 style={{ "--stage-delay": `${index * 130}ms` } as CSSProperties}
                 className="specimen-stage flex flex-1 flex-col md:flex-row md:items-center"
               >
-                <div className="flex-1 rounded-md border border-slate-200 bg-[#FAF9F6] px-3 py-2.5 print:bg-white">
+                <div className="flex-1 rounded-md border border-slate-200 bg-[#FAF9F6] px-3.5 py-3 print:bg-white">
                   <p className="flex items-center gap-1.5 font-mono text-xs font-semibold text-[#0F2942] tabular-nums print:text-slate-900">
                     <span
                       aria-hidden="true"
@@ -172,13 +172,13 @@ export function SampleReportTabs() {
                   <>
                     <div
                       aria-hidden="true"
-                      className="flex justify-center py-0.5 text-slate-400 md:hidden"
+                      className="flex justify-center py-0.5 text-slate-500 md:hidden"
                     >
                       <svg
                         viewBox="0 0 16 16"
                         fill="none"
                         stroke="currentColor"
-                        strokeWidth={1.6}
+                        strokeWidth={1.5}
                         className="h-4 w-4"
                       >
                         <path
@@ -190,13 +190,13 @@ export function SampleReportTabs() {
                     </div>
                     <div
                       aria-hidden="true"
-                      className="hidden shrink-0 items-center px-1.5 text-slate-400 md:flex"
+                      className="hidden shrink-0 items-center px-1.5 text-slate-500 md:flex"
                     >
                       <svg
                         viewBox="0 0 16 16"
                         fill="none"
                         stroke="currentColor"
-                        strokeWidth={1.6}
+                        strokeWidth={1.5}
                         className="h-4 w-4"
                       >
                         <path

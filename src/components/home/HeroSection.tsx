@@ -48,7 +48,7 @@ export function HeroSection() {
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
           {/* Left Column: Crisp Identity Eyebrow, Headline, One-Line Subtitle & Two Buttons */}
-          <div className="min-w-0 lg:col-span-6 lg:border-r lg:border-slate-200/80 lg:pr-10">
+          <div className="min-w-0 lg:col-span-6 lg:border-r lg:border-slate-200 lg:pr-10">
             <div
               className="editorial-fade-up space-y-1 font-mono text-xs tracking-[0.14em] uppercase"
               style={{ "--enter-delay": "0ms" } as CSSProperties}
@@ -85,13 +85,13 @@ export function HeroSection() {
             >
               <Link
                 href="/pricing"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-medium text-white transition-[color,background-color,border-color,transform] duration-200 ease-out hover:bg-[#163A5C] active:translate-y-px focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none print:border print:border-slate-900 print:bg-white print:text-slate-900"
+                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-medium text-white shadow-xs transition-[color,background-color,border-color,box-shadow,transform] duration-200 ease-out hover:bg-[#163A5C] hover:shadow-sm active:translate-y-px focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none print:border print:border-slate-900 print:bg-white print:text-slate-900 print:shadow-none"
               >
                 {h.primaryCta}
               </Link>
               <Link
                 href="/investor-charter"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-900 transition-[color,background-color,border-color,transform] duration-200 ease-out hover:bg-slate-50 active:translate-y-px focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-900 transition-[color,background-color,border-color,transform] duration-200 ease-out hover:border-slate-400 hover:bg-slate-50 active:translate-y-px focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 {h.secondaryCta}
               </Link>
@@ -99,7 +99,7 @@ export function HeroSection() {
 
             <ul
               aria-label={lang === "hi" ? "प्रमुख विनियामक सुरक्षा उपाय" : "Key regulatory safeguards"}
-              className="editorial-fade-up mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-200 pt-5 font-mono text-[11px] tracking-[0.08em] text-slate-600 uppercase"
+              className="editorial-fade-up mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-200 pt-5 font-mono text-[11px] tracking-[0.08em] text-slate-600 uppercase"
               style={{ "--enter-delay": "480ms" } as CSSProperties}
             >
               {trustItems.map((item) => (
@@ -109,7 +109,7 @@ export function HeroSection() {
                 >
                   <span
                     aria-hidden="true"
-                    className="h-1 w-1 shrink-0 rounded-full bg-[#B58D3D] print:bg-slate-500"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58D3D] print:bg-slate-500"
                   />
                   <span>{item}</span>
                 </li>
@@ -117,13 +117,13 @@ export function HeroSection() {
             </ul>
           </div>
 
-          {/* Right Column: Official Registration & Analyst Dossier (.paper-elevation) */}
+          {/* Right Column: Institutional Verification Certificate Dossier */}
           <div
             className="editorial-card-enter min-w-0 lg:col-span-6"
             style={{ "--enter-delay": "560ms" } as CSSProperties}
           >
-            <div className="paper-elevation print-avoid-break overflow-hidden rounded-lg border border-slate-200 bg-[#FAF9F6] print:border-slate-300 print:bg-white">
-              <div className="flex items-center justify-between gap-3 border-b-2 border-[#B58D3D] bg-[#0F2942] px-5 py-3 text-white print:border-b print:border-slate-900 print:bg-white print:text-slate-900">
+            <div className="paper-elevation print-avoid-break overflow-hidden rounded-lg border border-slate-300 bg-[#FAF9F6] print:bg-white">
+              <div className="flex items-center justify-between gap-3 border-b-2 border-[#B58D3D] bg-[#0F2942] px-5 py-3.5 text-white sm:px-6 print:border-b print:border-slate-900 print:bg-white print:text-slate-900">
                 <h2 className="font-mono text-xs font-semibold tracking-[0.14em] uppercase">
                   {h.dossierTitle}
                 </h2>
@@ -136,9 +136,9 @@ export function HeroSection() {
                 ) : null}
               </div>
 
-              <dl className="divide-y divide-slate-200/80 px-5">
-                <div className="py-2.5">
-                  <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
+              <dl className="divide-y divide-slate-200">
+                <div className="px-5 py-3 sm:px-6">
+                  <dt className="font-mono text-[11px] font-medium tracking-[0.1em] text-slate-600 uppercase">
                     {h.principalAnalyst}
                   </dt>
                   <dd className="mt-0.5">
@@ -157,8 +157,8 @@ export function HeroSection() {
                   </dd>
                 </div>
 
-                <div className="py-2.5">
-                  <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
+                <div className="px-5 py-2.5 sm:px-6">
+                  <dt className="font-mono text-[11px] font-medium tracking-[0.1em] text-slate-600 uppercase">
                     {h.registeredName}
                   </dt>
                   <dd
@@ -169,8 +169,8 @@ export function HeroSection() {
                   </dd>
                 </div>
 
-                <div className="py-2.5">
-                  <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
+                <div className="px-5 py-2.5 sm:px-6">
+                  <dt className="font-mono text-[11px] font-medium tracking-[0.1em] text-slate-600 uppercase">
                     {h.tradeName}
                   </dt>
                   <dd
@@ -181,8 +181,9 @@ export function HeroSection() {
                   </dd>
                 </div>
 
-                <div className="py-2">
-                  <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
+                {/* Highlighted Registration Number Field */}
+                <div className="bg-white px-5 py-2.5 sm:px-6">
+                  <dt className="font-mono text-[11px] font-semibold tracking-[0.1em] text-slate-600 uppercase">
                     {h.sebiRegNo}
                   </dt>
                   <dd className="mt-0.5 flex flex-wrap items-center justify-between gap-2">
@@ -198,22 +199,22 @@ export function HeroSection() {
                   </dd>
                 </div>
 
-                <div className="grid grid-cols-1 divide-y divide-slate-200/80 sm:grid-cols-12 sm:divide-x sm:divide-y-0">
+                <div className="grid grid-cols-1 divide-y divide-slate-200 px-5 sm:grid-cols-12 sm:divide-x sm:divide-y-0 sm:px-6">
                   <div className="py-2.5 sm:col-span-5 sm:pr-4">
-                    <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
+                    <dt className="font-mono text-[11px] font-medium tracking-[0.1em] text-slate-600 uppercase">
                       {h.registrationType}
                     </dt>
-                    <dd className="mt-0.5 text-sm leading-5 text-slate-900">
+                    <dd className="mt-0.5 text-sm leading-5 font-medium text-slate-900">
                       <span lang="en">{brand.registrationType}</span>
                       {brand.isPartTimeRA ? (
-                        <span className="block text-xs text-slate-600">
+                        <span className="block text-xs font-normal text-slate-600">
                           {h.partTimeRa}
                         </span>
                       ) : null}
                     </dd>
                   </div>
                   <div className="py-2.5 sm:col-span-7 sm:pl-4">
-                    <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
+                    <dt className="font-mono text-[11px] font-medium tracking-[0.1em] text-slate-600 uppercase">
                       {h.validity}
                     </dt>
                     <dd
@@ -225,8 +226,8 @@ export function HeroSection() {
                   </div>
                 </div>
 
-                <div className="py-2.5">
-                  <dt className="text-xs font-medium tracking-wide text-slate-600 uppercase">
+                <div className="px-5 py-2.5 sm:px-6">
+                  <dt className="font-mono text-[11px] font-medium tracking-[0.1em] text-slate-600 uppercase">
                     {h.bseEnlistment}
                   </dt>
                   <dd className="mt-0.5 font-mono text-sm leading-5 font-semibold text-slate-900 tabular-nums">
@@ -235,7 +236,7 @@ export function HeroSection() {
                 </div>
               </dl>
 
-              <div className="no-print flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-slate-200/80 bg-white/70 px-5 py-1.5 text-sm">
+              <div className="no-print flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-slate-200 bg-white px-5 py-1.5 text-sm sm:px-6">
                 <a
                   href={regulatoryLinks.sebiCheck}
                   target="_blank"

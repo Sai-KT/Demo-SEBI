@@ -66,12 +66,121 @@
   h3 {
     text-wrap: balance;
   }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"] {
+    cursor: not-allowed;
+  }
 }
 
 .paper-elevation {
   box-shadow:
-    0 1px 2px rgba(15, 41, 66, 0.04),
-    0 10px 26px -14px rgba(15, 41, 66, 0.14);
+    0 1px 2px rgba(15, 41, 66, 0.05),
+    0 4px 10px -4px rgba(15, 41, 66, 0.06),
+    0 14px 28px -16px rgba(15, 41, 66, 0.14);
+}
+
+.paper-elevation-lg {
+  box-shadow:
+    0 2px 4px rgba(15, 41, 66, 0.06),
+    0 10px 20px -6px rgba(15, 41, 66, 0.12),
+    0 22px 42px -18px rgba(15, 41, 66, 0.2);
+}
+
+/* Precision cross-browser range slider prepared for FeeAndRefundCalculator (Wave 2) */
+.wealth-range-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.wealth-range-slider:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.wealth-range-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #64748b;
+  background: linear-gradient(
+    to right,
+    #0f2942 0%,
+    #0f2942 var(--slider-progress, 0%),
+    #cbd5e1 var(--slider-progress, 0%),
+    #cbd5e1 100%
+  );
+}
+
+.wealth-range-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;
+  border-radius: 9999px;
+  border: 2px solid #0f2942;
+  background-color: #0f2942;
+  box-shadow:
+    0 0 0 2px #ffffff inset,
+    0 1px 3px rgba(15, 41, 66, 0.28);
+  transition: background-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.wealth-range-slider:hover::-webkit-slider-thumb {
+  background-color: #163a5c;
+  border-color: #163a5c;
+}
+
+.wealth-range-slider::-moz-range-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  border: 1px solid #64748b;
+  background-color: #cbd5e1;
+}
+
+.wealth-range-slider::-moz-range-progress {
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #0f2942;
+}
+
+.wealth-range-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border-radius: 9999px;
+  border: 2px solid #0f2942;
+  background-color: #0f2942;
+  box-shadow:
+    0 0 0 2px #ffffff inset,
+    0 1px 3px rgba(15, 41, 66, 0.28);
+  transition: background-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.wealth-range-slider:hover::-moz-range-thumb {
+  background-color: #163a5c;
+  border-color: #163a5c;
 }
 
 @layer components {
@@ -247,10 +356,52 @@ html[data-contrast="high"] .text-\[\#1D4ED8\] {
 html[data-contrast="high"] .border-slate-200,
 html[data-contrast="high"] .border-slate-200\/80,
 html[data-contrast="high"] .border-slate-300,
+html[data-contrast="high"] .border-slate-300\/80,
 html[data-contrast="high"] .border-border-strong,
 html[data-contrast="high"] .divide-slate-200 > :not(:first-child),
 html[data-contrast="high"] .divide-slate-200\/80 > :not(:first-child) {
   border-color: #0f172a;
+}
+
+html[data-contrast="high"] .border-amber-300 {
+  border-color: #5c2607;
+}
+
+html[data-contrast="high"] [role="tab"].border-b-\[\#B58D3D\],
+html[data-contrast="high"] .border-b-\[\#B58D3D\]:not(.bg-\[\#0F2942\]) {
+  border-bottom-color: #000000;
+}
+
+html[data-contrast="high"] .wealth-range-slider::-webkit-slider-runnable-track {
+  box-shadow: inset 0 0 0 1px #000000;
+  background: linear-gradient(
+    to right,
+    #000000 0%,
+    #000000 var(--slider-progress, 0%),
+    #ffffff var(--slider-progress, 0%),
+    #ffffff 100%
+  );
+}
+
+html[data-contrast="high"] .wealth-range-slider::-webkit-slider-thumb {
+  background-color: #000000;
+  border-color: #000000;
+  box-shadow: 0 0 0 2px #ffffff inset;
+}
+
+html[data-contrast="high"] .wealth-range-slider::-moz-range-track {
+  border-color: #000000;
+  background-color: #ffffff;
+}
+
+html[data-contrast="high"] .wealth-range-slider::-moz-range-progress {
+  background-color: #000000;
+}
+
+html[data-contrast="high"] .wealth-range-slider::-moz-range-thumb {
+  background-color: #000000;
+  border-color: #000000;
+  box-shadow: 0 0 0 2px #ffffff inset;
 }
 
 html[data-contrast="high"] main a:not(.bg-\[\#0F2942\]):not(.border-slate-300):not(.border-border-strong) {
@@ -378,7 +529,8 @@ html[data-contrast="high"] :is(footer, .bg-\[\#0F2942\], .bg-\[\#0B1F33\]) :is(a
     overflow: visible !important;
   }
 
-  .paper-elevation {
+  .paper-elevation,
+  .paper-elevation-lg {
     box-shadow: none !important;
   }
 

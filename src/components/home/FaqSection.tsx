@@ -131,20 +131,24 @@ export function FaqSection({ faqs }: FaqSectionProps) {
                         <span className="font-serif text-lg font-semibold leading-snug">
                           {question}
                         </span>
-                        <svg
+                        <span
                           aria-hidden="true"
-                          viewBox="0 0 20 20"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth={1.6}
-                          className="h-5 w-5 shrink-0 text-slate-600 transition-transform duration-200 ease-out group-open:rotate-45 print:hidden"
+                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 transition-colors duration-150 ease-out group-hover:border-[#0F2942] group-hover:text-[#0F2942] group-open:border-[#0F2942] group-open:text-[#0F2942] print:hidden"
                         >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M10 4.5v11M4.5 10h11"
-                          />
-                        </svg>
+                          <svg
+                            viewBox="0 0 20 20"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth={1.5}
+                            className="h-4 w-4 transition-transform duration-200 ease-out group-open:rotate-45 motion-reduce:transition-none"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              d="M10 4.5v11M4.5 10h11"
+                            />
+                          </svg>
+                        </span>
                       </summary>
                       <div className="faq-panel-animate max-w-prose pb-6 pr-8 text-sm leading-7 text-slate-700">
                         <p>{answer}</p>

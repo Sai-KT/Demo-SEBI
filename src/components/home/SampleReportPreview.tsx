@@ -48,11 +48,11 @@ export function SampleReportPreview() {
         >
           <div
             aria-hidden="true"
-            className="specimen-backsheet no-print pointer-events-none absolute top-3 right-0 bottom-0 left-3 hidden rounded-lg border border-slate-300/80 bg-[#FAF9F6] sm:block"
+            className="specimen-backsheet no-print pointer-events-none absolute top-3 right-0 bottom-0 left-3 hidden rounded-lg border border-slate-300 bg-[#FAF9F6] sm:block"
           />
 
           <div className="paper-elevation print-avoid-break relative z-10 overflow-hidden rounded-lg border border-slate-300 bg-white">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-b-[#B58D3D] bg-[#0F2942] px-6 py-3.5 text-white print:border-b print:border-b-slate-300 print:bg-white print:text-slate-900">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-b-[#B58D3D] bg-[#0F2942] px-6 py-4 text-white sm:px-7 print:border-b print:border-b-slate-300 print:bg-white print:text-slate-900">
               <div className="min-w-0">
                 <p
                   lang="en"
@@ -69,18 +69,18 @@ export function SampleReportPreview() {
               </StatusBadge>
             </div>
 
-            <div className="flex flex-col gap-3 border-b border-slate-200 bg-[#FAF9F6] px-6 py-4 sm:flex-row sm:items-baseline sm:justify-between print:bg-white">
-              <p className="font-serif text-lg font-semibold break-words text-slate-900">
+            <div className="flex flex-col gap-2 border-b border-slate-200 bg-[#FAF9F6] px-6 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:px-7 print:bg-white">
+              <p className="font-serif text-lg font-semibold break-words text-slate-900 sm:text-xl">
                 {s.sampleCompany}
               </p>
-              <p className="shrink-0 font-mono text-xs text-slate-600">
+              <p className="shrink-0 font-mono text-xs tracking-[0.04em] text-slate-600">
                 {s.sectorLine}
               </p>
             </div>
 
             <SampleReportTabs />
 
-            <div className="border-t border-slate-200 bg-[#FAF9F6] px-6 py-3 text-sm text-slate-700 print:bg-white">
+            <div className="border-t border-slate-200 bg-[#FAF9F6] px-6 py-3.5 text-sm leading-6 text-slate-700 sm:px-7 print:bg-white">
               {s.footerNote}
             </div>
           </div>
@@ -89,7 +89,7 @@ export function SampleReportPreview() {
         <div className="no-print mt-8 text-center">
           <Link
             href="/research"
-            className="group inline-flex min-h-[44px] items-center gap-1.5 rounded-sm text-sm font-semibold text-blue-700 underline underline-offset-4 transition-colors duration-150 ease-out hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="group inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-sm text-sm font-semibold text-blue-700 underline underline-offset-4 transition-colors duration-150 ease-out hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
           >
             <span>{s.exploreBriefs}</span>
             <svg
@@ -97,7 +97,7 @@ export function SampleReportPreview() {
               viewBox="0 0 16 16"
               fill="none"
               stroke="currentColor"
-              strokeWidth={1.6}
+              strokeWidth={1.5}
               className="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-0.5"
             >
               <path
