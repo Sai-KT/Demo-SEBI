@@ -8,11 +8,10 @@ import { clientConfig } from "@/config/clientConfig";
  */
 export default function robots(): MetadataRoute.Robots {
   if (clientConfig.isDemoMode) {
-    // TEMPORARY: Allow automated audit access in Demo Mode — revert to disallow: "/" after Claude audit.
     return {
       rules: {
-        userAgent: ["Claude-User", "Claude-Web", "ClaudeBot", "*"],
-        allow: "/",
+        userAgent: "*",
+        disallow: "/",
       },
     };
   }
