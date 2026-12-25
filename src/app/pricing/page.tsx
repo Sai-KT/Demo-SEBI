@@ -36,8 +36,8 @@ const FEE_POLICY_TILES = [
   {
     value: "No Cash",
     valueHi: "नकद वर्जित",
-    label: "KYC & verifiable MITC consent mandatory",
-    labelHi: "KYC एवं सत्यापन योग्य MITC सहमति अनिवार्य",
+    label: "KRA-verified KYC & verifiable MITC consent mandatory",
+    labelHi: "KRA-सत्यापित KYC एवं सत्यापन योग्य MITC सहमति अनिवार्य",
   },
 ] as const;
 

@@ -93,6 +93,9 @@ export const clientConfig: ClientConfig = {
     scores: "https://scores.sebi.gov.in",
     smartOdr: "https://smartodr.in",
     sebiCheck: "https://siportal.sebi.gov.in",
+    sebiRegister:
+      "https://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognisedFpi=yes&intmId=14",
+    bseRaasb: "https://www.bseindia.com/iara/registeredra",
   },
   escalationMatrix: [
     {
@@ -159,7 +162,7 @@ export const clientConfig: ClientConfig = {
   },
   disclosures: {
     aiUsageStatement:
-      "In accordance with Regulation 19(vii) of the SEBI (Research Analysts) Regulations, software and artificial intelligence tools may be used strictly for clerical assistance such as public filing extraction, data formatting, and document summarization. All research methodology, financial analysis, valuation judgments, and final report publications are authored, verified, and approved by the SEBI-registered Research Analyst. Client personal or KYC information is not submitted to public AI models.",
+      "In accordance with Regulation 19(vii) and Regulation 24(7) of the SEBI (Research Analysts) Regulations, software and artificial intelligence tools may be used strictly for clerical assistance such as public filing extraction, data formatting, and document summarization. All research methodology, financial analysis, valuation judgments, and final report publications are authored, verified, and approved by the SEBI-registered Research Analyst. Pursuant to Regulation 24(7), the Research Analyst remains directly responsible for data security, client confidentiality, and compliance with applicable laws in respect of any AI tool usage; client personal or KYC information is not submitted to public AI models.",
     conflictOfInterestSummary:
       "Meridian Equity Research operates strictly as a Research Analyst entity (INH) providing general securities research and does not offer personalized investment advice, portfolio management, or trade execution services. No guaranteed returns are offered, no compensation is received from subject companies for research coverage, and any material financial interest or shareholding by the Research Analyst or relatives is disclosed in each respective research report.",
     impersonationAlert: {
@@ -237,7 +240,7 @@ export const clientConfig: ClientConfig = {
       question:
         "How do I verify your registration and payment channel before paying?",
       answer:
-        "Confirm our registered name and INH number on SEBI's portal, then validate our @valid UPI ID via SEBI Check. Cash and personal UPI handles are never accepted.",
+        "Confirm our registered name and INH number on SEBI's Intermediary Register and the BSE (RAASB) directory, then validate our @valid UPI ID via SEBI Check. Cash and personal UPI handles are never accepted.",
     },
     {
       id: "fees-and-refunds",

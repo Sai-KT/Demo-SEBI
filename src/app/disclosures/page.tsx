@@ -60,7 +60,8 @@ const INLINE_LINK_CLASS =
 
 /** Comprehensive regulatory disclosures hub covering disclaimers, conflicts, AI, MITC, and audit status. */
 export default function DisclosuresPage() {
-  const { brand, contact, disclosures } = clientConfig;
+  const { brand, contact, disclosures, isDemoMode, regulatoryLinks } =
+    clientConfig;
   const { impersonationAlert } = disclosures;
 
   return (
@@ -70,7 +71,16 @@ export default function DisclosuresPage() {
         eyebrow="Regulatory Transparency"
         title="Disclosures, MITC & Annual Audit Status"
         description="Statutory disclaimers, conflict framework, AI disclosure, MITC, and compliance audit status."
-        metaSlot={<PrintButton i18nKey="default" />}
+        metaSlot={
+          <div className="flex flex-wrap items-center gap-3">
+            {isDemoMode ? (
+              <StatusBadge variant="demo">
+                <T en="Demo Placeholder Data" hi="डेमो प्लेसहोल्डर डेटा" />
+              </StatusBadge>
+            ) : null}
+            <PrintButton i18nKey="default" />
+          </div>
+        }
       />
       <HindiPrecedenceNotice />
 
@@ -258,6 +268,29 @@ export default function DisclosuresPage() {
                   </dd>
                 </div>
               </dl>
+
+              <div className="no-print mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-slate-200 pt-3.5 text-sm">
+                <a
+                  href={regulatoryLinks.sebiRegister}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex min-h-[44px] items-center font-medium ${INLINE_LINK_CLASS}`}
+                >
+                  <span>Verify on SEBI Intermediary Register</span>
+                  <ExternalLinkIcon />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                <a
+                  href={regulatoryLinks.bseRaasb}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex min-h-[44px] items-center font-medium ${INLINE_LINK_CLASS}`}
+                >
+                  <span>Verify on BSE (RAASB) Directory</span>
+                  <ExternalLinkIcon />
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
             </div>
 
             <p className="mt-6 max-w-prose text-base leading-7 text-slate-700">
@@ -308,7 +341,8 @@ export default function DisclosuresPage() {
         >
           <ScrollReveal>
             <h2 className="font-serif text-2xl font-semibold tracking-tight text-slate-900">
-              Artificial Intelligence (AI) Usage Disclosure — Regulation 19(vii)
+              Artificial Intelligence (AI) Usage Disclosure — Regulations 19(vii)
+              &amp; 24(7)
             </h2>
             <div className="print-avoid-break mt-4 rounded-lg border border-slate-200 bg-white p-6">
               <p className="max-w-prose text-base leading-7 text-slate-700">
@@ -370,12 +404,17 @@ export default function DisclosuresPage() {
           className="scroll-mt-24 border-t border-slate-200 pt-10"
         >
           <ScrollReveal>
-            <h2 className="font-serif text-2xl font-semibold tracking-tight text-slate-900">
-              Annual Compliance Audit Status
-            </h2>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="font-serif text-2xl font-semibold tracking-tight text-slate-900">
+                Annual Compliance Audit Status
+              </h2>
+              {isDemoMode ? (
+                <StatusBadge variant="demo">Demo Placeholder Data</StatusBadge>
+              ) : null}
+            </div>
 
             <DataTable
-              caption={`Annual Compliance Audit Status for ${brand.tradeName}`}
+              caption={`Annual Compliance Audit Status for ${brand.tradeName}${isDemoMode ? " (Demo Placeholder Data)" : ""}`}
               minWidthClassName="min-w-[640px]"
               className="mt-6"
             >
@@ -413,6 +452,15 @@ export default function DisclosuresPage() {
               ))}
             </DataTableBody>
           </DataTable>
+
+          <p className="mt-3 max-w-prose text-sm leading-6 text-slate-600">
+            Published pursuant to SEBI Master Circular Para 1.14(d) and BSE
+            (RAASB) Notice 20260504-19 regarding annual compliance audit
+            disclosures.
+            {isDemoMode
+              ? " Entries shown above are illustrative demo placeholders only."
+              : ""}
+          </p>
 
           {disclosures.auditReportsFolderUrl ? (
             <div className="no-print mt-5">

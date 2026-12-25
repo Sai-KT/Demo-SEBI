@@ -120,6 +120,14 @@ export function Footer() {
       label: f.links.sebiCheck,
       href: clientConfig.regulatoryLinks.sebiCheck,
     },
+    {
+      label: f.links.sebiRegister,
+      href: clientConfig.regulatoryLinks.sebiRegister,
+    },
+    {
+      label: f.links.bseRaasb,
+      href: clientConfig.regulatoryLinks.bseRaasb,
+    },
   ] as const;
 
   return (

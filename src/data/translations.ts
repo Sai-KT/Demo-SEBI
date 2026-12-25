@@ -87,6 +87,8 @@ export interface SiteTranslationDictionary {
       termsOfUse: string;
       privacyPolicy: string;
       sebiCheck: string;
+      sebiRegister: string;
+      bseRaasb: string;
       contactShort: string;
       disclosuresShort: string;
       termsShort: string;
@@ -440,6 +442,8 @@ export const translations: Record<SiteLanguage, SiteTranslationDictionary> = {
         termsOfUse: "Terms of Use",
         privacyPolicy: "Privacy Policy",
         sebiCheck: "SEBI Check Verification",
+        sebiRegister: "SEBI Intermediary Register",
+        bseRaasb: "BSE (RAASB) Directory",
         contactShort: "Contact",
         disclosuresShort: "Disclosures",
         termsShort: "Terms",
@@ -465,7 +469,7 @@ export const translations: Record<SiteLanguage, SiteTranslationDictionary> = {
         eyebrow: "SEBI Annexure E",
         title: "Investor Complaints Data",
         description:
-          "Monthly and annual Annexure E complaints disclosures, updated by the 7th.",
+          "Monthly and annual Annexure E complaints disclosures, updated by the 7th of every succeeding month.",
       },
       grievanceRedressal: {
         eyebrow: "Investor Grievance Redressal",
@@ -570,7 +574,7 @@ export const translations: Record<SiteLanguage, SiteTranslationDictionary> = {
           "Written equity research from public filings.",
           "Documented rationale and material risk factors.",
           "Published fee caps, complaints, and disclosures.",
-          "Equal dissemination after KYC and MITC.",
+          "Equal dissemination after KRA-verified KYC and MITC.",
         ],
         outsideScopeHeading: "Outside Scope (Never Provided)",
         outsideScopeItems: [
@@ -709,7 +713,7 @@ export const translations: Record<SiteLanguage, SiteTranslationDictionary> = {
       requestOnboarding: "Request Onboarding",
       beginOnboardingTitle: "Begin Onboarding Request",
       beginOnboardingBody:
-        "KYC verification and verifiable MITC consent are completed before any fee payment.",
+        "KRA-verified KYC and verifiable MITC consent are completed before any fee payment.",
       openOnboardingForm: "Open Onboarding Form",
       calculatorHeading: "Fee, 18% GST & Pro-Rata Refund Calculator",
       calculatorIntro:
@@ -746,15 +750,15 @@ export const translations: Record<SiteLanguage, SiteTranslationDictionary> = {
       modal: {
         title: "Onboarding Request",
         subtitle:
-          "No payment is collected here. Mandatory KYC verification and verifiable MITC consent precede any fee remittance.",
+          "No payment is collected here. Mandatory KRA-verified KYC and verifiable MITC consent precede any fee remittance.",
         closeAria: "Close onboarding request dialog",
         demoRecorded: "Request Recorded (Demo Preview)",
         liveRecorded: "Request Recorded (Received)",
         thankYou: "Thank you,",
         demoBody:
-          "DEMO TEMPLATE ONLY: No personal data has been transmitted, saved, or shared with any third party. In a live deployment, the onboarding team would contact you to complete KYC and verifiable MITC consent.",
+          "DEMO TEMPLATE ONLY: No personal data has been transmitted, saved, or shared with any third party. In a live deployment, the onboarding team would contact you to complete KRA-verified KYC and verifiable MITC consent.",
         liveBody:
-          "Your onboarding inquiry has been recorded. Our compliance team will reach out with KYC verification steps and verifiable MITC consent instructions before any fee collection.",
+          "Your onboarding inquiry has been recorded. Our compliance team will reach out with KRA-verified KYC steps and verifiable MITC consent instructions before any fee collection.",
         selectedPlan: "Selected Plan",
         disabilityStatus: "Disability Status",
         assistedCallback: "Assisted Callback",
@@ -777,13 +781,13 @@ export const translations: Record<SiteLanguage, SiteTranslationDictionary> = {
         mitcPrefix: "I confirm that I have reviewed the ",
         mitcLink: "Most Important Terms & Conditions (MITC)",
         mitcSuffix:
-          " and understand that KYC verification and verifiable consent are mandatory before any fee collection.",
+          " and understand that KRA-verified KYC and verifiable consent are mandatory before any fee collection.",
         requiredTag: "(Required)",
         cancel: "Cancel",
         submit: "Submit Onboarding Request",
       },
       upi: {
-        badge: "SEBI Validated Payment Channel",
+        badge: "@valid UPI Handle — Verify on SEBI Check",
         heading: "Verify Before You Pay — @valid UPI & Bank Particulars",
         verifiedUpiLabel: "Verified @valid UPI ID",
         demoPlaceholderSuffix: " (Demo Placeholder)",
@@ -981,6 +985,8 @@ export const translations: Record<SiteLanguage, SiteTranslationDictionary> = {
         termsOfUse: "उपयोग की शर्तें",
         privacyPolicy: "गोपनीयता नीति",
         sebiCheck: "SEBI Check सत्यापन",
+        sebiRegister: "SEBI मध्यस्थ रजिस्टर",
+        bseRaasb: "BSE (RAASB) निर्देशिका",
         contactShort: "संपर्क",
         disclosuresShort: "प्रकटीकरण",
         termsShort: "शर्तें",
@@ -1006,7 +1012,7 @@ export const translations: Record<SiteLanguage, SiteTranslationDictionary> = {
         eyebrow: "SEBI अनुलग्नक E",
         title: "निवेशक शिकायत डेटा",
         description:
-          "प्रत्येक माह की 7 तारीख तक अद्यतन मासिक और वार्षिक अनुलग्नक E शिकायत विवरण।",
+          "प्रत्येक अगले माह की 7 तारीख तक अद्यतन मासिक और वार्षिक अनुलग्नक E शिकायत विवरण।",
       },
       grievanceRedressal: {
         eyebrow: "निवेशक शिकायत निवारण",
@@ -1111,7 +1117,7 @@ export const translations: Record<SiteLanguage, SiteTranslationDictionary> = {
           "सार्वजनिक फाइलिंग पर आधारित लिखित इक्विटी शोध।",
           "दस्तावेजी तर्क और प्रमुख जोखिम कारकों का उल्लेख।",
           "प्रकाशित शुल्क सीमा, शिकायत डेटा और प्रकटीकरण।",
-          "KYC और MITC के बाद सभी ग्राहकों को समान वितरण।",
+          "KRA-सत्यापित KYC और MITC के बाद सभी ग्राहकों को समान वितरण।",
         ],
         outsideScopeHeading: "कार्यक्षेत्र से बाहर (कभी प्रदान नहीं)",
         outsideScopeItems: [
@@ -1206,7 +1212,7 @@ export const translations: Record<SiteLanguage, SiteTranslationDictionary> = {
             field: "Reg. 19(ii)–(iii)",
             title: "पारिश्रमिक और कंपनी स्वतंत्रता",
             detail:
-              "पिछले 12 महीनों में संबंधित कंपनी से शोध, इन्वेस्टमेंट बैंकिंग या ब्रोकरेज सेवाओं हेतु कोई पारिश्रमिक प्राप्त न होने की पुष्टि।",
+              "पिछले 12 महीनों में संबंधित कंपनी से शोध, इन्वेस्टमेंट बैंकिंग या ब्रोकरेज सेवाओं हेतु पारिश्रमिक की प्राप्ति या अप्राप्ति का प्रकटीकरण।",
           },
           {
             index: "04",
@@ -1239,7 +1245,7 @@ export const translations: Record<SiteLanguage, SiteTranslationDictionary> = {
             question:
               "भुगतान से पहले मैं आपका पंजीकरण और भुगतान माध्यम कैसे सत्यापित करूँ?",
             answer:
-              "SEBI के आधिकारिक पोर्टल पर हमारा पंजीकृत नाम और INH संख्या सत्यापित करें, फिर SEBI Check पर @valid UPI ID जांचें। नकद या व्यक्तिगत UPI स्वीकार नहीं है।",
+              "SEBI के मध्यस्थ रजिस्टर और BSE (RAASB) निर्देशिका पर हमारा पंजीकृत नाम और INH संख्या सत्यापित करें, फिर SEBI Check पर @valid UPI ID जांचें। नकद या व्यक्तिगत UPI स्वीकार नहीं है।",
           },
           "fees-and-refunds": {
             question: "SEBI शुल्क सीमा और आनुपातिक रिफंड नियम क्या हैं?",
@@ -1271,7 +1277,7 @@ export const translations: Record<SiteLanguage, SiteTranslationDictionary> = {
       requestOnboarding: "ऑनबोर्डिंग अनुरोध करें",
       beginOnboardingTitle: "ऑनबोर्डिंग अनुरोध प्रारंभ करें",
       beginOnboardingBody:
-        "किसी भी शुल्क भुगतान से पहले अनिवार्य KYC सत्यापन और सत्यापन योग्य MITC सहमति पूरी की जाती है।",
+        "किसी भी शुल्क भुगतान से पहले अनिवार्य KRA-सत्यापित KYC और सत्यापन योग्य MITC सहमति पूरी की जाती है।",
       openOnboardingForm: "ऑनबोर्डिंग फॉर्म खोलें",
       calculatorHeading: "शुल्क, 18% GST और आनुपातिक रिफंड कैलकुलेटर",
       calculatorIntro:
@@ -1308,15 +1314,15 @@ export const translations: Record<SiteLanguage, SiteTranslationDictionary> = {
       modal: {
         title: "ऑनबोर्डिंग अनुरोध",
         subtitle:
-          "यहाँ कोई भुगतान एकत्र नहीं किया जाता। किसी भी शुल्क से पहले अनिवार्य KYC सत्यापन और MITC सहमति आवश्यक है।",
+          "यहाँ कोई भुगतान एकत्र नहीं किया जाता। किसी भी शुल्क से पहले अनिवार्य KRA-सत्यापित KYC और MITC सहमति आवश्यक है।",
         closeAria: "ऑनबोर्डिंग अनुरोध संवाद बंद करें",
         demoRecorded: "अनुरोध दर्ज (डेमो पूर्वावलोकन)",
         liveRecorded: "अनुरोध प्राप्त हुआ",
         thankYou: "धन्यवाद,",
         demoBody:
-          "केवल डेमो टेम्पलेट: कोई भी व्यक्तिगत डेटा न तो प्रेषित किया गया है, न सहेजा गया है, न साझा किया गया है। लाइव वेबसाइट पर ऑनबोर्डिंग टीम KYC और MITC सहमति के लिए संपर्क करेगी।",
+          "केवल डेमो टेम्पलेट: कोई भी व्यक्तिगत डेटा न तो प्रेषित किया गया है, न सहेजा गया है, न साझा किया गया है। लाइव वेबसाइट पर ऑनबोर्डिंग टीम KRA-सत्यापित KYC और MITC सहमति के लिए संपर्क करेगी।",
         liveBody:
-          "आपका ऑनबोर्डिंग अनुरोध दर्ज कर लिया गया है। हमारी अनुपालन टीम शुल्क संग्रह से पहले KYC सत्यापन और MITC सहमति हेतु संपर्क करेगी।",
+          "आपका ऑनबोर्डिंग अनुरोध दर्ज कर लिया गया है। हमारी अनुपालन टीम शुल्क संग्रह से पहले KRA-सत्यापित KYC और MITC सहमति हेतु संपर्क करेगी।",
         selectedPlan: "चयनित प्लान",
         disabilityStatus: "दिव्यांगता स्थिति",
         assistedCallback: "सहायक कॉलबैक",
@@ -1339,13 +1345,13 @@ export const translations: Record<SiteLanguage, SiteTranslationDictionary> = {
         mitcPrefix: "मैं पुष्टि करता/करती हूँ कि मैंने ",
         mitcLink: "अति महत्वपूर्ण नियम एवं शर्तें (MITC)",
         mitcSuffix:
-          " पढ़ ली हैं और मैं समझता/समझती हूँ कि शुल्क संग्रह से पहले KYC सत्यापन और सहमति अनिवार्य है।",
+          " पढ़ ली हैं और मैं समझता/समझती हूँ कि शुल्क संग्रह से पहले KRA-सत्यापित KYC और सहमति अनिवार्य है।",
         requiredTag: "(आवश्यक)",
         cancel: "रद्द करें",
         submit: "ऑनबोर्डिंग अनुरोध जमा करें",
       },
       upi: {
-        badge: "SEBI सत्यापित भुगतान माध्यम",
+        badge: "@valid UPI हैंडल — SEBI Check पर सत्यापित करें",
         heading: "भुगतान से पहले सत्यापित करें — @valid UPI एवं बैंक विवरण",
         verifiedUpiLabel: "सत्यापित @valid UPI ID",
         demoPlaceholderSuffix: " (डेमो प्लेसहोल्डर)",

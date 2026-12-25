@@ -64,7 +64,7 @@ const INLINE_LINK_CLASS =
 
 /** SEBI Annexure E monthly, FY-trend, and annual complaint disposal disclosures. */
 export default function ComplaintsDataPage() {
-  const { brand } = clientConfig;
+  const { brand, isDemoMode } = clientConfig;
   const { footnotes } = demoComplaints;
 
   return (
@@ -73,9 +73,14 @@ export default function ComplaintsDataPage() {
         i18nKey="complaintsData"
         eyebrow="SEBI Annexure E"
         title="Investor Complaints Data"
-        description="Monthly and annual Annexure E complaints disclosures, updated by the 7th."
+        description="Monthly and annual Annexure E complaints disclosures, updated by the 7th of every succeeding month."
         metaSlot={
           <div className="flex flex-wrap items-center gap-3">
+            {isDemoMode ? (
+              <StatusBadge variant="demo">
+                <T en="Demo Placeholder Data" hi="डेमो प्लेसहोल्डर डेटा" />
+              </StatusBadge>
+            ) : null}
             <StatusBadge variant="neutral">
               <T en="Data Updated As Of: " hi="अद्यतन तिथि: " />
               {demoComplaints.lastUpdatedDate}

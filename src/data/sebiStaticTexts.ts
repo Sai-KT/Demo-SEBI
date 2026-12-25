@@ -27,7 +27,7 @@ export const sebiStaticTexts: SebiStaticTexts = {
     "Maximum fee cap of Rs. 1,51,000 per annum per family for Individual and HUF clients (excluding statutory levies such as GST). Fee limits do not apply to non-individual clients or accredited investors as permitted by SEBI.",
     "Advance fee collection is capped at a maximum of 1 year (12 months) at any time.",
     "In the event of premature termination of research services by either party, a proportionate refund of fees for the unexpired period will be provided with zero breakage fee.",
-    "Cash payments are not accepted under any circumstances. Mandatory KYC verification and verifiable client consent to the Most Important Terms and Conditions (MITC) are completed prior to fee collection.",
+    "Cash payments are not accepted under any circumstances. Mandatory KRA-verified KYC and verifiable client consent to the Most Important Terms and Conditions (MITC) are completed prior to fee collection.",
   ],
 
   /** SEBI Annexure D — Investor Charter structure for semantic HTML rendering. */
@@ -63,7 +63,7 @@ export const sebiStaticTexts: SebiStaticTexts = {
         heading:
           "C. Details of Services Provided to Investors (No Indicative Timelines)",
         items: [
-          "Onboarding of clients with completion of KYC and sharing of the Most Important Terms and Conditions (MITC) for verifiable consent.",
+          "Onboarding of clients with completion of KRA-verified KYC and sharing of the Most Important Terms and Conditions (MITC) for verifiable consent.",
           "Distribution of general research reports and research communications to subscribers without discrimination.",
           "Disclosure of all material information, conflicts of interest, and compensation details in research reports.",
           "Maintenance of confidentiality of research reports until they are made available in the public domain or distributed to clients.",
@@ -135,14 +135,14 @@ export const sebiStaticTexts: SebiStaticTexts = {
         id: "mitc-kyc-consent",
         heading: "3. KYC Verification, Consent, and Risk Acknowledgment",
         paragraphs: [
-          "Onboarding requires completion of applicable KYC checks and verifiable acceptance of these MITC before any subscription fee is collected. Registration granted by SEBI and certification from NISM do not guarantee performance or assure returns; all securities investments carry market risk.",
+          "Onboarding requires completion of applicable KRA-verified KYC checks and verifiable acceptance of these MITC before any subscription fee is collected. Registration granted by SEBI and certification from NISM do not guarantee performance or assure returns; all securities investments carry market risk.",
         ],
       },
       {
         id: "mitc-conflicts-disclosures",
         heading: "4. Conflict of Interest and AI-Usage Disclosures",
         paragraphs: [
-          "Material conflicts of interest, financial interests, actual/beneficial ownership disclosures, and any use of software or AI tools in research workflows (Regulation 19(vii)) are disclosed transparently in research reports and on the Disclosures page of this website.",
+          "Material conflicts of interest, financial interests, actual/beneficial ownership disclosures, and any use of software or AI tools in research workflows (Regulations 19(vii) and 24(7)) are disclosed transparently in research reports and on the Disclosures page of this website.",
         ],
       },
       {
@@ -185,6 +185,13 @@ export const sebiStaticTexts: SebiStaticTexts = {
         "Published views are prepared independently from publicly available filings, disclosures, and data. The Research Analyst does not receive remuneration from covered issuers for issuing favorable views, and research notes are distributed uniformly to eligible subscribers without selective advance sharing.",
       ],
     },
+    {
+      id: "coi-client-level-segregation",
+      heading: "Client-Level Segregation of Research & Distribution",
+      paragraphs: [
+        "In compliance with SEBI (Research Analysts) Regulations, client-level segregation is maintained between research services and any distribution activities. Neither the Research Analyst nor any group/family entity provides distribution services to research clients, nor receives distribution fees or commissions from clients receiving Research Analyst services.",
+      ],
+    },
   ],
 
   /** Original template Terms of Use aligned with SEBI RA scope and MITC rules. */
@@ -204,7 +211,7 @@ export const sebiStaticTexts: SebiStaticTexts = {
         id: "terms-onboarding",
         heading: "2. Onboarding, KYC, and MITC Prerequisite",
         paragraphs: [
-          "Access to paid research reports begins only after applicable KYC verification is completed and verifiable client consent to the Most Important Terms and Conditions (MITC — Annexure B) is recorded. Submitting an inquiry or onboarding request on this website creates no binding advisory contract and collects no fee.",
+          "Access to paid research reports begins only after applicable KRA-verified KYC is completed and verifiable client consent to the Most Important Terms and Conditions (MITC — Annexure B) is recorded. Submitting an inquiry or onboarding request on this website creates no binding advisory contract and collects no fee.",
         ],
       },
       {
@@ -228,6 +235,13 @@ export const sebiStaticTexts: SebiStaticTexts = {
         heading: "5. Grievance Redressal & Governing Law",
         paragraphs: [
           "Any dispute or grievance should first be directed to the Compliance Officer listed in the official 5-row Escalation Matrix (21-calendar-day resolution commitment), followed by SEBI SCORES 2.0 and SMART ODR where applicable. These terms are governed by the laws of India and applicable SEBI regulations.",
+        ],
+      },
+      {
+        id: "terms-ai-tools",
+        heading: "6. AI Tool Usage & Data Confidentiality",
+        paragraphs: [
+          "Use of software or artificial intelligence tools in clerical research workflows, human-analyst accountability, data security, and client confidentiality are governed by Regulations 19(vii) and 24(7) of the SEBI (Research Analysts) Regulations. See the full AI-Usage Disclosure on the Disclosures page (/disclosures#ai-disclosure); client personal or KRA KYC data is never submitted to public AI models.",
         ],
       },
     ],

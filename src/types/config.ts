@@ -135,6 +135,8 @@ export interface RegulatoryLinks {
   scores: string;
   smartOdr: string;
   sebiCheck: string;
+  sebiRegister: string;
+  bseRaasb: string;
 }
 
 /** Nodal Officer and review metadata for digital accessibility (WCAG 2.1 AA / IS 17802). */
