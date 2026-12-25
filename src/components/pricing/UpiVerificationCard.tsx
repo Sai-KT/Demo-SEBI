@@ -5,7 +5,6 @@ import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { clientConfig } from "@/config/clientConfig";
-import { translations } from "@/data/translations";
 
 function ExternalLinkIcon() {
   return (
@@ -80,8 +79,7 @@ function DemoValidQrGuideSvg() {
 
 /** Payment verification panel displaying `@valid` UPI handle, bank particulars, CeFCoM note, and SEBI Check link. */
 export function UpiVerificationCard() {
-  const { lang } = useLanguage();
-  const t = translations[lang];
+  const { t } = useLanguage();
   const u = t.pricing.upi;
   const { brand, isDemoMode, payments, regulatoryLinks } = clientConfig;
 
@@ -93,7 +91,7 @@ export function UpiVerificationCard() {
   ] as const;
 
   return (
-    <div className="paper-elevation print-avoid-break rounded-lg border border-slate-300 border-t-2 border-t-[#B58D3D] bg-white p-5 sm:p-8 print:border-t-slate-900 print:shadow-none">
+    <div className="paper-elevation print-avoid-break rounded-b-lg border border-slate-300 border-t-2 border-t-[#B58D3D] bg-white p-5 sm:p-8 print:border-t-slate-900 print:shadow-none">
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         {/* Left Column: Handle, Bank Details & SEBI Check */}
         <div className="min-w-0 lg:col-span-7">
@@ -102,13 +100,13 @@ export function UpiVerificationCard() {
             {u.heading}
           </h3>
 
-          <div className="mt-5 rounded-md border border-emerald-200 border-l-4 border-l-[#065F46] bg-[#ECFDF5] p-4 print:border-slate-300 print:border-l-slate-900 print:bg-white">
+          <div className="mt-5 rounded-md border border-emerald-300 bg-[#ECFDF5] p-4 print:border-slate-300 print:bg-white">
             <p className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[#065F46] uppercase print:text-slate-700">
               {u.verifiedUpiLabel}
               {isDemoMode ? u.demoPlaceholderSuffix : ""}
             </p>
             <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
-              <p className="font-mono text-base font-semibold break-all text-slate-900 sm:text-lg">
+              <p translate="no" className="font-mono text-base font-semibold break-all text-slate-900 sm:text-lg">
                 {payments.validUpiId}
               </p>
               <CopyButton
@@ -131,6 +129,7 @@ export function UpiVerificationCard() {
                 </dt>
                 <dd
                   lang="en"
+                  translate={row.mono ? "no" : undefined}
                   className={`break-words text-slate-900 sm:text-right ${
                     row.mono ? "font-mono font-semibold tabular-nums" : "font-medium"
                   }`}
@@ -165,7 +164,7 @@ export function UpiVerificationCard() {
             {isDemoMode ? u.qrGuideDemo : u.qrGuideLive}
           </p>
 
-          <div className="rounded-md border border-slate-300 bg-white p-2">
+          <div className="w-full max-w-[236px]">
             {isDemoMode ? (
               <DemoValidQrGuideSvg />
             ) : (
@@ -175,7 +174,7 @@ export function UpiVerificationCard() {
                 width={220}
                 height={220}
                 unoptimized
-                className="aspect-square h-auto w-full max-w-[220px] rounded-sm bg-white object-contain"
+                className="aspect-square h-auto w-full max-w-[220px] rounded-md border border-slate-300 bg-white object-contain"
               />
             )}
           </div>

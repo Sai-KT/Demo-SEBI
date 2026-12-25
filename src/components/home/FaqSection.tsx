@@ -5,7 +5,6 @@ import type { MouseEvent } from "react";
 import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { translations } from "@/data/translations";
 import type { FaqItem } from "@/types/config";
 
 export interface FaqSectionProps {
@@ -25,8 +24,8 @@ function getFaqIdFromHash(
 
 /** Asymmetric editorial FAQ band using single-open native `<details>` with deep-link auto-expand. */
 export function FaqSection({ faqs }: FaqSectionProps) {
-  const { lang, isHindi } = useLanguage();
-  const f = translations[lang].home.faq;
+  const { isHindi, t } = useLanguage();
+  const f = t.home.faq;
   const [openId, setOpenId] = useState<string | null>(null);
 
   useEffect(() => {

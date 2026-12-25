@@ -6,12 +6,11 @@ import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { clientConfig } from "@/config/clientConfig";
-import { translations } from "@/data/translations";
 
 /** Concise layered institutional research specimen with interactive cover/appendix tabs. */
 export function SampleReportPreview() {
-  const { lang } = useLanguage();
-  const s = translations[lang].home.sampleReport;
+  const { t } = useLanguage();
+  const s = t.home.sampleReport;
   const { brand } = clientConfig;
 
   return (

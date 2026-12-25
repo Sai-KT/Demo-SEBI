@@ -83,7 +83,7 @@ export default function PricingPage() {
                 hi="शुल्क, 18% GST और आनुपातिक रिफंड कैलकुलेटर"
               />
             </h2>
-            <p className="mt-2 mb-6 max-w-2xl text-sm leading-6 text-slate-700">
+            <p className="mt-2 mb-6 max-w-[60ch] text-sm leading-6 text-slate-700">
               <T
                 en="Preview upfront subscription charges including statutory 18% GST, check annualized fee compliance against SEBI's annual cap, and model a zero-breakage proportionate refund on early exit."
                 hi="वैधानिक 18% GST सहित अग्रिम सदस्यता शुल्क देखें, SEBI की वार्षिक सीमा से तुलना करें और समयपूर्व समाप्ति पर शून्य ब्रेकेज शुल्क वाले आनुपातिक रिफंड का आकलन करें।"

@@ -4,7 +4,6 @@ import type { FormEvent, RefObject } from "react";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { translations } from "@/data/translations";
 import type { ServicePlan } from "@/types/config";
 
 export interface OnboardingModalProps {
@@ -123,8 +122,7 @@ function OnboardingModalContent({
   isDemoMode,
   triggerRef,
 }: OnboardingModalContentProps) {
-  const { lang } = useLanguage();
-  const t = translations[lang];
+  const { t } = useLanguage();
   const m = t.pricing.modal;
   const dialogRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -222,24 +220,22 @@ function OnboardingModalContent({
     const nextErrors: OnboardingFormErrors = {};
 
     if (!fullName.trim() || fullName.trim().length < 2) {
-      nextErrors.fullName = "Please enter your full name.";
+      nextErrors.fullName = m.errors.fullName;
     }
     if (!email.trim() || !isValidEmail(email)) {
-      nextErrors.email = "Please enter a valid email address.";
+      nextErrors.email = m.errors.email;
     }
     if (!mobile.trim() || !isValidIndianMobile(mobile)) {
-      nextErrors.mobile =
-        "Please enter a valid 10-digit Indian mobile number (optional +91 prefix).";
+      nextErrors.mobile = m.errors.mobile;
     }
     if (!plans.some((plan) => plan.id === selectedPlanId)) {
-      nextErrors.selectedPlanId = "Please select a research plan.";
+      nextErrors.selectedPlanId = m.errors.selectedPlanId;
     }
     if (!disabilityStatus) {
-      nextErrors.disabilityStatus = "Please select your disability status option.";
+      nextErrors.disabilityStatus = m.errors.disabilityStatus;
     }
     if (!mitcAccepted) {
-      nextErrors.mitcAccepted =
-        "Please confirm that you have reviewed the MITC before submitting.";
+      nextErrors.mitcAccepted = m.errors.mitcAccepted;
     }
 
     if (Object.keys(nextErrors).length > 0) {
@@ -269,7 +265,7 @@ function OnboardingModalContent({
 
   return (
     <div
-      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+      className="no-print fixed inset-0 z-50 flex items-center justify-center overscroll-contain bg-slate-900/50 p-4"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -360,8 +356,12 @@ function OnboardingModalContent({
                 <dt className="text-xs font-semibold tracking-wide text-slate-600 uppercase">
                   {m.disabilityStatus}
                 </dt>
-                <dd lang="en" className="mt-1 text-slate-900">
-                  {submitted.disabilityStatus}
+                <dd className="mt-1 text-slate-900">
+                  {m.disabilityOptions[
+                    DISABILITY_STATUS_OPTIONS.indexOf(
+                      submitted.disabilityStatus as (typeof DISABILITY_STATUS_OPTIONS)[number],
+                    )
+                  ] ?? submitted.disabilityStatus}
                 </dd>
               </div>
               <div className="py-3">
@@ -591,9 +591,9 @@ function OnboardingModalContent({
                   className={SELECT_CLASS}
                 >
                   <option value="">{m.selectOption}</option>
-                  {DISABILITY_STATUS_OPTIONS.map((option) => (
+                  {DISABILITY_STATUS_OPTIONS.map((option, index) => (
                     <option key={option} value={option}>
-                      {option}
+                      {m.disabilityOptions[index] ?? option}
                     </option>
                   ))}
                 </select>

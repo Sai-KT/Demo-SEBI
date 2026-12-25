@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { clientConfig } from "@/config/clientConfig";
-import { translations } from "@/data/translations";
 
 export interface OfficialChannelVerifierProps {
   /** Prefix ensuring unique DOM IDs when mounted across multiple routes. */
@@ -315,8 +314,7 @@ export function OfficialChannelVerifier({
   headingLevel = "h2",
   reportLinkMode = "mailto",
 }: OfficialChannelVerifierProps) {
-  const { lang } = useLanguage();
-  const t = translations[lang];
+  const { t } = useLanguage();
   const v = t.contact.verifier;
 
   const [query, setQuery] = useState("");
@@ -384,7 +382,7 @@ export function OfficialChannelVerifier({
   const describedByIds = errorMessage ? `${hintId} ${errorId}` : hintId;
 
   return (
-    <div className="paper-elevation print-avoid-break overflow-hidden rounded-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-white print:border-t-slate-900 print:shadow-none">
+    <div className="paper-elevation print-avoid-break overflow-hidden rounded-b-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-white print:border-t-slate-900 print:shadow-none">
       <div className="px-5 py-6 sm:px-8 sm:py-7">
         <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-slate-600 uppercase">
           <span
@@ -489,7 +487,7 @@ export function OfficialChannelVerifier({
         {/* Live Result Ledger (separate from empty-input role="alert") */}
         <div role="status" aria-live="polite" className="no-print">
           {result?.status === "verified" && result.match ? (
-            <div className="mt-5 rounded-md border border-emerald-200 border-l-4 border-l-[#065F46] bg-[#ECFDF5] p-4 sm:p-5">
+            <div className="mt-5 rounded-md border border-emerald-300 bg-[#ECFDF5] p-4 sm:p-5">
               <div className="flex flex-wrap items-center gap-2.5">
                 <svg
                   aria-hidden="true"
@@ -565,7 +563,7 @@ export function OfficialChannelVerifier({
           ) : null}
 
           {result?.status === "unrecognized" ? (
-            <div className="mt-5 rounded-md border border-red-200 border-l-4 border-l-red-700 bg-red-50 p-4 sm:p-5">
+            <div className="mt-5 rounded-md border border-red-300 bg-red-50 p-4 sm:p-5">
               <div className="flex flex-wrap items-center gap-2.5">
                 <svg
                   aria-hidden="true"

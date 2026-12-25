@@ -2,12 +2,11 @@
 
 import { useAccessibilityPrefs } from "@/components/accessibility/AccessibilityProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
-import { translations } from "@/data/translations";
 
 /** Inline IS 17802 Display, Reading & Language Preferences card mounted on `/accessibility`. */
 export function AccessibilityControlsCard() {
-  const { lang, setLang } = useLanguage();
-  const t = translations[lang].a11yDock;
+  const { lang, setLang, t: dict } = useLanguage();
+  const t = dict.a11yDock;
 
   const {
     textScalePercent,
@@ -25,7 +24,7 @@ export function AccessibilityControlsCard() {
   return (
     <section
       aria-labelledby="display-preferences-heading"
-      className="paper-elevation no-print overflow-hidden rounded-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-[#FAF9F6] p-5 sm:p-6"
+      className="paper-elevation no-print overflow-hidden rounded-b-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-[#FAF9F6] p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>

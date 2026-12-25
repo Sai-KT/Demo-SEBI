@@ -1,11 +1,10 @@
 "use client";
 
 import { useLanguage } from "@/components/i18n/LanguageProvider";
-import { translations } from "@/data/translations";
 
 /** Warm-slate hairline legal-precedence strip rendered only when Hindi UI is active. */
 export function HindiPrecedenceNotice() {
-  const { isHindi } = useLanguage();
+  const { isHindi, t } = useLanguage();
 
   if (!isHindi) {
     return null;
@@ -21,7 +20,7 @@ export function HindiPrecedenceNotice() {
           aria-hidden="true"
           className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58D3D] print:bg-slate-500"
         />
-        <p>{translations.hi.precedenceNotice}</p>
+        <p className="max-w-[75ch]">{t.precedenceNotice}</p>
       </div>
     </div>
   );

@@ -78,6 +78,15 @@
     cursor: pointer;
   }
 
+  a,
+  button,
+  summary,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
   button:disabled,
   [role="button"][aria-disabled="true"] {
     cursor: not-allowed;
@@ -365,6 +374,14 @@ html[data-contrast="high"] .divide-slate-200\/80 > :not(:first-child) {
 
 html[data-contrast="high"] .border-amber-300 {
   border-color: #5c2607;
+}
+
+html[data-contrast="high"] .border-emerald-300 {
+  border-color: #043f2e;
+}
+
+html[data-contrast="high"] .border-red-300 {
+  border-color: #7f1d1d;
 }
 
 html[data-contrast="high"] [role="tab"].border-b-\[\#B58D3D\],

@@ -145,7 +145,7 @@ export function BrandLogo({
                 isDark ? "bg-white/25 print:bg-slate-300" : "bg-slate-200"
               }`}
             />
-            <span className={regClass}>SEBI Reg: {brand.sebiRegNo}</span>
+            <span translate="no" className={regClass}>SEBI Reg: {brand.sebiRegNo}</span>
           </>
         ) : null}
         {brand.isPartTimeRA && isHeader ? (
@@ -206,7 +206,7 @@ export function BrandLogo({
           ) : null}
         </span>
         {showRegNo ? (
-          <span className={regClass}>SEBI Reg: {brand.sebiRegNo}</span>
+          <span translate="no" className={regClass}>SEBI Reg: {brand.sebiRegNo}</span>
         ) : null}
       </span>
     </span>

@@ -24,7 +24,7 @@ export function DataTable({
       role="region"
       aria-label={caption}
       tabIndex={0}
-      className={`paper-elevation overflow-x-auto rounded-lg border border-slate-300 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 print:shadow-none ${className}`.trim()}
+      className={`paper-elevation overflow-x-auto overscroll-x-contain rounded-lg border border-slate-300 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 print:shadow-none ${className}`.trim()}
     >
       <table className={`w-full border-collapse text-left ${minWidthClassName}`}>
         <caption

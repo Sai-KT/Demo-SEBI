@@ -270,7 +270,7 @@ export default function ComplaintsDataPage() {
 
           {/* Exact Annexure E Footnotes */}
           <ScrollReveal delayMs={120}>
-            <div className="mt-4 max-w-prose space-y-1.5 text-sm leading-6 text-slate-700">
+            <div className="mt-4 max-w-[60ch] space-y-1.5 text-sm leading-6 text-slate-700">
               <p>{footnotes.resolvedNote}</p>
               <p>{footnotes.pendingNote}</p>
               <p>{footnotes.avgTimeNote}</p>

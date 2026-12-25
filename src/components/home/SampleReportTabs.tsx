@@ -3,7 +3,6 @@
 import type { CSSProperties, KeyboardEvent } from "react";
 import { useRef, useState } from "react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
-import { translations } from "@/data/translations";
 
 type SpecimenTabId = "cover" | "appendix";
 
@@ -12,8 +11,8 @@ type SpecimenTabId = "cover" | "appendix";
  * and the structural Reg. 19 Disclosure Appendix. Print always renders the cover overview.
  */
 export function SampleReportTabs() {
-  const { lang } = useLanguage();
-  const s = translations[lang].home.sampleReport;
+  const { t } = useLanguage();
+  const s = t.home.sampleReport;
 
   const specimenTabs: readonly {
     id: SpecimenTabId;

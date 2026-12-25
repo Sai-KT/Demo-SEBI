@@ -1,12 +1,19 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useRef, useState } from "react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
-import { OnboardingModal } from "@/components/pricing/OnboardingModal";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { translations } from "@/data/translations";
 import type { ServicePlan } from "@/types/config";
+
+const OnboardingModal = dynamic(
+  () =>
+    import("@/components/pricing/OnboardingModal").then(
+      (mod) => mod.OnboardingModal,
+    ),
+  { ssr: false },
+);
 
 export interface PricingSectionProps {
   plans: readonly ServicePlan[];
@@ -23,8 +30,8 @@ function formatInr(amount: number): string {
 
 /** Factual research plan cards paired with an anchored `#onboarding` trigger section. */
 export function PricingSection({ plans, isDemoMode }: PricingSectionProps) {
-  const { lang } = useLanguage();
-  const p = translations[lang].pricing;
+  const { t } = useLanguage();
+  const p = t.pricing;
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPlanId, setSelectedPlanId] = useState<string>(
@@ -51,7 +58,7 @@ export function PricingSection({ plans, isDemoMode }: PricingSectionProps) {
         {plans.map((plan, index) => (
           <ScrollReveal key={plan.id} delayMs={index * 90} className="flex">
             <article
-              className={`paper-elevation print-avoid-break flex w-full flex-col justify-between rounded-lg border border-slate-300 border-t-2 bg-white p-6 transition-[border-color,box-shadow] duration-200 ease-out hover:border-slate-400 hover:shadow-md sm:p-8 print:shadow-none ${
+              className={`paper-elevation print-avoid-break flex w-full flex-col justify-between rounded-b-lg border border-slate-300 border-t-2 bg-white p-6 transition-[border-color,box-shadow] duration-200 ease-out hover:border-slate-400 hover:shadow-md sm:p-8 print:shadow-none ${
                 plan.billingCycle === "Annual"
                   ? "border-t-[#B58D3D] print:border-t-slate-900"
                   : "border-t-[#0F2942] print:border-t-slate-900"
@@ -133,7 +140,7 @@ export function PricingSection({ plans, isDemoMode }: PricingSectionProps) {
       {/* Anchored Onboarding Entry Point (target for Footer /pricing#onboarding) */}
       <div
         id="onboarding"
-        className="paper-elevation print-avoid-break mt-8 scroll-mt-24 rounded-lg border border-slate-300 border-l-4 border-l-[#0F2942] bg-[#FAF9F6] p-6 print:border-l-slate-900 print:bg-white print:shadow-none"
+        className="paper-elevation print-avoid-break mt-8 scroll-mt-24 rounded-r-lg border border-slate-300 border-l-4 border-l-[#0F2942] bg-[#FAF9F6] p-6 print:border-l-slate-900 print:bg-white print:shadow-none"
       >
         <ScrollReveal
           delayMs={60}
@@ -159,14 +166,16 @@ export function PricingSection({ plans, isDemoMode }: PricingSectionProps) {
         </ScrollReveal>
       </div>
 
-      <OnboardingModal
-        isOpen={isModalOpen}
-        onClose={closeOnboarding}
-        initialPlanId={selectedPlanId}
-        plans={plans}
-        isDemoMode={isDemoMode}
-        triggerRef={triggerRef}
-      />
+      {isModalOpen ? (
+        <OnboardingModal
+          isOpen={isModalOpen}
+          onClose={closeOnboarding}
+          initialPlanId={selectedPlanId}
+          plans={plans}
+          isDemoMode={isDemoMode}
+          triggerRef={triggerRef}
+        />
+      ) : null}
     </>
   );
 }

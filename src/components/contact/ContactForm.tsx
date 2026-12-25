@@ -4,7 +4,6 @@ import type { FormEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { StatusBadge } from "@/components/ui/StatusBadge";
-import { translations } from "@/data/translations";
 
 export interface ContactFormProps {
   isDemoMode: boolean;
@@ -67,8 +66,8 @@ export function ContactForm({
   officialEmail,
   officialPhone,
 }: ContactFormProps) {
-  const { lang } = useLanguage();
-  const f = translations[lang].contact.form;
+  const { lang, t } = useLanguage();
+  const f = t.contact.form;
 
   const fullNameInputRef = useRef<HTMLInputElement>(null);
   const errorSummaryRef = useRef<HTMLDivElement>(null);
@@ -216,7 +215,7 @@ export function ContactForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="paper-elevation no-print space-y-5 rounded-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-white p-6 sm:p-7"
+      className="paper-elevation no-print space-y-5 rounded-b-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-white p-6 sm:p-7"
     >
       {errorEntries.length > 0 ? (
         <div

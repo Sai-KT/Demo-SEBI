@@ -7,7 +7,6 @@ import type {
   ResearchBrief,
   ResearchBriefCategory,
 } from "@/data/researchBriefs";
-import { translations } from "@/data/translations";
 
 export interface ResearchBriefsIndexProps {
   briefs: readonly ResearchBrief[];
@@ -24,8 +23,8 @@ const FILTER_OPTIONS: readonly FilterOption[] = [
 
 /** Filterable institutional archive of public educational research & methodology briefs. */
 export function ResearchBriefsIndex({ briefs }: ResearchBriefsIndexProps) {
-  const { lang } = useLanguage();
-  const r = translations[lang].research;
+  const { lang, t } = useLanguage();
+  const r = t.research;
 
   const [selectedCategory, setSelectedCategory] =
     useState<FilterOption>("All Briefs");
@@ -60,7 +59,7 @@ export function ResearchBriefsIndex({ briefs }: ResearchBriefsIndexProps) {
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => setSelectedCategory(option)}
-                className={`inline-flex min-h-[44px] items-center rounded-md border px-3.5 py-2 text-xs font-medium transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm ${
+                className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-md border px-3.5 py-2 text-xs font-medium transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm ${
                   isSelected
                     ? "border-[#0F2942] bg-[#0F2942] text-white hover:bg-[#163A5C]"
                     : "border-border-strong bg-white text-[#0F2942] hover:bg-slate-50"
@@ -92,7 +91,7 @@ export function ResearchBriefsIndex({ briefs }: ResearchBriefsIndexProps) {
           {filteredBriefs.map((brief) => (
             <article
               key={brief.slug}
-              className="paper-elevation print-avoid-break group flex flex-col justify-between overflow-hidden rounded-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-white transition-[border-color,box-shadow] duration-200 ease-out hover:border-slate-400 hover:shadow-md print:border-t-slate-900 print:shadow-none"
+              className="paper-elevation print-avoid-break group flex flex-col justify-between overflow-hidden rounded-b-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-white transition-[border-color,box-shadow] duration-200 ease-out hover:border-slate-400 hover:shadow-md print:border-t-slate-900 print:shadow-none"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-[#FAF9F6] px-6 py-3.5 print:bg-white">
