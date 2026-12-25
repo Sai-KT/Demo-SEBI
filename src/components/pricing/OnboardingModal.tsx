@@ -48,10 +48,10 @@ const FOCUSABLE_SELECTOR = [
 ].join(", ");
 
 const INPUT_BASE_CLASS =
-  "mt-1.5 block min-h-[44px] w-full rounded-md border border-border-strong bg-white px-3.5 py-2.5 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
+  "mt-1.5 block min-h-[44px] w-full rounded-md border border-border-strong bg-white px-3.5 py-2.5 text-sm text-slate-900 transition-colors duration-150 ease-out hover:border-[#0F2942] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
 
 const SELECT_CLASS =
-  "block min-h-[44px] w-full appearance-none rounded-md border border-border-strong bg-white py-2.5 pr-10 pl-3.5 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
+  "block min-h-[44px] w-full cursor-pointer appearance-none rounded-md border border-border-strong bg-white py-2.5 pr-10 pl-3.5 text-sm text-slate-900 transition-colors duration-150 ease-out hover:border-[#0F2942] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
 
 const CHECKBOX_CLASS =
   "relative z-10 mt-1 h-5 w-5 shrink-0 cursor-pointer rounded border border-border-strong accent-[#0F2942] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
@@ -72,7 +72,7 @@ function SelectChevron() {
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.75}
+      strokeWidth={1.5}
       className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-slate-700"
     >
       <path strokeLinecap="round" strokeLinejoin="round" d="m4 6 4 4 4-4" />
@@ -269,7 +269,7 @@ function OnboardingModalContent({
 
   return (
     <div
-      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-[2px]"
+      className="no-print fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -282,7 +282,7 @@ function OnboardingModalContent({
         aria-modal="true"
         aria-labelledby="onboarding-modal-title"
         aria-describedby="onboarding-modal-desc"
-        className="flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-lg border border-slate-300 bg-white shadow-xl"
+        className="paper-elevation-lg flex max-h-[92dvh] w-full max-w-xl flex-col overflow-hidden rounded-lg border border-slate-300 bg-white"
       >
         <div className="flex shrink-0 items-start justify-between gap-4 border-b-2 border-[#B58D3D] bg-[#0F2942] px-6 py-4 text-white sm:px-8 sm:py-5">
           <div className="min-w-0">
@@ -305,14 +305,14 @@ function OnboardingModalContent({
             type="button"
             onClick={onClose}
             aria-label={m.closeAria}
-            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md border border-white/50 bg-transparent text-white transition-colors duration-150 ease-out hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2942] focus-visible:outline-none"
+            className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-md border border-white/50 bg-transparent text-white transition-colors duration-150 ease-out hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0F2942] focus-visible:outline-none"
           >
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth={1.75}
+              strokeWidth={1.5}
               className="h-5 w-5"
             >
               <path

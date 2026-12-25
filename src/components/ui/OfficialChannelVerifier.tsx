@@ -384,7 +384,7 @@ export function OfficialChannelVerifier({
   const describedByIds = errorMessage ? `${hintId} ${errorId}` : hintId;
 
   return (
-    <div className="paper-elevation print-avoid-break overflow-hidden rounded-lg border border-slate-200 border-t-2 border-t-[#0F2942] bg-white print:border-slate-300 print:border-t-slate-900">
+    <div className="paper-elevation print-avoid-break overflow-hidden rounded-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-white print:border-t-slate-900 print:shadow-none">
       <div className="px-5 py-6 sm:px-8 sm:py-7">
         <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-slate-600 uppercase">
           <span
@@ -432,12 +432,12 @@ export function OfficialChannelVerifier({
               }}
               aria-invalid={Boolean(errorMessage)}
               aria-describedby={describedByIds}
-              className="block min-h-[44px] w-full flex-1 rounded-md border border-border-strong bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="block min-h-[44px] w-full flex-1 rounded-md border border-border-strong bg-white px-3.5 py-2.5 text-sm text-slate-900 transition-colors duration-150 ease-out placeholder:text-slate-500 hover:border-[#0F2942] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
             />
             <div className="flex shrink-0 items-center gap-2.5">
               <button
                 type="submit"
-                className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-medium whitespace-nowrap text-white transition-colors duration-150 ease-out hover:bg-[#163A5C] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none sm:flex-initial"
+                className="inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-medium whitespace-nowrap text-white shadow-xs transition-[color,background-color,box-shadow] duration-150 ease-out hover:bg-[#163A5C] hover:shadow-sm focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none sm:flex-initial"
               >
                 {v.verifyBtn}
               </button>
@@ -445,7 +445,7 @@ export function OfficialChannelVerifier({
                 <button
                   type="button"
                   onClick={handleClear}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors duration-150 ease-out hover:border-[#0F2942] hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   {v.clearBtn}
                 </button>
@@ -469,7 +469,7 @@ export function OfficialChannelVerifier({
 
           {clientConfig.isDemoMode ? (
             <div className="mt-4 flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[11px] tracking-[0.1em] text-slate-600 uppercase">
+              <span className="mr-1 font-mono text-[11px] tracking-[0.1em] text-slate-600 uppercase">
                 {v.quickTestLabel}
               </span>
               {demoQuickTests.map((chip) => (
@@ -477,7 +477,7 @@ export function OfficialChannelVerifier({
                   key={chip.value}
                   type="button"
                   onClick={() => handleQuickTest(chip.value)}
-                  className="inline-flex min-h-[44px] items-center rounded-md border border-slate-300 bg-[#FAF9F6] px-3 py-2 text-xs font-medium text-slate-800 transition-colors duration-150 ease-out hover:border-slate-400 hover:bg-white focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center rounded-md border border-slate-300 bg-[#FAF9F6] px-3 py-2 text-xs font-medium text-slate-800 transition-colors duration-150 ease-out hover:border-[#0F2942] hover:bg-white focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   {chip.label}
                 </button>
@@ -491,6 +491,21 @@ export function OfficialChannelVerifier({
           {result?.status === "verified" && result.match ? (
             <div className="mt-5 rounded-md border border-emerald-200 border-l-4 border-l-[#065F46] bg-[#ECFDF5] p-4 sm:p-5">
               <div className="flex flex-wrap items-center gap-2.5">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.5}
+                  className="h-5 w-5 shrink-0 text-[#065F46]"
+                >
+                  <circle cx="10" cy="10" r="7.5" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="m6.75 10.25 2.25 2.25 4.25-4.5"
+                  />
+                </svg>
                 <StatusBadge variant="verified">
                   {v.verifiedBadge}
                 </StatusBadge>
@@ -502,7 +517,7 @@ export function OfficialChannelVerifier({
                 </span>
               </div>
 
-              <dl className="mt-3 grid grid-cols-1 gap-2 text-sm text-slate-900 sm:grid-cols-2">
+              <dl className="mt-3.5 grid grid-cols-1 gap-3 border-t border-emerald-200 pt-3.5 text-sm text-slate-900 sm:grid-cols-2">
                 <div className="min-w-0">
                   <dt className="font-mono text-[11px] tracking-[0.1em] text-slate-700 uppercase">
                     {v.canonicalLabel}
@@ -528,9 +543,9 @@ export function OfficialChannelVerifier({
                 </p>
               ) : null}
 
-              <p className="mt-3 text-sm leading-6 text-slate-800">
+              <p className="mt-3 border-t border-emerald-200 pt-3 text-sm leading-6 text-slate-800">
                 {v.crossCheckPrefix}
-                <span className="font-mono break-all font-medium">
+                <span className="font-mono font-medium break-all">
                   {clientConfig.payments.validUpiId}
                 </span>
                 {v.crossCheckMiddle}
@@ -552,6 +567,25 @@ export function OfficialChannelVerifier({
           {result?.status === "unrecognized" ? (
             <div className="mt-5 rounded-md border border-red-200 border-l-4 border-l-red-700 bg-red-50 p-4 sm:p-5">
               <div className="flex flex-wrap items-center gap-2.5">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.5}
+                  className="h-5 w-5 shrink-0 text-red-800"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M10 3.25 2.75 16h14.5L10 3.25Z"
+                  />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M10 8.25v3.5M10 14h.01"
+                  />
+                </svg>
                 <StatusBadge variant="alert">
                   {v.unrecognizedBadge}
                 </StatusBadge>
@@ -568,7 +602,7 @@ export function OfficialChannelVerifier({
                 {messagingPolicyNote}
               </p>
 
-              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-red-200 pt-3">
                 <a
                   href={clientConfig.regulatoryLinks.sebiCheck}
                   target="_blank"

@@ -51,10 +51,10 @@ export function PricingSection({ plans, isDemoMode }: PricingSectionProps) {
         {plans.map((plan, index) => (
           <ScrollReveal key={plan.id} delayMs={index * 90} className="flex">
             <article
-              className={`print-avoid-break flex w-full flex-col justify-between rounded-lg border border-slate-200 bg-white p-6 transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md sm:p-8 print:hover:translate-y-0 print:hover:shadow-none ${
+              className={`paper-elevation print-avoid-break flex w-full flex-col justify-between rounded-lg border border-slate-300 border-t-2 bg-white p-6 transition-[border-color,box-shadow] duration-200 ease-out hover:border-slate-400 hover:shadow-md sm:p-8 print:shadow-none ${
                 plan.billingCycle === "Annual"
-                  ? "border-t-2 border-t-[#B58D3D] print:border-t-slate-900"
-                  : ""
+                  ? "border-t-[#B58D3D] print:border-t-slate-900"
+                  : "border-t-[#0F2942] print:border-t-slate-900"
               }`}
             >
               <div>
@@ -98,13 +98,13 @@ export function PricingSection({ plans, isDemoMode }: PricingSectionProps) {
                   <span lang="en">{plan.deliveryMode}</span>
                 </p>
 
-                <div className="mt-5">
-                  <p className="text-xs font-semibold tracking-wide text-slate-600 uppercase">
+                <div className="mt-5 border-t border-slate-200 pt-5">
+                  <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-slate-600 uppercase">
                     {p.deliverablesHeading}
                   </p>
                   <ul
                     lang="en"
-                    className="mt-2.5 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700 marker:text-slate-500"
+                    className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700 marker:text-slate-500"
                   >
                     {plan.deliverables.map((item) => (
                       <li key={item}>{item}</li>
@@ -120,7 +120,7 @@ export function PricingSection({ plans, isDemoMode }: PricingSectionProps) {
                   onClick={(event) =>
                     openOnboarding(plan.id, event.currentTarget)
                   }
-                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 ease-out hover:bg-[#163A5C] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                  className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-medium text-white shadow-xs transition-[color,background-color,box-shadow] duration-150 ease-out hover:bg-[#163A5C] hover:shadow-sm focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   {p.requestOnboarding}
                 </button>
@@ -133,7 +133,7 @@ export function PricingSection({ plans, isDemoMode }: PricingSectionProps) {
       {/* Anchored Onboarding Entry Point (target for Footer /pricing#onboarding) */}
       <div
         id="onboarding"
-        className="print-avoid-break mt-8 scroll-mt-24 rounded-lg border border-slate-200 bg-[#FAF9F6] p-6 print:bg-white"
+        className="paper-elevation print-avoid-break mt-8 scroll-mt-24 rounded-lg border border-slate-300 border-l-4 border-l-[#0F2942] bg-[#FAF9F6] p-6 print:border-l-slate-900 print:bg-white print:shadow-none"
       >
         <ScrollReveal
           delayMs={60}
@@ -152,7 +152,7 @@ export function PricingSection({ plans, isDemoMode }: PricingSectionProps) {
             onClick={(event) =>
               openOnboarding(plans[0]?.id ?? "", event.currentTarget)
             }
-            className="no-print mt-4 inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-900 transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none sm:mt-0"
+            className="no-print mt-4 inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center rounded-md border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-900 transition-colors duration-150 ease-out hover:border-slate-400 hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none sm:mt-0"
           >
             {p.openOnboardingForm}
           </button>

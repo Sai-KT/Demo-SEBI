@@ -71,7 +71,7 @@ async function ResearchBriefContent({
               viewBox="0 0 16 16"
               fill="none"
               stroke="currentColor"
-              strokeWidth={1.6}
+              strokeWidth={1.5}
               className="h-4 w-4 shrink-0"
             >
               <path
@@ -99,7 +99,7 @@ async function ResearchBriefContent({
       <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         {/* 4-Item Hairline Metadata Strip */}
         <ScrollReveal>
-          <dl className="print-avoid-break grid grid-cols-1 divide-y divide-slate-200 rounded-lg border border-slate-200 bg-[#FAF9F6] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 print:bg-white">
+          <dl className="paper-elevation print-avoid-break grid grid-cols-1 divide-y divide-slate-200 rounded-lg border border-slate-300 bg-[#FAF9F6] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 print:bg-white print:shadow-none">
             <div className="border-b border-slate-200 px-4 py-3.5 sm:border-r lg:border-b-0">
               <dt className="font-mono text-[11px] tracking-[0.12em] text-slate-600 uppercase">
                 <T en="Document Code" hi="दस्तावेज़ कोड" />
@@ -144,7 +144,7 @@ async function ResearchBriefContent({
           <ScrollReveal delayMs={60}>
             <section
               aria-labelledby="key-takeaways-heading"
-              className="print-avoid-break rounded-lg border border-slate-200 border-l-4 border-l-[#0F2942] bg-[#FAF9F6] p-6 print:border-l-slate-900 print:bg-white"
+              className="print-avoid-break rounded-r-lg border border-slate-300 border-l-4 border-l-[#0F2942] bg-[#FAF9F6] p-6 print:border-l-slate-900 print:bg-white"
             >
               <h2
                 id="key-takeaways-heading"
@@ -198,7 +198,7 @@ async function ResearchBriefContent({
                               viewBox="0 0 16 16"
                               fill="none"
                               stroke="currentColor"
-                              strokeWidth={1.6}
+                              strokeWidth={1.5}
                               className="mt-1 h-4 w-4 shrink-0 text-[#0F2942] print:text-slate-900"
                             >
                               <path
@@ -222,7 +222,7 @@ async function ResearchBriefContent({
           <ScrollReveal>
             <section
               aria-labelledby="brief-disclosure-heading"
-              className="print-avoid-break rounded-lg border border-slate-300 bg-slate-50 p-6 print:bg-white"
+              className="print-avoid-break rounded-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-slate-50 p-6 print:border-t-slate-900 print:bg-white"
             >
               <h2
                 id="brief-disclosure-heading"
@@ -264,7 +264,7 @@ async function ResearchBriefContent({
             {previousBrief ? (
               <Link
                 href={`/research/${previousBrief.slug}`}
-                className="flex min-h-[44px] min-w-0 flex-1 flex-col justify-center rounded-lg border border-slate-200 bg-white px-5 py-4 text-left transition-colors duration-150 ease-out hover:border-slate-300 hover:bg-[#FAF9F6] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                className="flex min-h-[44px] min-w-0 flex-1 flex-col justify-center rounded-lg border border-slate-300 bg-white px-5 py-4 text-left transition-colors duration-150 ease-out hover:border-[#0F2942] hover:bg-[#FAF9F6] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 <span className="font-mono text-[11px] tracking-[0.12em] text-slate-600 uppercase">
                   ← Previous Brief ({previousBrief.code})
@@ -280,7 +280,7 @@ async function ResearchBriefContent({
             {nextBrief ? (
               <Link
                 href={`/research/${nextBrief.slug}`}
-                className="flex min-h-[44px] min-w-0 flex-1 flex-col justify-center rounded-lg border border-slate-200 bg-white px-5 py-4 text-left transition-colors duration-150 ease-out hover:border-slate-300 hover:bg-[#FAF9F6] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-right"
+                className="flex min-h-[44px] min-w-0 flex-1 flex-col justify-center rounded-lg border border-slate-300 bg-white px-5 py-4 text-left transition-colors duration-150 ease-out hover:border-[#0F2942] hover:bg-[#FAF9F6] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-right"
               >
                 <span className="font-mono text-[11px] tracking-[0.12em] text-slate-600 uppercase">
                   Next Brief ({nextBrief.code}) →

@@ -282,8 +282,12 @@ export default function ContactPage() {
               delayMs={0}
               className="print-avoid-break min-w-0 lg:pr-8"
             >
-              <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#0F2942] tabular-nums uppercase print:text-slate-900">
-                01
+              <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#0F2942] tabular-nums uppercase print:text-slate-900">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58D3D] print:bg-slate-500"
+                />
+                <span>01</span>
               </p>
               <h3 className="mt-2 font-serif text-xl font-semibold text-slate-900">
                 Client Support / Customer Care
@@ -339,8 +343,12 @@ export default function ContactPage() {
               delayMs={120}
               className="print-avoid-break min-w-0 border-t border-slate-200 pt-8 lg:border-t-0 lg:border-l lg:border-slate-200 lg:px-8 lg:pt-0"
             >
-              <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#0F2942] tabular-nums uppercase print:text-slate-900">
-                02
+              <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#0F2942] tabular-nums uppercase print:text-slate-900">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58D3D] print:bg-slate-500"
+                />
+                <span>02</span>
               </p>
               <h3 className="mt-2 font-serif text-xl font-semibold text-slate-900">
                 Compliance &amp; Principal Officer
@@ -482,8 +490,12 @@ export default function ContactPage() {
               delayMs={240}
               className="print-avoid-break min-w-0 border-t border-slate-200 pt-8 lg:border-t-0 lg:border-l lg:border-slate-200 lg:pt-0 lg:pl-8"
             >
-              <p className="font-mono text-xs font-semibold tracking-[0.14em] text-[#0F2942] tabular-nums uppercase print:text-slate-900">
-                03
+              <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#0F2942] tabular-nums uppercase print:text-slate-900">
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B58D3D] print:bg-slate-500"
+                />
+                <span>03</span>
               </p>
               <h3 className="mt-2 font-serif text-xl font-semibold text-slate-900">
                 Accessibility Nodal Officer
