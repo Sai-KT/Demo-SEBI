@@ -63,10 +63,7 @@ export function HeroSection() {
               <p className="pl-[34px] text-slate-600">{h.roleLabel}</p>
             </div>
 
-            <h1
-              className="editorial-fade-up mt-6 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-[3.15rem] lg:leading-[1.09]"
-              style={{ "--enter-delay": "180ms" } as CSSProperties}
-            >
+            <h1 className="mt-6 font-serif text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-[3.15rem] lg:leading-[1.09]">
               {h.h1Prefix}
               <em className="font-serif font-semibold italic">{h.h1Em}</em>
               {h.h1Suffix}
@@ -136,8 +133,8 @@ export function HeroSection() {
                 ) : null}
               </div>
 
-              <dl className="divide-y divide-slate-200">
-                <div className="px-5 py-3 sm:px-6">
+              <dl className="grid grid-cols-1 sm:grid-cols-12">
+                <div className="px-5 py-3 sm:col-span-12 sm:px-6">
                   <dt className="font-mono text-[11px] font-medium tracking-[0.1em] text-slate-600 uppercase">
                     {h.principalAnalyst}
                   </dt>
@@ -157,7 +154,7 @@ export function HeroSection() {
                   </dd>
                 </div>
 
-                <div className="px-5 py-2.5 sm:px-6">
+                <div className="border-t border-slate-200 px-5 py-2.5 sm:col-span-12 sm:px-6">
                   <dt className="font-mono text-[11px] font-medium tracking-[0.1em] text-slate-600 uppercase">
                     {h.registeredName}
                   </dt>
@@ -169,7 +166,7 @@ export function HeroSection() {
                   </dd>
                 </div>
 
-                <div className="px-5 py-2.5 sm:px-6">
+                <div className="border-t border-slate-200 px-5 py-2.5 sm:col-span-12 sm:px-6">
                   <dt className="font-mono text-[11px] font-medium tracking-[0.1em] text-slate-600 uppercase">
                     {h.tradeName}
                   </dt>
@@ -182,7 +179,7 @@ export function HeroSection() {
                 </div>
 
                 {/* Highlighted Registration Number Field */}
-                <div className="bg-white px-5 py-2.5 sm:px-6">
+                <div className="border-t border-slate-200 bg-white px-5 py-2.5 sm:col-span-12 sm:px-6">
                   <dt className="font-mono text-[11px] font-semibold tracking-[0.1em] text-slate-600 uppercase">
                     {h.sebiRegNo}
                   </dt>
@@ -199,34 +196,33 @@ export function HeroSection() {
                   </dd>
                 </div>
 
-                <div className="grid grid-cols-1 divide-y divide-slate-200 px-5 sm:grid-cols-12 sm:divide-x sm:divide-y-0 sm:px-6">
-                  <div className="py-2.5 sm:col-span-5 sm:pr-4">
-                    <dt className="font-mono text-[11px] font-medium tracking-[0.1em] text-slate-600 uppercase">
-                      {h.registrationType}
-                    </dt>
-                    <dd className="mt-0.5 text-sm leading-5 font-medium text-slate-900">
-                      <span lang="en">{brand.registrationType}</span>
-                      {brand.isPartTimeRA ? (
-                        <span className="block text-xs font-normal text-slate-600">
-                          {h.partTimeRa}
-                        </span>
-                      ) : null}
-                    </dd>
-                  </div>
-                  <div className="py-2.5 sm:col-span-7 sm:pl-4">
-                    <dt className="font-mono text-[11px] font-medium tracking-[0.1em] text-slate-600 uppercase">
-                      {h.validity}
-                    </dt>
-                    <dd
-                      lang="en"
-                      className="mt-0.5 text-xs leading-5 text-slate-800"
-                    >
-                      {brand.registrationValidity}
-                    </dd>
-                  </div>
+                <div className="border-t border-slate-200 px-5 py-2.5 sm:col-span-5 sm:pr-4 sm:pl-6">
+                  <dt className="font-mono text-[11px] font-medium tracking-[0.1em] text-slate-600 uppercase">
+                    {h.registrationType}
+                  </dt>
+                  <dd className="mt-0.5 text-sm leading-5 font-medium text-slate-900">
+                    <span lang="en">{brand.registrationType}</span>
+                    {brand.isPartTimeRA ? (
+                      <span className="block text-xs font-normal text-slate-600">
+                        {h.partTimeRa}
+                      </span>
+                    ) : null}
+                  </dd>
                 </div>
 
-                <div className="px-5 py-2.5 sm:px-6">
+                <div className="border-t border-slate-200 px-5 py-2.5 sm:col-span-7 sm:border-l sm:pr-6 sm:pl-4">
+                  <dt className="font-mono text-[11px] font-medium tracking-[0.1em] text-slate-600 uppercase">
+                    {h.validity}
+                  </dt>
+                  <dd
+                    lang="en"
+                    className="mt-0.5 text-xs leading-5 text-slate-800"
+                  >
+                    {brand.registrationValidity}
+                  </dd>
+                </div>
+
+                <div className="border-t border-slate-200 px-5 py-2.5 sm:col-span-12 sm:px-6">
                   <dt className="font-mono text-[11px] font-medium tracking-[0.1em] text-slate-600 uppercase">
                     {h.bseEnlistment}
                   </dt>

@@ -43,6 +43,7 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
   weight: ["400", "500", "600", "700"],
   variable: "--font-devanagari",
   display: "swap",
+  preload: false,
 });
 
 // Fail loudly at build or startup if statutory config invariants are violated.
