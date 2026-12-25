@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { useState } from "react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -76,6 +77,11 @@ export function FeeAndRefundCalculator({
     feeCapInrPerYear > 0 ? (annualizedBaseFee / feeCapInrPerYear) * 100 : 0;
   const capPercentLabel = capPercent.toFixed(1);
   const clampedBarWidth = Math.min(100, Math.max(0, capPercent));
+  const sliderProgressPercent = (
+    totalDays > 0
+      ? Math.min(100, Math.max(0, (clampedDaysUsed / totalDays) * 100))
+      : 0
+  ).toFixed(1);
   const isWithinCap = annualizedBaseFee <= feeCapInrPerYear;
 
   const refundAmount = Math.round(baseFee * (unexpiredDays / totalDays));
@@ -93,7 +99,7 @@ export function FeeAndRefundCalculator({
   }
 
   return (
-    <div className="paper-elevation print-avoid-break overflow-hidden rounded-lg border border-slate-200 border-t-2 border-t-[#0F2942] bg-white print:border-slate-300 print:border-t-slate-900">
+    <div className="paper-elevation print-avoid-break overflow-hidden rounded-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-white print:border-t-slate-900">
       {/* Interactive Top Control Strip (screen-only) */}
       <div className="no-print space-y-6 border-b border-slate-200 bg-[#FAF9F6] px-5 py-6 sm:px-8">
         <fieldset>
@@ -114,13 +120,13 @@ export function FeeAndRefundCalculator({
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => handleSelectPlan(plan)}
-                  className={`flex min-h-[44px] flex-wrap items-center justify-between gap-2 rounded-md border px-4 py-2.5 text-left text-sm transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
+                  className={`flex min-h-[44px] cursor-pointer flex-wrap items-center justify-between gap-2 rounded-md border px-4 py-3 text-left text-sm transition-[color,background-color,border-color,box-shadow] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
                     isSelected
-                      ? "border-[#0F2942] bg-[#0F2942] text-white hover:bg-[#163A5C]"
-                      : "border-border-strong bg-white text-[#0F2942] hover:bg-slate-50"
+                      ? "border-[#0F2942] bg-[#0F2942] text-white shadow-xs hover:bg-[#163A5C]"
+                      : "border-border-strong bg-white text-[#0F2942] hover:border-[#0F2942] hover:bg-slate-50"
                   }`}
                 >
-                  <span lang="en" className="font-medium">
+                  <span lang="en" className="font-semibold">
                     {plan.name}
                   </span>
                   <span
@@ -145,12 +151,12 @@ export function FeeAndRefundCalculator({
             >
               {c.terminationLabel}
             </label>
-            <p className="font-mono text-sm font-semibold text-[#0F2942] tabular-nums">
+            <p className="rounded border border-slate-200 bg-white px-2.5 py-0.5 font-mono text-xs font-semibold text-[#0F2942] tabular-nums sm:text-sm">
               {c.dayWord} {clampedDaysUsed} {c.ofWord} {totalDays}
             </p>
           </div>
 
-          <div className="mt-2 flex min-h-[44px] items-center">
+          <div className="mt-2 flex items-center">
             <input
               id="refund-days-slider"
               type="range"
@@ -160,19 +166,24 @@ export function FeeAndRefundCalculator({
               value={clampedDaysUsed}
               onChange={(event) => setDaysUsed(Number(event.target.value))}
               aria-valuetext={`${clampedDaysUsed} / ${totalDays} (${unexpiredDays})`}
-              className="h-2 w-full cursor-pointer rounded-lg border border-border-strong bg-slate-200 accent-[#0F2942] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+              style={
+                {
+                  "--slider-progress": `${sliderProgressPercent}%`,
+                } as CSSProperties
+              }
+              className="wealth-range-slider"
             />
           </div>
 
-          <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 tabular-nums">
+          <div className="mt-0.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-600 tabular-nums">
             <span>{c.presetDay0}</span>
             <span>
               {c.dayWord} {totalDays}
             </span>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="font-mono text-[11px] tracking-[0.1em] text-slate-600 uppercase">
+          <div className="mt-3.5 flex flex-wrap items-center gap-2">
+            <span className="mr-1 font-mono text-[11px] tracking-[0.1em] text-slate-600 uppercase">
               {c.presetsLabel}
             </span>
             {presets.map((preset) => {
@@ -183,10 +194,10 @@ export function FeeAndRefundCalculator({
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setDaysUsed(preset.days)}
-                  className={`inline-flex min-h-[44px] items-center rounded-md border px-3.5 py-2 text-xs font-medium transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
+                  className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-md border px-3.5 py-2 text-xs font-medium transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
                     isActive
                       ? "border-[#0F2942] bg-[#0F2942] text-white hover:bg-[#163A5C]"
-                      : "border-border-strong bg-white text-[#0F2942] hover:bg-slate-50"
+                      : "border-border-strong bg-white text-[#0F2942] hover:border-[#0F2942] hover:bg-slate-50"
                   }`}
                 >
                   {preset.label}
@@ -200,39 +211,41 @@ export function FeeAndRefundCalculator({
       {/* Two-Column Swiss Ledger Output (screen-only interactive result) */}
       <div className="no-print grid grid-cols-1 divide-y divide-slate-200 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
         {/* Left Column: Upfront Fee & Statutory Cap Check */}
-        <div className="p-5 sm:p-8">
-          <h3 className="font-serif text-xl font-semibold tracking-tight text-slate-900">
-            {c.leftHeading}
-          </h3>
+        <div className="flex flex-col justify-between p-5 sm:p-8">
+          <div>
+            <h3 className="font-serif text-xl font-semibold tracking-tight text-slate-900">
+              {c.leftHeading}
+            </h3>
 
-          <dl className="mt-5 divide-y divide-slate-200 border-t border-slate-200 text-sm">
-            <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="text-slate-700">
-                {c.baseFeeLabel} ({p.cadenceLabel[activePlan.billingCycle]})
-              </dt>
-              <dd className="font-mono font-medium text-slate-900 tabular-nums">
-                {formatInr(baseFee)}
-              </dd>
-            </div>
+            <dl className="mt-5 divide-y divide-slate-200 border-t border-slate-200 text-sm">
+              <div className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="text-slate-700">
+                  {c.baseFeeLabel} ({p.cadenceLabel[activePlan.billingCycle]})
+                </dt>
+                <dd className="font-mono font-medium text-slate-900 tabular-nums">
+                  {formatInr(baseFee)}
+                </dd>
+              </div>
 
-            <div className="flex items-baseline justify-between gap-4 py-3">
-              <dt className="text-slate-700">{c.gstLabel}</dt>
-              <dd className="font-mono font-medium text-slate-900 tabular-nums">
-                {formatInr(gstAmount)}
-              </dd>
-            </div>
+              <div className="flex items-baseline justify-between gap-4 py-3">
+                <dt className="text-slate-700">{c.gstLabel}</dt>
+                <dd className="font-mono font-medium text-slate-900 tabular-nums">
+                  {formatInr(gstAmount)}
+                </dd>
+              </div>
+            </dl>
 
-            <div className="flex flex-wrap items-baseline justify-between gap-4 py-4">
-              <dt className="font-medium text-slate-900">
+            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-3 rounded-md border border-slate-200 border-t-2 border-t-[#0F2942] bg-[#FAF9F6] px-4 py-3.5">
+              <p className="text-sm font-semibold text-slate-900">
                 {c.totalPayableLabel}
-              </dt>
-              <dd className="font-serif text-2xl font-semibold text-[#0F2942] tabular-nums">
+              </p>
+              <p className="font-serif text-3xl font-semibold tracking-tight text-[#0F2942] tabular-nums sm:text-[2rem]">
                 {formatInr(totalPayable)}
-              </dd>
+              </p>
             </div>
-          </dl>
+          </div>
 
-          <div className="mt-4 rounded-md border border-slate-200 bg-[#FAF9F6] p-4">
+          <div className="mt-5 rounded-md border border-slate-200 bg-[#FAF9F6] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-[11px] font-semibold tracking-[0.12em] text-slate-700 uppercase">
                 {c.capVerificationTitle}
@@ -268,7 +281,7 @@ export function FeeAndRefundCalculator({
               className="mt-3 h-2 w-full overflow-hidden rounded-full bg-slate-200"
             >
               <div
-                className={`h-full rounded-full ${
+                className={`h-full rounded-full transition-[width] duration-200 ease-out motion-reduce:transition-none ${
                   isWithinCap ? "bg-[#0F2942]" : "bg-red-700"
                 }`}
                 style={{ width: `${clampedBarWidth}%` }}
@@ -302,14 +315,16 @@ export function FeeAndRefundCalculator({
                   </span>
                 </dd>
               </div>
-
-              <div className="flex flex-wrap items-baseline justify-between gap-4 py-4">
-                <dt className="font-medium text-slate-900">{c.refundLabel}</dt>
-                <dd className="font-serif text-3xl font-semibold text-[#0F2942] tabular-nums">
-                  {formatInr(refundAmount)}
-                </dd>
-              </div>
             </dl>
+
+            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-3 rounded-md border border-slate-200 border-t-2 border-t-[#0F2942] bg-[#FAF9F6] px-4 py-3.5">
+              <p className="text-sm font-semibold text-slate-900">
+                {c.refundLabel}
+              </p>
+              <p className="font-serif text-3xl font-semibold tracking-tight text-[#0F2942] tabular-nums sm:text-[2rem]">
+                {formatInr(refundAmount)}
+              </p>
+            </div>
           </div>
 
           <p className="mt-5 border-t border-slate-200 pt-4 text-xs leading-5 text-slate-600">

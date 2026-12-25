@@ -123,11 +123,11 @@ export function Navbar() {
       ref={headerRef}
       className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm transition-shadow duration-200 ease-out print:shadow-none"
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8 lg:py-2.5">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:gap-6 lg:px-8 lg:py-2.5">
         <Link
           href="/"
           onClick={() => setIsDrawerOpen(false)}
-          className="group min-w-0 rounded-md focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 focus-visible:outline-none"
+          className="group min-w-0 cursor-pointer rounded-md focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           <BrandLogo surface="light" showRegNo={true} size="header" />
         </Link>
@@ -143,7 +143,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`inline-flex min-h-[44px] items-center border-b-2 px-0.5 text-sm whitespace-nowrap transition-colors duration-150 ease-out focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 focus-visible:outline-none ${
+                className={`inline-flex min-h-[44px] cursor-pointer items-center border-b-2 px-0.5 text-sm whitespace-nowrap transition-colors duration-150 ease-out focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 focus-visible:outline-none ${
                   active
                     ? "border-[#1D4ED8] font-semibold text-[#0F2942]"
                     : "relative border-transparent font-medium text-slate-700 after:pointer-events-none after:absolute after:right-0 after:bottom-[-2px] after:left-0 after:h-[1.5px] after:origin-left after:scale-x-0 after:bg-[#0F2942] after:transition-transform after:duration-200 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-[#0F2942] hover:after:scale-x-100 focus-visible:after:scale-x-100"
@@ -162,7 +162,7 @@ export function Navbar() {
           aria-controls="mobile-nav-drawer"
           aria-label={isDrawerOpen ? navCopy.closeMenu : navCopy.openMenu}
           onClick={() => setIsDrawerOpen((prev) => !prev)}
-          className="no-print inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md border border-border-strong bg-white text-slate-900 transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 focus-visible:outline-none lg:hidden"
+          className="no-print inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-md border border-border-strong bg-white text-slate-900 transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-[#1D4ED8] focus-visible:ring-offset-2 focus-visible:outline-none lg:hidden"
         >
           {isDrawerOpen ? (
             <svg
@@ -170,7 +170,7 @@ export function Navbar() {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth={1.75}
+              strokeWidth={1.5}
               className="h-5 w-5"
             >
               <path
@@ -185,7 +185,7 @@ export function Navbar() {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth={1.75}
+              strokeWidth={1.5}
               className="h-5 w-5"
             >
               <path
@@ -234,7 +234,7 @@ export function Navbar() {
                 type="button"
                 aria-pressed={lang === "en"}
                 onClick={() => setLang("en")}
-                className={`inline-flex min-h-[44px] items-center rounded-md border px-3.5 text-xs font-semibold transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
+                className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-md border px-3.5 text-xs font-semibold transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
                   lang === "en"
                     ? "border-[#0F2942] bg-[#0F2942] text-white"
                     : "border-border-strong bg-white text-[#0F2942] hover:bg-slate-50"
@@ -246,7 +246,7 @@ export function Navbar() {
                 type="button"
                 aria-pressed={lang === "hi"}
                 onClick={() => setLang("hi")}
-                className={`inline-flex min-h-[44px] items-center rounded-md border px-3.5 text-xs font-semibold transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
+                className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-md border px-3.5 text-xs font-semibold transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
                   lang === "hi"
                     ? "border-[#0F2942] bg-[#0F2942] text-white"
                     : "border-border-strong bg-white text-[#0F2942] hover:bg-slate-50"

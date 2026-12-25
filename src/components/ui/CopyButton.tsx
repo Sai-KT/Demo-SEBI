@@ -89,12 +89,12 @@ export function CopyButton({
         type="button"
         onClick={handleCopy}
         aria-label={ariaLabel ?? `${label} ${value}`}
-        className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-md border px-3 py-2 text-xs font-medium transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
+        className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-md border px-3 py-2 text-xs font-medium transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
           copied
             ? "border-emerald-300 bg-[#ECFDF5] text-[#065F46]"
             : failed
               ? "border-red-300 bg-red-50 text-red-900"
-              : "border-slate-300 bg-white text-slate-900 hover:border-slate-400 hover:bg-slate-50"
+              : "border-slate-300 bg-white text-slate-900 hover:border-[#0F2942] hover:bg-slate-50"
         }`}
       >
         {copied ? (
@@ -103,7 +103,7 @@ export function CopyButton({
             viewBox="0 0 16 16"
             fill="none"
             stroke="currentColor"
-            strokeWidth={1.75}
+            strokeWidth={1.5}
             className="h-3.5 w-3.5 shrink-0"
           >
             <path

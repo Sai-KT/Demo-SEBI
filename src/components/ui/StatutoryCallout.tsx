@@ -11,7 +11,7 @@ export interface StatutoryCalloutProps {
 
 const CONTAINER_CLASSES: Record<StatutoryCalloutVariant, string> = {
   default:
-    "bg-slate-50 border border-slate-200 border-l-4 border-l-[#0F2942] text-slate-700",
+    "bg-slate-50 border border-slate-300 border-l-4 border-l-[#0F2942] text-slate-700",
   warning:
     "bg-[#FFFBEB] border border-amber-200 border-l-4 border-l-amber-700 text-slate-800",
   verified:

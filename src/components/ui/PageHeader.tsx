@@ -32,7 +32,7 @@ export function PageHeader({
   const containerWidth = narrow ? "max-w-4xl" : "max-w-6xl";
 
   return (
-    <div className="border-b border-slate-200 bg-[#FAF9F6] print:bg-white">
+    <div className="border-b border-slate-300 bg-[#FAF9F6] print:border-slate-300 print:bg-white">
       <div
         className={`mx-auto px-4 py-10 sm:px-6 sm:py-12 lg:px-8 ${containerWidth}`}
       >
@@ -40,7 +40,7 @@ export function PageHeader({
           <div className="min-w-0">
             {resolvedEyebrow ? (
               <p
-                className="editorial-fade-up mb-3 flex items-center gap-2.5 text-xs font-semibold tracking-widest text-[#1D4ED8] uppercase print:text-slate-700"
+                className="editorial-fade-up mb-3 flex items-center gap-2.5 font-mono text-xs font-semibold tracking-[0.14em] text-[#1D4ED8] uppercase print:text-slate-700"
                 style={{ "--enter-delay": "0ms" } as CSSProperties}
               >
                 <span

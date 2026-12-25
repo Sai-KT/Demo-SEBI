@@ -93,17 +93,17 @@ export function UpiVerificationCard() {
   ] as const;
 
   return (
-    <div className="paper-elevation print-avoid-break rounded-lg border border-slate-200 border-t-2 border-t-[#B58D3D] bg-white p-5 sm:p-8 print:border-t-slate-900">
+    <div className="paper-elevation print-avoid-break rounded-lg border border-slate-300 border-t-2 border-t-[#B58D3D] bg-white p-5 sm:p-8 print:border-t-slate-900 print:shadow-none">
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         {/* Left Column: Handle, Bank Details & SEBI Check */}
         <div className="min-w-0 lg:col-span-7">
           <StatusBadge variant="verified">{u.badge}</StatusBadge>
-          <h3 className="mt-3 font-serif text-xl font-semibold text-slate-900 sm:text-2xl">
+          <h3 className="mt-3 font-serif text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
             {u.heading}
           </h3>
 
-          <div className="mt-5 rounded-md border border-emerald-200 bg-[#ECFDF5] p-4 print:border-slate-300 print:bg-white">
-            <p className="text-xs font-semibold tracking-wide text-[#065F46] uppercase print:text-slate-700">
+          <div className="mt-5 rounded-md border border-emerald-200 border-l-4 border-l-[#065F46] bg-[#ECFDF5] p-4 print:border-slate-300 print:border-l-slate-900 print:bg-white">
+            <p className="font-mono text-[11px] font-semibold tracking-[0.1em] text-[#065F46] uppercase print:text-slate-700">
               {u.verifiedUpiLabel}
               {isDemoMode ? u.demoPlaceholderSuffix : ""}
             </p>
@@ -126,11 +126,13 @@ export function UpiVerificationCard() {
                 key={row.label}
                 className="flex flex-col gap-0.5 py-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
               >
-                <dt className="font-medium text-slate-600">{row.label}</dt>
+                <dt className="font-mono text-[11px] font-medium tracking-[0.08em] text-slate-600 uppercase">
+                  {row.label}
+                </dt>
                 <dd
                   lang="en"
                   className={`break-words text-slate-900 sm:text-right ${
-                    row.mono ? "font-mono font-semibold tabular-nums" : ""
+                    row.mono ? "font-mono font-semibold tabular-nums" : "font-medium"
                   }`}
                 >
                   {row.value}
@@ -148,7 +150,7 @@ export function UpiVerificationCard() {
               href={regulatoryLinks.sebiCheck}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center rounded-sm text-sm font-semibold text-blue-700 underline underline-offset-4 hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="inline-flex min-h-[44px] items-center rounded-sm text-sm font-semibold text-blue-700 underline underline-offset-4 transition-colors duration-150 ease-out hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               <span>{u.verifySebiCheck}</span>
               <ExternalLinkIcon />
@@ -158,23 +160,25 @@ export function UpiVerificationCard() {
         </div>
 
         {/* Right Column: Zero-404 QR Presentation */}
-        <div className="flex flex-col items-center rounded-lg border border-slate-200 bg-[#FAF9F6] p-4 text-center sm:p-6 lg:col-span-5 print:bg-white">
-          <p className="mb-4 text-xs font-semibold tracking-widest text-slate-700 uppercase">
+        <div className="flex flex-col items-center rounded-lg border border-slate-300 bg-[#FAF9F6] p-4 text-center sm:p-6 lg:col-span-5 print:bg-white">
+          <p className="mb-4 font-mono text-[11px] font-semibold tracking-[0.14em] text-slate-700 uppercase">
             {isDemoMode ? u.qrGuideDemo : u.qrGuideLive}
           </p>
 
-          {isDemoMode ? (
-            <DemoValidQrGuideSvg />
-          ) : (
-            <Image
-              src={payments.upiQrImagePath}
-              alt={`Verified @valid UPI QR code for ${brand.tradeName}`}
-              width={220}
-              height={220}
-              unoptimized
-              className="aspect-square h-auto w-full max-w-[220px] rounded-md border border-slate-300 bg-white object-contain"
-            />
-          )}
+          <div className="rounded-md border border-slate-300 bg-white p-2">
+            {isDemoMode ? (
+              <DemoValidQrGuideSvg />
+            ) : (
+              <Image
+                src={payments.upiQrImagePath}
+                alt={`Verified @valid UPI QR code for ${brand.tradeName}`}
+                width={220}
+                height={220}
+                unoptimized
+                className="aspect-square h-auto w-full max-w-[220px] rounded-sm bg-white object-contain"
+              />
+            )}
+          </div>
 
           <p className="mt-4 max-w-xs text-sm leading-6 text-slate-700">
             {isDemoMode ? u.qrNoteDemo : u.qrNoteLive}

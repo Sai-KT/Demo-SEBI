@@ -25,7 +25,7 @@ export function AccessibilityControlsCard() {
   return (
     <section
       aria-labelledby="display-preferences-heading"
-      className="no-print overflow-hidden rounded-lg border border-slate-200 border-t-2 border-t-[#0F2942] bg-[#FAF9F6] p-5 sm:p-6"
+      className="paper-elevation no-print overflow-hidden rounded-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-[#FAF9F6] p-5 sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
@@ -60,7 +60,7 @@ export function AccessibilityControlsCard() {
 
       <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
         <div>
-          <p className="mb-2 text-xs font-semibold tracking-wide text-slate-700 uppercase">
+          <p className="mb-2 font-mono text-[11px] font-semibold tracking-[0.12em] text-slate-700 uppercase">
             {t.textSize} ({textScalePercent})
           </p>
           <div className="grid grid-cols-3 gap-2">
@@ -69,7 +69,7 @@ export function AccessibilityControlsCard() {
               onClick={decreaseText}
               disabled={!canDecrease}
               aria-label={t.decreaseAria}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-strong bg-white px-2 text-sm font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md border border-border-strong bg-white px-2 text-sm font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:border-[#0F2942] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               A-
             </button>
@@ -77,7 +77,7 @@ export function AccessibilityControlsCard() {
               type="button"
               onClick={resetText}
               aria-label={t.resetTextAria}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-strong bg-white px-2 text-xs font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md border border-border-strong bg-white px-2 text-xs font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:border-[#0F2942] hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               A ({textScalePercent})
             </button>
@@ -86,7 +86,7 @@ export function AccessibilityControlsCard() {
               onClick={increaseText}
               disabled={!canIncrease}
               aria-label={t.increaseAria}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-md border border-border-strong bg-white px-2 text-sm font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md border border-border-strong bg-white px-2 text-sm font-semibold text-[#0F2942] transition-colors duration-150 ease-out hover:border-[#0F2942] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-45 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               A+
             </button>
@@ -94,7 +94,7 @@ export function AccessibilityControlsCard() {
         </div>
 
         <div>
-          <p className="mb-2 text-xs font-semibold tracking-wide text-slate-700 uppercase">
+          <p className="mb-2 font-mono text-[11px] font-semibold tracking-[0.12em] text-slate-700 uppercase">
             {t.contrastLabel}
           </p>
           <button
@@ -102,10 +102,10 @@ export function AccessibilityControlsCard() {
             role="switch"
             aria-checked={highContrast}
             onClick={toggleHighContrast}
-            className={`flex min-h-[44px] w-full items-center justify-between gap-3 rounded-md border px-4 py-2 text-sm font-medium transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
+            className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-3 rounded-md border px-4 py-2 text-sm font-medium transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
               highContrast
                 ? "border-[#0F2942] bg-[#0F2942] text-white hover:bg-[#163A5C]"
-                : "border-border-strong bg-white text-[#0F2942] hover:bg-slate-50"
+                : "border-border-strong bg-white text-[#0F2942] hover:border-[#0F2942] hover:bg-slate-50"
             }`}
           >
             <span>{t.highContrastMode}</span>
@@ -120,7 +120,7 @@ export function AccessibilityControlsCard() {
         </div>
 
         <div>
-          <p className="mb-2 text-xs font-semibold tracking-wide text-slate-700 uppercase">
+          <p className="mb-2 font-mono text-[11px] font-semibold tracking-[0.12em] text-slate-700 uppercase">
             {t.languageHeading}
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -128,10 +128,10 @@ export function AccessibilityControlsCard() {
               type="button"
               aria-pressed={lang === "en"}
               onClick={() => setLang("en")}
-              className={`inline-flex min-h-[44px] items-center justify-center rounded-md border px-3 text-sm font-semibold transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
+              className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md border px-3 text-sm font-semibold transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
                 lang === "en"
                   ? "border-[#0F2942] bg-[#0F2942] text-white hover:bg-[#163A5C]"
-                  : "border-border-strong bg-white text-[#0F2942] hover:bg-slate-50"
+                  : "border-border-strong bg-white text-[#0F2942] hover:border-[#0F2942] hover:bg-slate-50"
               }`}
             >
               <span lang="en">English</span>
@@ -140,10 +140,10 @@ export function AccessibilityControlsCard() {
               type="button"
               aria-pressed={lang === "hi"}
               onClick={() => setLang("hi")}
-              className={`inline-flex min-h-[44px] items-center justify-center rounded-md border px-3 text-sm font-semibold transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
+              className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md border px-3 text-sm font-semibold transition-colors duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${
                 lang === "hi"
                   ? "border-[#0F2942] bg-[#0F2942] text-white hover:bg-[#163A5C]"
-                  : "border-border-strong bg-white text-[#0F2942] hover:bg-slate-50"
+                  : "border-border-strong bg-white text-[#0F2942] hover:border-[#0F2942] hover:bg-slate-50"
               }`}
             >
               <span lang="hi">हिंदी</span>

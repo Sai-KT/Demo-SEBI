@@ -57,8 +57,8 @@ export function Footer() {
     ] as const;
 
     return (
-      <footer className="border-t border-slate-200/15 bg-[#0F2942] py-6 text-white print:border-t print:border-slate-300 print:bg-white print:text-slate-900">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <footer className="border-t-2 border-t-[#B58D3D] bg-[#0F2942] text-white print:border-t print:border-slate-300 print:bg-white print:text-slate-900">
+        <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
             <p className="text-xs leading-5 text-slate-200 print:text-slate-900">
               © {clientConfig.brand.tradeName} · SEBI Reg:{" "}
@@ -81,8 +81,10 @@ export function Footer() {
               ))}
             </nav>
           </div>
-          <div className="print-avoid-break mt-3 border-t border-white/10 pt-3 print:border-slate-300">
-            <p className="text-[11px] leading-relaxed text-slate-300 print:text-slate-900">
+        </div>
+        <div className="print-avoid-break border-t border-white/15 bg-[#0B1F33] print:border-slate-300 print:bg-white">
+          <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6 lg:px-8">
+            <p className="text-xs leading-5 text-slate-200 print:text-slate-900">
               {noGuaranteeText} {riskWarningText}
             </p>
           </div>
@@ -121,11 +123,11 @@ export function Footer() {
   ] as const;
 
   return (
-    <footer className="bg-[#0F2942] text-white print:border-t print:border-slate-300 print:bg-white print:text-slate-900">
+    <footer className="border-t-2 border-t-[#B58D3D] bg-[#0F2942] text-white print:border-t print:border-slate-300 print:bg-white print:text-slate-900">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 xl:gap-10">
           {/* Identity & Registered Contact Block */}
-          <div className="space-y-3 sm:col-span-2">
+          <div className="space-y-3.5 sm:col-span-2 lg:col-span-5 lg:pr-6">
             <div>
               <BrandLogo surface="dark" showRegNo={false} size="footer" />
               <p className="mt-2.5 text-sm leading-6 text-slate-200 print:text-slate-700">
@@ -193,8 +195,8 @@ export function Footer() {
           </div>
 
           {/* Column 1: Services */}
-          <nav aria-label={f.servicesHeading}>
-            <h2 className="text-sm font-semibold tracking-wide text-white uppercase print:text-slate-900">
+          <nav aria-label={f.servicesHeading} className="lg:col-span-2">
+            <h2 className="border-b border-white/15 pb-2 font-mono text-xs font-semibold tracking-[0.12em] text-white uppercase print:border-slate-300 print:text-slate-900">
               {f.servicesHeading}
             </h2>
             <ul className="mt-4 space-y-2.5">
@@ -209,8 +211,8 @@ export function Footer() {
           </nav>
 
           {/* Column 2: Regulatory Compliance */}
-          <nav aria-label={f.complianceHeading}>
-            <h2 className="text-sm font-semibold tracking-wide text-white uppercase print:text-slate-900">
+          <nav aria-label={f.complianceHeading} className="lg:col-span-2">
+            <h2 className="border-b border-white/15 pb-2 font-mono text-xs font-semibold tracking-[0.12em] text-white uppercase print:border-slate-300 print:text-slate-900">
               {f.complianceHeading}
             </h2>
             <ul className="mt-4 space-y-2.5">
@@ -225,8 +227,8 @@ export function Footer() {
           </nav>
 
           {/* Column 3: Legal & Accessibility */}
-          <nav aria-label={f.legalHeading}>
-            <h2 className="text-sm font-semibold tracking-wide text-white uppercase print:text-slate-900">
+          <nav aria-label={f.legalHeading} className="lg:col-span-3">
+            <h2 className="border-b border-white/15 pb-2 font-mono text-xs font-semibold tracking-[0.12em] text-white uppercase print:border-slate-300 print:text-slate-900">
               {f.legalHeading}
             </h2>
             <ul className="mt-4 space-y-2.5">
@@ -264,7 +266,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Full-Width Statutory Disclaimer Strip */}
-        <div className="print-avoid-break mt-10 space-y-3 border-t border-white/15 pt-8 print:border-slate-300">
+        <div className="print-avoid-break mt-10 space-y-3 border-t border-white/15 pt-7 print:border-slate-300">
           <p className="text-sm leading-6 text-slate-100 print:text-slate-900">
             <strong className="font-semibold text-white print:text-slate-900">
               {t.disclaimers.noGuaranteeLabel}
@@ -277,15 +279,19 @@ export function Footer() {
             </strong>
             {riskWarningText}
           </p>
-          <div className="flex flex-col gap-1 pt-2 text-sm leading-6 text-slate-200 sm:flex-row sm:items-center sm:justify-between print:text-slate-700">
-            <p>
-              © {clientConfig.brand.tradeName}. {f.rightsReserved}
-            </p>
-            <p>
-              {f.validityLabel}
-              <span lang="en">{clientConfig.brand.registrationValidity}</span>
-            </p>
-          </div>
+        </div>
+      </div>
+
+      {/* Deep Ink Colophon Band */}
+      <div className="border-t border-white/15 bg-[#0B1F33] print:border-slate-300 print:bg-white">
+        <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-xs leading-5 text-slate-200 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8 print:text-slate-700">
+          <p>
+            © {clientConfig.brand.tradeName}. {f.rightsReserved}
+          </p>
+          <p>
+            {f.validityLabel}
+            <span lang="en">{clientConfig.brand.registrationValidity}</span>
+          </p>
         </div>
       </div>
     </footer>

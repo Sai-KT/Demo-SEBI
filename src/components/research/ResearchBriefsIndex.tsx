@@ -92,10 +92,10 @@ export function ResearchBriefsIndex({ briefs }: ResearchBriefsIndexProps) {
           {filteredBriefs.map((brief) => (
             <article
               key={brief.slug}
-              className="paper-elevation print-avoid-break group flex flex-col justify-between overflow-hidden rounded-lg border border-slate-200 border-t-2 border-t-[#0F2942] bg-white p-6 transition-[transform,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md print:border-t-slate-900 print:hover:translate-y-0 print:hover:shadow-none"
+              className="paper-elevation print-avoid-break group flex flex-col justify-between overflow-hidden rounded-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-white transition-[border-color,box-shadow] duration-200 ease-out hover:border-slate-400 hover:shadow-md print:border-t-slate-900 print:shadow-none"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-[#FAF9F6] px-6 py-3.5 print:bg-white">
                   <span className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.12em] text-[#0F2942] tabular-nums uppercase print:text-slate-900">
                     <span
                       aria-hidden="true"
@@ -108,30 +108,32 @@ export function ResearchBriefsIndex({ briefs }: ResearchBriefsIndexProps) {
                   </span>
                 </div>
 
-                <h2
-                  lang="en"
-                  className="mt-4 font-serif text-xl font-semibold leading-snug tracking-tight text-slate-900"
-                >
-                  <Link
-                    href={`/research/${brief.slug}`}
-                    className="rounded-sm hover:text-[#0F2942] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                <div className="px-6 pt-5">
+                  <h2
+                    lang="en"
+                    className="font-serif text-xl font-semibold leading-snug tracking-tight text-slate-900"
                   >
-                    {brief.title}
-                  </Link>
-                </h2>
+                    <Link
+                      href={`/research/${brief.slug}`}
+                      className="rounded-sm transition-colors duration-150 ease-out hover:text-[#0F2942] hover:underline hover:underline-offset-4 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                    >
+                      {brief.title}
+                    </Link>
+                  </h2>
 
-                <p lang="en" className="mt-3 text-sm leading-6 text-slate-700">
-                  {brief.abstract}
-                </p>
+                  <p lang="en" className="mt-3 text-sm leading-6 text-slate-700">
+                    {brief.abstract}
+                  </p>
+                </div>
               </div>
 
-              <div className="mt-6 border-t border-slate-200 pt-4">
+              <div className="mt-6 border-t border-slate-200 bg-[#FAF9F6] px-6 py-3.5 print:bg-white">
                 <p
                   lang="en"
-                  className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] text-slate-600 tabular-nums"
+                  className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-slate-600 tabular-nums"
                 >
                   <span>{brief.publishedLabel}</span>
-                  <span aria-hidden="true" className="text-slate-400">
+                  <span aria-hidden="true" className="text-slate-500">
                     ·
                   </span>
                   <span>{brief.readTimeLabel}</span>
@@ -140,7 +142,7 @@ export function ResearchBriefsIndex({ briefs }: ResearchBriefsIndexProps) {
                 <Link
                   href={`/research/${brief.slug}`}
                   aria-label={`${r.readBrief}: ${brief.title}`}
-                  className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 rounded-sm text-sm font-semibold text-blue-700 underline underline-offset-4 transition-colors duration-150 ease-out hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+                  className="mt-1 inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-sm text-sm font-semibold text-blue-700 underline underline-offset-4 transition-colors duration-150 ease-out hover:text-blue-900 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   <span>{r.readBrief}</span>
                   <svg
@@ -148,8 +150,8 @@ export function ResearchBriefsIndex({ briefs }: ResearchBriefsIndexProps) {
                     viewBox="0 0 16 16"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth={1.6}
-                    className="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+                    strokeWidth={1.5}
+                    className="h-4 w-4 shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-0.5 motion-reduce:transition-none"
                   >
                     <path
                       strokeLinecap="round"

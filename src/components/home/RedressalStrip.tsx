@@ -40,16 +40,20 @@ export function RedressalStrip() {
       aria-labelledby="redressal-portals-heading"
       className="bg-white print:border-t print:border-slate-200"
     >
-      <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 py-9 sm:px-6 sm:py-11 lg:px-8">
         <ScrollReveal
           delayMs={60}
           className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between md:gap-8"
         >
           <h2
             id="redressal-portals-heading"
-            className="shrink-0 font-serif text-lg font-semibold text-slate-900"
+            className="flex shrink-0 items-center gap-2.5 font-serif text-lg font-semibold text-slate-900"
           >
-            {r.heading}
+            <span
+              aria-hidden="true"
+              className="h-0.5 w-6 shrink-0 bg-[#B58D3D] print:bg-slate-400"
+            />
+            <span>{r.heading}</span>
           </h2>
 
           <nav

@@ -37,7 +37,7 @@ interface SubmittedInquiry {
 }
 
 const FIELD_CLASS =
-  "mt-1.5 block min-h-[44px] w-full rounded-md border border-border-strong bg-white px-3.5 py-2.5 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
+  "mt-1.5 block min-h-[44px] w-full rounded-md border border-border-strong bg-white px-3.5 py-2.5 text-sm text-slate-900 transition-colors duration-150 ease-out hover:border-[#0F2942] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2";
 
 const ERROR_FIELD_IDS: Record<keyof ContactFormErrors, string> = {
   fullName: "contact-full-name",
@@ -216,7 +216,7 @@ export function ContactForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="no-print space-y-5 rounded-lg border border-slate-200 bg-white p-6"
+      className="paper-elevation no-print space-y-5 rounded-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-white p-6 sm:p-7"
     >
       {errorEntries.length > 0 ? (
         <div
@@ -369,7 +369,7 @@ export function ContactForm({
               aria-describedby={
                 errors.category ? "contact-category-error" : undefined
               }
-              className="block min-h-[44px] w-full appearance-none rounded-md border border-border-strong bg-white py-2.5 pr-10 pl-3.5 text-sm text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+              className="block min-h-[44px] w-full cursor-pointer appearance-none rounded-md border border-border-strong bg-white py-2.5 pr-10 pl-3.5 text-sm text-slate-900 transition-colors duration-150 ease-out hover:border-[#0F2942] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               <option value="">{f.selectCategory}</option>
               {INQUIRY_CATEGORIES.map((option, index) => (
@@ -383,7 +383,7 @@ export function ContactForm({
               viewBox="0 0 16 16"
               fill="none"
               stroke="currentColor"
-              strokeWidth={1.75}
+              strokeWidth={1.5}
               className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-slate-700"
             >
               <path
@@ -443,7 +443,7 @@ export function ContactForm({
       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
         <button
           type="submit"
-          className="inline-flex min-h-[44px] items-center justify-center rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-medium text-white transition-colors duration-150 ease-out hover:bg-[#163A5C] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
+          className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-md bg-[#0F2942] px-5 py-2.5 text-sm font-medium text-white shadow-xs transition-[color,background-color,box-shadow] duration-150 ease-out hover:bg-[#163A5C] hover:shadow-sm focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           {f.submit}
         </button>

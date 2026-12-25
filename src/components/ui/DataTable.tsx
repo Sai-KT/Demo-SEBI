@@ -24,13 +24,13 @@ export function DataTable({
       role="region"
       aria-label={caption}
       tabIndex={0}
-      className={`paper-elevation overflow-x-auto rounded-lg border border-slate-200 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 ${className}`.trim()}
+      className={`paper-elevation overflow-x-auto rounded-lg border border-slate-300 bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 print:shadow-none ${className}`.trim()}
     >
       <table className={`w-full border-collapse text-left ${minWidthClassName}`}>
         <caption
           className={
             captionVisible
-              ? "border-b border-slate-200 bg-[#FAF9F6] px-4 py-3 text-left text-sm font-semibold text-slate-900 print:bg-white"
+              ? "border-b border-slate-200 bg-[#FAF9F6] px-4 py-3 text-left font-serif text-sm font-semibold text-slate-900 print:bg-white"
               : "sr-only"
           }
         >
@@ -53,7 +53,7 @@ export function DataTableHead({
 }: DataTableSectionProps) {
   return (
     <thead
-      className={`border-b border-slate-300 bg-[#FAF9F6] text-xs font-semibold tracking-wider text-slate-900 uppercase print:bg-white ${className}`.trim()}
+      className={`border-b-2 border-b-[#0F2942] bg-[#FAF9F6] font-mono text-[11px] font-semibold tracking-[0.08em] text-slate-900 uppercase print:border-b-slate-900 print:bg-white ${className}`.trim()}
     >
       {children}
     </thead>
@@ -80,7 +80,7 @@ export function DataTableRow({
 }: DataTableRowProps) {
   const rowClasses = summary
     ? "border-t-2 border-slate-300 bg-slate-50 font-semibold text-slate-900 print:bg-white"
-    : "bg-white transition-colors duration-150 ease-out even:bg-slate-50/50 hover:bg-slate-50/90 print:even:bg-white print:hover:bg-white";
+    : "bg-white transition-colors duration-150 ease-out even:bg-[#FAF9F6] hover:bg-slate-100 print:even:bg-white print:hover:bg-white";
 
   return (
     <tr className={`print-avoid-break ${rowClasses} ${className}`.trim()}>

@@ -120,19 +120,21 @@ export function PracticeAndScopeSection() {
               {/* Stacks cleanly at 1024px (lg:) so analyst name/role never cramp */}
               <div className="flex items-start gap-4 pb-5 lg:flex-col lg:gap-3 xl:flex-row xl:gap-4">
                 <figure className="flex w-28 shrink-0 flex-col sm:w-32">
-                  <div className="aspect-[4/5] w-full overflow-hidden rounded-sm border border-slate-300 border-b-2 border-b-[#B58D3D] bg-[#FAF9F6] print:border-b-slate-900 print:bg-white">
-                    {showRealPortrait && analystProfile.portraitImagePath ? (
-                      <Image
-                        unoptimized
-                        src={analystProfile.portraitImagePath}
-                        alt={`Portrait of ${analystProfile.name}, ${analystProfile.role}`}
-                        width={160}
-                        height={200}
-                        className="h-full w-full object-cover object-top"
-                      />
-                    ) : (
-                      <EditorialPortraitPlaceholder />
-                    )}
+                  <div className="paper-elevation aspect-[4/5] w-full overflow-hidden rounded-sm border border-slate-300 border-b-2 border-b-[#B58D3D] bg-white p-1 print:border-b-slate-900 print:shadow-none">
+                    <div className="h-full w-full overflow-hidden bg-[#FAF9F6] print:bg-white">
+                      {showRealPortrait && analystProfile.portraitImagePath ? (
+                        <Image
+                          unoptimized
+                          src={analystProfile.portraitImagePath}
+                          alt={`Portrait of ${analystProfile.name}, ${analystProfile.role}`}
+                          width={160}
+                          height={200}
+                          className="h-full w-full object-cover object-top"
+                        />
+                      ) : (
+                        <EditorialPortraitPlaceholder />
+                      )}
+                    </div>
                   </div>
                   {isDemoMode && !showRealPortrait ? (
                     <figcaption className="mt-1.5 text-center font-mono text-[11px] tracking-wide text-slate-600 uppercase">
@@ -193,7 +195,7 @@ export function PracticeAndScopeSection() {
                   as="li"
                   key={step.index}
                   delayMs={index * 140}
-                  className="print-avoid-break grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                  className="print-avoid-break grid grid-cols-1 gap-2 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:py-7"
                 >
                   <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.14em] text-[#0F2942] tabular-nums sm:col-span-2 print:text-slate-900">
                     <span
@@ -220,7 +222,7 @@ export function PracticeAndScopeSection() {
         <div className="print-avoid-break mt-10 border-t border-slate-300 pt-8 lg:mt-11">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-0">
             <ScrollReveal delayMs={0} className="lg:pr-10">
-              <h3 className="font-serif text-lg font-semibold text-slate-900">
+              <h3 className="border-t-2 border-t-[#0F2942] pt-3 font-serif text-lg font-semibold text-slate-900 print:border-t-slate-900">
                 {p.inScopeHeading}
               </h3>
               <ul className="mt-4 divide-y divide-slate-200 border-t border-slate-200">
@@ -234,7 +236,7 @@ export function PracticeAndScopeSection() {
                       viewBox="0 0 16 16"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth={1.6}
+                      strokeWidth={1.5}
                       className="mt-1 h-4 w-4 shrink-0 text-[#0F2942] print:text-slate-900"
                     >
                       <path
@@ -253,7 +255,7 @@ export function PracticeAndScopeSection() {
               delayMs={160}
               className="lg:border-l lg:border-slate-200 lg:pl-10"
             >
-              <h3 className="font-serif text-lg font-semibold text-slate-900">
+              <h3 className="border-t-2 border-t-slate-300 pt-3 font-serif text-lg font-semibold text-slate-900 print:border-t-slate-400">
                 {p.outsideScopeHeading}
               </h3>
               <ul className="mt-4 divide-y divide-slate-200 border-t border-slate-200">
@@ -267,7 +269,7 @@ export function PracticeAndScopeSection() {
                       viewBox="0 0 16 16"
                       fill="none"
                       stroke="currentColor"
-                      strokeWidth={1.6}
+                      strokeWidth={1.5}
                       className="mt-1 h-4 w-4 shrink-0 text-slate-700 print:text-slate-900"
                     >
                       <path
