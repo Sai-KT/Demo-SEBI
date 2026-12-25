@@ -49,7 +49,24 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
 // Fail loudly at build or startup if statutory config invariants are violated.
 validateClientConfig(clientConfig);
 
+function resolveMetadataBase(): URL {
+  const configuredUrl = clientConfig.brand.websiteUrl?.trim();
+  if (!clientConfig.isDemoMode && configuredUrl?.startsWith("http")) {
+    return new URL(configuredUrl);
+  }
+  const vercelHost =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ||
+    process.env.VERCEL_URL?.trim();
+  if (vercelHost) {
+    return new URL(
+      vercelHost.startsWith("http") ? vercelHost : `https://${vercelHost}`,
+    );
+  }
+  return new URL("http://localhost:3000");
+}
+
 export const metadata: Metadata = {
+  metadataBase: resolveMetadataBase(),
   title: {
     default: `${clientConfig.brand.tradeName} | SEBI-Registered Research Analyst`,
     template: `%s | ${clientConfig.brand.tradeName}`,

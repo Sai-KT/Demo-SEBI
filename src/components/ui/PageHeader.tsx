@@ -3,7 +3,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { PageHeaderKey } from "@/data/translations";
-import { translations } from "@/data/translations";
 
 export interface PageHeaderProps {
   eyebrow?: string;
@@ -24,8 +23,8 @@ export function PageHeader({
   narrow = false,
   i18nKey,
 }: PageHeaderProps) {
-  const { lang, isHindi } = useLanguage();
-  const localized = isHindi && i18nKey ? translations[lang].pageHeaders[i18nKey] : null;
+  const { isHindi, t } = useLanguage();
+  const localized = isHindi && i18nKey ? t.pageHeaders[i18nKey] : null;
   const resolvedEyebrow = localized?.eyebrow ?? eyebrow;
   const resolvedTitle = localized?.title ?? title;
   const resolvedDescription = localized?.description ?? description;

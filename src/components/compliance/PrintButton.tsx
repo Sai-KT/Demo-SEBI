@@ -2,7 +2,6 @@
 
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { PrintLabelKey } from "@/data/translations";
-import { translations } from "@/data/translations";
 
 export interface PrintButtonProps {
   label?: string;
@@ -16,22 +15,22 @@ export function PrintButton({
   i18nKey,
   className = "",
 }: PrintButtonProps) {
-  const { lang, isHindi } = useLanguage();
+  const { isHindi, t } = useLanguage();
   const resolvedLabel =
-    isHindi && i18nKey ? translations[lang].printLabels[i18nKey] : label;
+    isHindi && i18nKey ? t.printLabels[i18nKey] : label;
 
   return (
     <button
       type="button"
       onClick={() => window.print()}
-      className={`no-print inline-flex min-h-[44px] items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900 transition-colors duration-150 ease-out hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${className}`.trim()}
+      className={`no-print inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-900 transition-colors duration-150 ease-out hover:border-[#0F2942] hover:bg-slate-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2 focus-visible:outline-none ${className}`.trim()}
     >
       <svg
         aria-hidden="true"
         viewBox="0 0 20 20"
         fill="none"
         stroke="currentColor"
-        strokeWidth={1.6}
+        strokeWidth={1.5}
         className="h-4 w-4 shrink-0"
       >
         <path

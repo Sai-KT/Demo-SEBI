@@ -554,18 +554,9 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             {/* Left Rail: Scope & Grievance Routing Notice */}
             <ScrollReveal delayMs={0} className="min-w-0 lg:col-span-4">
-              <p className="flex items-center gap-2.5 font-mono text-xs tracking-[0.14em] text-slate-600 uppercase">
-                <span
-                  aria-hidden="true"
-                  className="h-0.5 w-8 shrink-0 bg-[#B58D3D] print:bg-slate-400"
-                />
-                <span>
-                  <T en="Inquiry Desk" hi="पूछताछ डेस्क" />
-                </span>
-              </p>
               <h2
                 id="general-inquiry-heading"
-                className="mt-3 font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
+                className="font-serif text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl"
               >
                 <T en="General Inquiry Desk" hi="सामान्य पूछताछ डेस्क" />
               </h2>

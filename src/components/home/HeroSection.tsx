@@ -6,7 +6,6 @@ import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { MeridianCrest } from "@/components/ui/BrandLogo";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { clientConfig } from "@/config/clientConfig";
-import { translations } from "@/data/translations";
 
 function ExternalLinkIcon() {
   return (
@@ -33,9 +32,9 @@ const INR_FORMATTER = new Intl.NumberFormat("en-IN", {
 
 /** Calm editorial hero presenting core RA identity and statutory dossier above the fold. */
 export function HeroSection() {
-  const { lang } = useLanguage();
-  const h = translations[lang].home.hero;
-  const opensInNewTab = translations[lang].opensInNewTab;
+  const { lang, t } = useLanguage();
+  const h = t.home.hero;
+  const opensInNewTab = t.opensInNewTab;
   const { analystProfile, brand, payments, regulatoryLinks } = clientConfig;
   const trustItems = [
     h.trustBse,
@@ -184,7 +183,7 @@ export function HeroSection() {
                     {h.sebiRegNo}
                   </dt>
                   <dd className="mt-0.5 flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-base leading-6 font-semibold break-all text-[#0F2942] tabular-nums print:text-slate-900">
+                    <span translate="no" className="font-mono text-base leading-6 font-semibold break-all text-[#0F2942] tabular-nums print:text-slate-900">
                       {brand.sebiRegNo}
                     </span>
                     <CopyButton
@@ -226,7 +225,7 @@ export function HeroSection() {
                   <dt className="font-mono text-[11px] font-medium tracking-[0.1em] text-slate-600 uppercase">
                     {h.bseEnlistment}
                   </dt>
-                  <dd className="mt-0.5 font-mono text-sm leading-5 font-semibold text-slate-900 tabular-nums">
+                  <dd translate="no" className="mt-0.5 font-mono text-sm leading-5 font-semibold text-slate-900 tabular-nums">
                     {brand.bseEnlistmentNo}
                   </dd>
                 </div>

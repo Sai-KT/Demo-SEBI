@@ -2,14 +2,13 @@
 
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { clientConfig } from "@/config/clientConfig";
-import { translations } from "@/data/translations";
 
 /**
  * High-contrast preview notice shown across all routes when `isDemoMode` is true.
  * Renders nothing in live client deployments (`isDemoMode: false`).
  */
 export function DemoBanner() {
-  const { isHindi } = useLanguage();
+  const { isHindi, t } = useLanguage();
 
   if (!clientConfig.isDemoMode) {
     return null;
@@ -26,9 +25,7 @@ export function DemoBanner() {
           aria-hidden="true"
           className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#78350F]"
         />
-        <span>
-          {isHindi ? translations.hi.demoBannerText : clientConfig.demoBannerText}
-        </span>
+        <span>{isHindi ? t.demoBannerText : clientConfig.demoBannerText}</span>
       </div>
     </div>
   );

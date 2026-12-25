@@ -10,17 +10,36 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import type { SiteLanguage } from "@/data/translations";
+import {
+  enTranslations,
+  type SiteLanguage,
+  type SiteTranslationDictionary,
+} from "@/data/translations";
 
 const STORAGE_KEY = "meridian-lang-v1";
 const DEFAULT_LANG: SiteLanguage = "en";
 
 let cachedRaw: string | null = null;
 let cachedLang: SiteLanguage = DEFAULT_LANG;
+let cachedHiDict: SiteTranslationDictionary | null = null;
+let hiLoadPromise: Promise<SiteTranslationDictionary> | null = null;
 const listeners = new Set<() => void>();
 
 function normalizeLang(raw: string | null): SiteLanguage {
   return raw === "hi" ? "hi" : "en";
+}
+
+function loadHindiDictionary(): Promise<SiteTranslationDictionary> {
+  if (cachedHiDict) {
+    return Promise.resolve(cachedHiDict);
+  }
+  if (!hiLoadPromise) {
+    hiLoadPromise = import("@/data/translations.hi").then((mod) => {
+      cachedHiDict = mod.hiTranslations;
+      return mod.hiTranslations;
+    });
+  }
+  return hiLoadPromise;
 }
 
 function getSnapshot(): SiteLanguage {
@@ -89,6 +108,7 @@ function writeLang(next: SiteLanguage) {
 export interface LanguageContextValue {
   lang: SiteLanguage;
   isHindi: boolean;
+  t: SiteTranslationDictionary;
   setLang: (next: SiteLanguage) => void;
   toggleLang: () => void;
 }
@@ -97,25 +117,61 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 /**
  * Shared EN/HI language provider using `useSyncExternalStore` with a cached snapshot
- * for zero hydration warnings, cross-tab persistence, and `<html lang>` sync.
+ * for zero hydration warnings, lazy-loaded Hindi dictionary, cross-tab persistence,
+ * and synchronized `<html lang>` updates.
  */
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const preferredLang = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
+  const [hiDict, setHiDict] = useState<SiteTranslationDictionary | null>(
+    () => cachedHiDict,
+  );
   const [announcement, setAnnouncement] = useState("");
 
   useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
-
-  const setLang = useCallback((next: SiteLanguage) => {
-    if (next === cachedLang) {
+    if (preferredLang !== "hi" || hiDict) {
       return;
     }
-    writeLang(next);
-    // Announce in the newly active language so screen-reader voices match `<html lang>`.
-    setAnnouncement(
-      next === "hi" ? "भाषा हिंदी में बदली गई" : "Language switched to English",
-    );
+    let active = true;
+    void loadHindiDictionary().then((dict) => {
+      if (active) {
+        setHiDict(dict);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [preferredLang, hiDict]);
+
+  const activeLang: SiteLanguage =
+    preferredLang === "hi" && hiDict ? "hi" : "en";
+  const t = activeLang === "hi" && hiDict ? hiDict : enTranslations;
+
+  useEffect(() => {
+    document.documentElement.lang = activeLang;
+  }, [activeLang]);
+
+  const setLang = useCallback((next: SiteLanguage) => {
+    if (next === "hi") {
+      void loadHindiDictionary().then((dict) => {
+        setHiDict(dict);
+        if (cachedLang === "hi") {
+          return;
+        }
+        writeLang("hi");
+        // Announce in the newly active language so screen-reader voices match `<html lang>`.
+        setAnnouncement("भाषा हिंदी में बदली गई");
+      });
+      return;
+    }
+    if (cachedLang === "en") {
+      return;
+    }
+    writeLang("en");
+    setAnnouncement("Language switched to English");
   }, []);
 
   const toggleLang = useCallback(() => {
@@ -124,19 +180,20 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<LanguageContextValue>(
     () => ({
-      lang,
-      isHindi: lang === "hi",
+      lang: activeLang,
+      isHindi: activeLang === "hi",
+      t,
       setLang,
       toggleLang,
     }),
-    [lang, setLang, toggleLang],
+    [activeLang, t, setLang, toggleLang],
   );
 
   return (
     <LanguageContext.Provider value={value}>
       {children}
       {/* Single centralized polite live region matching the newly selected language */}
-      <div role="status" aria-live="polite" lang={lang} className="sr-only">
+      <div role="status" aria-live="polite" lang={activeLang} className="sr-only">
         {announcement}
       </div>
     </LanguageContext.Provider>

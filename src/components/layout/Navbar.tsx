@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { BrandLogo } from "@/components/ui/BrandLogo";
-import { translations } from "@/data/translations";
 
 type NavKey =
   | "home"
@@ -43,8 +42,8 @@ function isRouteActive(pathname: string, href: string): boolean {
 /** Sticky institutional header with config-driven brand lockup and keyboard-accessible mobile drawer. */
 export function Navbar() {
   const pathname = usePathname() ?? "/";
-  const { lang, setLang } = useLanguage();
-  const navCopy = translations[lang].nav;
+  const { lang, setLang, t } = useLanguage();
+  const navCopy = t.nav;
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const toggleButtonRef = useRef<HTMLButtonElement>(null);
   const headerRef = useRef<HTMLElement>(null);

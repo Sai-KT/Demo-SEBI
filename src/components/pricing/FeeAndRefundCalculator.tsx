@@ -5,7 +5,6 @@ import { useState } from "react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { annualizePlanFeeInr } from "@/config/clientConfig";
-import { translations } from "@/data/translations";
 import type { BillingCycle, ServicePlan } from "@/types/config";
 
 export interface FeeAndRefundCalculatorProps {
@@ -39,8 +38,8 @@ export function FeeAndRefundCalculator({
   plans,
   feeCapInrPerYear,
 }: FeeAndRefundCalculatorProps) {
-  const { lang } = useLanguage();
-  const p = translations[lang].pricing;
+  const { lang, t } = useLanguage();
+  const p = t.pricing;
   const c = p.calc;
 
   const initialPlan = plans[0];
@@ -99,7 +98,7 @@ export function FeeAndRefundCalculator({
   }
 
   return (
-    <div className="paper-elevation print-avoid-break overflow-hidden rounded-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-white print:border-t-slate-900">
+    <div className="paper-elevation print-avoid-break overflow-hidden rounded-b-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-white print:border-t-slate-900">
       {/* Interactive Top Control Strip (screen-only) */}
       <div className="no-print space-y-6 border-b border-slate-200 bg-[#FAF9F6] px-5 py-6 sm:px-8">
         <fieldset>
@@ -235,7 +234,7 @@ export function FeeAndRefundCalculator({
               </div>
             </dl>
 
-            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-3 rounded-md border border-slate-200 border-t-2 border-t-[#0F2942] bg-[#FAF9F6] px-4 py-3.5">
+            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-3 border-y border-slate-300 border-t-[#0F2942] bg-[#FAF9F6] px-4 py-3.5">
               <p className="text-sm font-semibold text-slate-900">
                 {c.totalPayableLabel}
               </p>
@@ -317,7 +316,7 @@ export function FeeAndRefundCalculator({
               </div>
             </dl>
 
-            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-3 rounded-md border border-slate-200 border-t-2 border-t-[#0F2942] bg-[#FAF9F6] px-4 py-3.5">
+            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-3 border-y border-slate-300 border-t-[#0F2942] bg-[#FAF9F6] px-4 py-3.5">
               <p className="text-sm font-semibold text-slate-900">
                 {c.refundLabel}
               </p>

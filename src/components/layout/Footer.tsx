@@ -6,7 +6,6 @@ import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { clientConfig } from "@/config/clientConfig";
 import { sebiStaticTexts } from "@/data/sebiStaticTexts";
-import { translations } from "@/data/translations";
 
 function ExternalLinkIcon() {
   return (
@@ -36,8 +35,7 @@ const COMPACT_LINK_CLASS =
 /** Route-aware bilingual institutional footer: full 4-column directory on `/`, slim colophon bar on inner routes. */
 export function Footer() {
   const pathname = usePathname() ?? "/";
-  const { lang, isHindi } = useLanguage();
-  const t = translations[lang];
+  const { isHindi, t } = useLanguage();
   const f = t.footer;
 
   const noGuaranteeText = isHindi
@@ -62,7 +60,7 @@ export function Footer() {
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
             <p className="text-xs leading-5 text-slate-200 print:text-slate-900">
               © {clientConfig.brand.tradeName} · SEBI Reg:{" "}
-              <span className="font-mono tabular-nums">
+              <span translate="no" className="font-mono tabular-nums">
                 {clientConfig.brand.sebiRegNo}
               </span>
             </p>
@@ -84,7 +82,7 @@ export function Footer() {
         </div>
         <div className="print-avoid-break border-t border-white/15 bg-[#0B1F33] print:border-slate-300 print:bg-white">
           <div className="mx-auto max-w-6xl px-4 py-3 sm:px-6 lg:px-8">
-            <p className="text-xs leading-5 text-slate-200 print:text-slate-900">
+            <p className="max-w-[70ch] text-xs leading-5 text-slate-200 print:text-slate-900">
               {noGuaranteeText} {riskWarningText}
             </p>
           </div>
@@ -154,7 +152,7 @@ export function Footer() {
                 <dt className="inline font-semibold text-white print:text-slate-900">
                   {f.sebiRegNo}
                 </dt>
-                <dd className="inline font-mono tabular-nums">
+                <dd translate="no" className="inline font-mono tabular-nums">
                   {clientConfig.brand.sebiRegNo}
                 </dd>
               </div>
@@ -162,7 +160,7 @@ export function Footer() {
                 <dt className="inline font-semibold text-white print:text-slate-900">
                   {f.bseEnlistmentNo}
                 </dt>
-                <dd className="inline font-mono tabular-nums">
+                <dd translate="no" className="inline font-mono tabular-nums">
                   {clientConfig.brand.bseEnlistmentNo}
                 </dd>
               </div>
@@ -275,13 +273,13 @@ export function Footer() {
 
         {/* Bottom Full-Width Statutory Disclaimer Strip */}
         <div className="print-avoid-break mt-10 space-y-3 border-t border-white/15 pt-7 print:border-slate-300">
-          <p className="text-sm leading-6 text-slate-100 print:text-slate-900">
+          <p className="max-w-[72ch] text-sm leading-6 text-slate-100 print:text-slate-900">
             <strong className="font-semibold text-white print:text-slate-900">
               {t.disclaimers.noGuaranteeLabel}
             </strong>
             {noGuaranteeText}
           </p>
-          <p className="text-sm leading-6 text-slate-100 print:text-slate-900">
+          <p className="max-w-[72ch] text-sm leading-6 text-slate-100 print:text-slate-900">
             <strong className="font-semibold text-white print:text-slate-900">
               {t.disclaimers.riskWarningLabel}
             </strong>

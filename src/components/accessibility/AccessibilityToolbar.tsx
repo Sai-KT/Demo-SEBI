@@ -4,15 +4,14 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useAccessibilityPrefs } from "@/components/accessibility/AccessibilityProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
-import { translations } from "@/data/translations";
 
 /**
  * Floating bottom-right utility dock (`z-30`, strictly below `z-40` mobile drawer
  * and `z-50` OnboardingModal) housing `EN | हिंदी` and `Aa · Display`.
  */
 export function AccessibilityToolbar() {
-  const { lang, toggleLang } = useLanguage();
-  const a11y = translations[lang].a11yDock;
+  const { lang, toggleLang, t } = useLanguage();
+  const a11y = t.a11yDock;
 
   const {
     textScalePercent,
@@ -75,7 +74,7 @@ export function AccessibilityToolbar() {
           id="a11y-preferences-panel"
           role="dialog"
           aria-labelledby="a11y-panel-title"
-          className="paper-elevation-lg fixed right-4 bottom-[70px] z-30 w-[calc(100vw-2rem)] max-w-[320px] overflow-hidden rounded-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-white"
+          className="paper-elevation-lg fixed right-4 bottom-[70px] z-30 w-[calc(100vw-2rem)] max-w-[320px] overflow-hidden rounded-b-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-white"
         >
           <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-[#FAF9F6] px-4 py-2.5">
             <h2

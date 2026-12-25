@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { clientConfig } from "@/config/clientConfig";
-import { translations } from "@/data/translations";
 
 /** Refined minimalist human silhouette for the Demo Mode / unconfigured portrait frame. */
 function EditorialPortraitPlaceholder() {
@@ -86,8 +85,8 @@ function EditorialPortraitPlaceholder() {
 
 /** Tightened asymmetric 4/8 editorial band combining Principal Analyst credentials, methodology, and scope ledger. */
 export function PracticeAndScopeSection() {
-  const { lang } = useLanguage();
-  const p = translations[lang].home.practice;
+  const { t } = useLanguage();
+  const p = t.home.practice;
   const { analystProfile, brand, isDemoMode } = clientConfig;
   const showRealPortrait = Boolean(
     !isDemoMode && analystProfile.portraitImagePath,
@@ -120,7 +119,7 @@ export function PracticeAndScopeSection() {
               {/* Stacks cleanly at 1024px (lg:) so analyst name/role never cramp */}
               <div className="flex items-start gap-4 pb-5 lg:flex-col lg:gap-3 xl:flex-row xl:gap-4">
                 <figure className="flex w-28 shrink-0 flex-col sm:w-32">
-                  <div className="paper-elevation aspect-[4/5] w-full overflow-hidden rounded-sm border border-slate-300 border-b-2 border-b-[#B58D3D] bg-white p-1 print:border-b-slate-900 print:shadow-none">
+                  <div className="paper-elevation aspect-[4/5] w-full overflow-hidden rounded-none border border-slate-300 border-b-2 border-b-[#B58D3D] bg-white p-1 print:border-b-slate-900 print:shadow-none">
                     <div className="h-full w-full overflow-hidden bg-[#FAF9F6] print:bg-white">
                       {showRealPortrait && analystProfile.portraitImagePath ? (
                         <Image

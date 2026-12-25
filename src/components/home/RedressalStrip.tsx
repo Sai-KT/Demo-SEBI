@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { clientConfig } from "@/config/clientConfig";
-import { translations } from "@/data/translations";
 
 function ExternalLinkIcon() {
   return (
@@ -30,8 +29,7 @@ const LINK_CLASS =
 
 /** Slim institutional redressal and portal strip flowing cleanly into the Footer. */
 export function RedressalStrip() {
-  const { lang } = useLanguage();
-  const t = translations[lang];
+  const { t } = useLanguage();
   const r = t.home.redressal;
   const { regulatoryLinks } = clientConfig;
 

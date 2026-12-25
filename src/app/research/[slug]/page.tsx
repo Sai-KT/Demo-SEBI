@@ -222,7 +222,7 @@ async function ResearchBriefContent({
           <ScrollReveal>
             <section
               aria-labelledby="brief-disclosure-heading"
-              className="print-avoid-break rounded-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-slate-50 p-6 print:border-t-slate-900 print:bg-white"
+              className="print-avoid-break rounded-b-lg border border-slate-300 border-t-2 border-t-[#0F2942] bg-slate-50 p-6 print:border-t-slate-900 print:bg-white"
             >
               <h2
                 id="brief-disclosure-heading"

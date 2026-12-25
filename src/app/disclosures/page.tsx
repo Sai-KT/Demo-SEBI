@@ -159,7 +159,7 @@ export default function DisclosuresPage() {
                     <StatusBadge variant="verified">
                       No Active Impersonation Alerts
                     </StatusBadge>
-                    <p className="max-w-prose text-sm leading-6 text-slate-700">
+                    <p className="max-w-[60ch] text-sm leading-6 text-slate-700">
                       Always verify communications strictly against our
                       registered SEBI number{" "}
                       <span className="font-mono font-medium text-slate-900 tabular-nums">
@@ -310,21 +310,21 @@ export default function DisclosuresPage() {
                     {clause.heading}
                   </h3>
                   {clause.paragraphs ? (
-                    <div className="mt-2 max-w-prose space-y-2 text-sm leading-6 text-slate-700">
+                    <div className="mt-2 max-w-[60ch] space-y-2 text-sm leading-6 text-slate-700">
                       {clause.paragraphs.map((paragraph) => (
                         <p key={paragraph}>{paragraph}</p>
                       ))}
                     </div>
                   ) : null}
                   {clause.items ? (
-                    <ul className="mt-2 max-w-prose list-disc space-y-1.5 pl-5 text-sm leading-6 text-slate-700 marker:text-slate-500">
+                    <ul className="mt-2 max-w-[60ch] list-disc space-y-1.5 pl-5 text-sm leading-6 text-slate-700 marker:text-slate-500">
                       {clause.items.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
                   ) : null}
                   {clause.note ? (
-                    <p className="mt-2 max-w-prose text-sm leading-6 text-slate-600">
+                    <p className="mt-2 max-w-[60ch] text-sm leading-6 text-slate-600">
                       {clause.note}
                     </p>
                   ) : null}
@@ -388,7 +388,7 @@ export default function DisclosuresPage() {
                     </ul>
                   ) : null}
                   {section.note ? (
-                    <p className="mt-3 max-w-prose text-sm leading-6 text-slate-600">
+                    <p className="mt-3 max-w-[60ch] text-sm leading-6 text-slate-600">
                       {section.note}
                     </p>
                   ) : null}
@@ -453,7 +453,7 @@ export default function DisclosuresPage() {
             </DataTableBody>
           </DataTable>
 
-          <p className="mt-3 max-w-prose text-sm leading-6 text-slate-600">
+          <p className="mt-3 max-w-[60ch] text-sm leading-6 text-slate-600">
             Published pursuant to SEBI Master Circular Para 1.14(d) and BSE
             (RAASB) Notice 20260504-19 regarding annual compliance audit
             disclosures.
